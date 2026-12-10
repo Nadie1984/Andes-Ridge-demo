@@ -317,3 +317,34 @@ legend{font-weight:600;font-size:.92rem;margin-bottom:8px}
   .phead{padding:84px 0 56px}
   .toast{bottom:32px}
 }
+
+/* ---------- Area (zone) pages ---------- */
+.zone-head p{max-width:40em}
+.zone-head .lead{margin-bottom:.6em}
+.zone-head .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.zone-svc .svc div{padding:14px 18px}
+.zone-svc .svc h3{margin:0}
+.zone-duo{display:grid;gap:32px}
+.zone-duo .eyebrow{display:block;margin-bottom:12px}
+.zone-duo figure{margin:0}
+.zone-oth-h{font-size:1.4rem}
+.cta-band p{opacity:.85;margin:-8px auto 22px}
+.cta-band .btn-ghost{color:#fff}
+@media (min-width:720px){.svc-grid.zone-svc{grid-template-columns:repeat(3,1fr)}.svc-grid.zone-svc .svc,.svc-grid.zone-svc .svc:nth-child(-n+2){grid-column:auto}}
+@media (min-width:1024px){.zone-duo{grid-template-columns:1.3fr 1fr;align-items:start}}
+
+/* ---------- Demo welcome (ES) ---------- */
+body.welcome{min-height:100vh;display:grid;place-items:center;background:var(--blue);padding:24px;position:relative;overflow-x:hidden}
+.wel-bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;z-index:0;pointer-events:none}
+.wel{position:relative;z-index:1;width:100%;max-width:560px}
+.wel-card{background:var(--paper);border-radius:22px;padding:36px 28px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.wel-card>img{margin:0 auto}
+.wel-wave{font-size:2.2rem;margin:10px 0 0}
+.wel-card h1{font-size:clamp(1.7rem,5vw,2.3rem);margin:.2em 0 .5em}
+.wel-tips{list-style:none;padding:0;margin:18px 0;text-align:left;display:grid;gap:8px;font-size:.95rem;color:var(--muted)}
+.wel-tips li{background:var(--mist);border-radius:12px;padding:10px 14px}
+.wel-card .ctas{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.wel-card .ctas small{font-weight:400;opacity:.75}
+.wel-card [aria-disabled]{opacity:.6;pointer-events:none}
+.wel-by{margin:22px 0 0;font-size:.85rem;color:var(--muted)}
+@media (min-width:560px){.wel-card{padding:48px 44px}.wel-card .ctas{flex-direction:row;justify-content:center}}
