@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 88" role="img" aria-label="Andes Ridge Painting Co.">
+  <path d="M12 66 L39 18 L51 37 L65 9 L101 66 Z" fill="#C0623B"/>
+  <path d="M39 18 L46.5 31 L42 28.5 L38 32 L34.5 27 Z M65 9 L74 26 L68.5 23 L64 27.5 L60.5 22 L58.5 22.5 Z" fill="#F4EFE7"/>
+  <path d="M3 71 C18 54 36 50 56 58 C76 66 96 62 117 45 C114 56 99 72 76 73.5 C62 74.5 51 70 40 67.5 C27 64.5 14 66 3 71 Z" fill="#F4EFE7"/>
+  <path d="M22 62 C34 58 44 59 56 62.5 M60 65 C76 69 92 66 108 56 M30 66.5 C40 65 48 66.5 56 68.5" fill="none" stroke="#1E3A5F" stroke-width=".9" stroke-linecap="round" opacity=".35"/>
+  <path d="M15 81 C33 72 49 73 65 77.5 S 95 80 110 72" fill="none" stroke="#8DAA94" stroke-width="4.2" stroke-linecap="round"/>
+</svg>
