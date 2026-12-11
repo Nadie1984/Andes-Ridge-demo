@@ -90,27 +90,27 @@
   // Each question: key, prompt, options [en, es, value]
   var Q = {
     interior: [
-      ['rooms', ['How many rooms?', '¿Cuántas habitaciones?'], [['1 room', '1 habitación', 1], ['2–3 rooms', '2–3 habitaciones', 2.5], ['4–5 rooms', '4–5 habitaciones', 4.5], ['6+ / whole house', '6+ / casa completa', 7]]],
-      ['scope', ['What should we paint?', '¿Qué pintamos?'], [['Walls only', 'Solo paredes', 1], ['Walls + ceilings', 'Paredes + cielos', 1.25], ['Walls, ceilings & trim', 'Paredes, cielos y molduras', 1.45]]],
-      ['extra', ['Anything special?', '¿Algo especial?'], [['No, just a refresh', 'No, solo renovar', 1], ['Dark to light colors', 'De color oscuro a claro', 1.15], ['Some wall repairs', 'Algunas reparaciones', 1.1]]]
+      ['rooms', ['Nice, a fresh interior makes a big difference. How many rooms?', 'Buena, un cambio adentro se nota harto. ¿Cuántas habitaciones son?'], [['1 room', '1 habitación', 1], ['2–3 rooms', '2–3 habitaciones', 2.5], ['4–5 rooms', '4–5 habitaciones', 4.5], ['6+ / whole house', '6+ / casa completa', 7]]],
+      ['scope', ['Just the walls, or ceilings and trim too?', '¿Pintamos solo paredes, o también techos y molduras?'], [['Walls only', 'Solo paredes', 1], ['Walls + ceilings', 'Paredes + cielos', 1.25], ['Walls, ceilings & trim', 'Paredes, cielos y molduras', 1.45]]],
+      ['extra', ['Anything special, like covering a dark color or fixing the walls?', '¿Algo especial? Por ejemplo, tapar un color oscuro o arreglar la pared.'], [['No, just a refresh', 'No, solo renovar', 1], ['Dark to light colors', 'De color oscuro a claro', 1.15], ['Some wall repairs', 'Algunas reparaciones', 1.1]]]
     ],
     exterior: [
-      ['size', ['How big is the house?', '¿De qué tamaño es la casa?'], [['Under 1,500 sq ft', 'Menos de 1.500 pies²', 0], ['1,500–2,500 sq ft', '1.500–2.500 pies²', 1], ['Over 2,500 sq ft', 'Más de 2.500 pies²', 2]]],
-      ['stories', ['How many stories?', '¿Cuántos pisos?'], [['1 story', '1 piso', 1], ['2 stories', '2 pisos', 1.12], ['3 stories', '3 pisos', 1.3]]],
-      ['siding', ['What kind of siding?', '¿Qué tipo de revestimiento?'], [['Wood', 'Madera', 1.1], ['Fiber cement', 'Fibrocemento', 1], ['Brick', 'Ladrillo', 0.92], ['Not sure', 'No sé', 1]]],
-      ['cond', ['How does the paint look now?', '¿Cómo está la pintura ahora?'], [['Pretty good', 'Bastante bien', 1], ['Some peeling', 'Algo soltada', 1.15], ['Lots of peeling or rot', 'Muy soltada o madera dañada', 1.35]]]
+      ['size', ['Exterior it is. How big is the house?', 'Vamos con el exterior. ¿De qué tamaño es la casa?'], [['Under 1,500 sq ft', 'Menos de 1.500 pies²', 0], ['1,500–2,500 sq ft', '1.500–2.500 pies²', 1], ['Over 2,500 sq ft', 'Más de 2.500 pies²', 2]]],
+      ['stories', ['And how many stories?', '¿Y cuántos pisos tiene?'], [['1 story', '1 piso', 1], ['2 stories', '2 pisos', 1.12], ['3 stories', '3 pisos', 1.3]]],
+      ['siding', ['What’s the siding made of? It’s fine if you’re not sure.', '¿De qué es el revestimiento? Si no sabes, no hay problema.'], [['Wood', 'Madera', 1.1], ['Fiber cement', 'Fibrocemento', 1], ['Brick', 'Ladrillo', 0.92], ['Not sure', 'No sé', 1]]],
+      ['cond', ['How’s the paint holding up? Any peeling?', '¿Cómo está la pintura hoy? ¿Se está saliendo en alguna parte?'], [['Pretty good', 'Bastante bien', 1], ['Some peeling', 'Algo soltada', 1.15], ['Lots of peeling or rot', 'Muy soltada o madera dañada', 1.35]]]
     ],
     cabinets: [
-      ['size', ['How big is the kitchen?', '¿De qué tamaño es la cocina?'], [['Small (up to 20 doors)', 'Chica (hasta 20 puertas)', 0], ['Medium (20–35 doors)', 'Mediana (20–35 puertas)', 1], ['Large (35+ doors)', 'Grande (35+ puertas)', 2]]],
-      ['finish', ['What are they now?', '¿Cómo están ahora?'], [['Stained wood', 'Madera barnizada', 1.15], ['Already painted', 'Ya pintados', 1]]]
+      ['size', ['The kitchen! About how many doors?', '¡La cocina! ¿Más o menos cuántas puertas tiene?'], [['Small (up to 20 doors)', 'Chica (hasta 20 puertas)', 0], ['Medium (20–35 doors)', 'Mediana (20–35 puertas)', 1], ['Large (35+ doors)', 'Grande (35+ puertas)', 2]]],
+      ['finish', ['Are they stained wood or already painted?', '¿Hoy son de madera barnizada o ya están pintados?'], [['Stained wood', 'Madera barnizada', 1.15], ['Already painted', 'Ya pintados', 1]]]
     ],
     deck: [
-      ['size', ['How big is the deck?', '¿De qué tamaño es el deck?'], [['Under 200 sq ft', 'Menos de 200 pies²', 0], ['200–400 sq ft', '200–400 pies²', 1], ['Over 400 sq ft', 'Más de 400 pies²', 2]]],
-      ['type', ['Stain or paint?', '¿Teñido o pintura?'], [['Stain', 'Teñido', 1], ['Paint', 'Pintura', 1.1]]],
-      ['cond', ['Current condition?', '¿Cómo está ahora?'], [['Good', 'Bien', 1], ['Gray & weathered', 'Gris y gastado', 1.2]]]
+      ['size', ['A well kept deck is great to have. How big is it?', 'Un deck bien cuidado se disfruta mucho. ¿De qué tamaño es?'], [['Under 200 sq ft', 'Menos de 200 pies²', 0], ['200–400 sq ft', '200–400 pies²', 1], ['Over 400 sq ft', 'Más de 400 pies²', 2]]],
+      ['type', ['Would you like it stained or painted?', '¿Lo prefieres teñido o pintado?'], [['Stain', 'Teñido', 1], ['Paint', 'Pintura', 1.1]]],
+      ['cond', ['Is it in good shape, or gray and weathered?', '¿Está en buen estado o ya se ve gris y gastado?'], [['Good', 'Bien', 1], ['Gray & weathered', 'Gris y gastado', 1.2]]]
     ],
     drywall: [
-      ['scope', ['What needs fixing?', '¿Qué hay que reparar?'], [['A few small holes', 'Algunos hoyos chicos', 0], ['One large area', 'Un área grande', 1], ['Water damage', 'Daño por agua', 2]]]
+      ['scope', ['We can fix that. Small holes, one large area or water damage?', 'Eso tiene arreglo. ¿Son hoyos chicos, un área grande o daño por agua?'], [['A few small holes', 'Algunos hoyos chicos', 0], ['One large area', 'Un área grande', 1], ['Water damage', 'Daño por agua', 2]]]
     ]
   };
   var BASE = {
@@ -134,41 +134,41 @@
   // ---------- FAQ knowledge (simulated AI answers) ----------
   var FAQ = [
     { k: ['how long', 'take', 'days', 'demora', 'cuanto tiempo', 'dias', 'tarda'],
-      en: 'Most interior rooms take 1–2 days. A full exterior usually takes 4–7 days, depending on the weather. Cabinets take about a week, because each coat needs to cure.',
-      es: 'La mayoría de las habitaciones toma 1 a 2 días. Un exterior completo suele tomar 4 a 7 días, según el clima. Los gabinetes, alrededor de una semana, porque cada capa necesita secar bien.' },
+      en: 'Most rooms take 1 to 2 days and a full exterior 4 to 7, depending on weather. Cabinets take about a week.',
+      es: 'Una habitación suele tomar 1 a 2 días y un exterior 4 a 7, según el clima. Los gabinetes, cerca de una semana.' },
     { k: ['paint do you use', 'brand', 'sherwin', 'benjamin', 'behr', 'ppg', 'marca', 'que pintura'],
-      en: 'We use premium paints from leading brands like Sherwin-Williams, Benjamin Moore, Behr and PPG, chosen for each surface and for our mountain climate. We’ll walk you through the options at your visit.',
-      es: 'Usamos pinturas de primera calidad de marcas líderes como Sherwin-Williams, Benjamin Moore, Behr y PPG, elegidas según la superficie y nuestro clima de montaña. En la visita le explicamos las opciones.' },
+      en: 'We use Sherwin-Williams, Benjamin Moore, Behr and PPG, depending on the surface. We’ll pick one together at the visit.',
+      es: 'Usamos Sherwin-Williams, Benjamin Moore, Behr y PPG, según la superficie. En la visita vemos cuál te conviene.' },
     { k: ['insur', 'licens', 'seguro', 'licencia'],
-      en: 'Yes, we’re fully insured (example) and happy to send you a copy of our certificate before we start.',
-      es: 'Sí, tenemos seguro completo (ejemplo) y con gusto le enviamos el certificado antes de empezar.' },
+      en: 'Yes, we’re insured (example) and we’ll send you the certificate before we start.',
+      es: 'Sí, estamos asegurados (ejemplo) y te mandamos el certificado antes de empezar.' },
     { k: ['warrant', 'guarantee', 'garantia'],
-      en: 'Every job comes with a 2-year workmanship warranty (example). If something isn’t right, we come back and fix it.',
-      es: 'Todos los trabajos tienen garantía de 2 años en mano de obra (ejemplo). Si algo no queda bien, volvemos y lo arreglamos.' },
+      en: 'Our workmanship has a 2-year warranty (example). If something’s off, we come back and fix it.',
+      es: 'La mano de obra tiene 2 años de garantía (ejemplo). Si algo queda mal, volvemos a arreglarlo.' },
     { k: ['area', 'serve', 'where', 'zona', 'atienden', 'donde', 'weaverville', 'black mountain', 'woodfin', 'hendersonville', 'asheville', 'marshall', 'mars hill'],
-      en: 'We’re based in Weaverville and work in Weaverville, Black Mountain, Asheville, Woodfin and Hendersonville. Nearby? Just ask, we often can.',
-      es: 'Estamos en Weaverville y trabajamos en Weaverville, Black Mountain, Asheville, Woodfin y Hendersonville. ¿Está cerca? Pregúntenos, muchas veces podemos.' },
+      en: 'We’re in Weaverville and also cover Black Mountain, Asheville, Woodfin and Hendersonville. If you’re nearby, just ask.',
+      es: 'Estamos en Weaverville y vamos a Black Mountain, Asheville, Woodfin y Hendersonville. Si estás cerca, pregunta igual.' },
     { k: ['be home', 'at home', 'en casa', 'estar en casa'],
-      en: 'Not necessarily. Many clients leave us a key or a code. We’ll send you a photo update at the end of each day.',
-      es: 'No necesariamente. Muchos clientes nos dejan una llave o un código. Le enviamos fotos del avance al final de cada día.' },
+      en: 'You don’t have to be. Many clients leave a key or code, and we send photos at the end of each day.',
+      es: 'No hace falta. Muchos clientes nos dejan llave o código, y mandamos fotos al final del día.' },
     { k: ['weather', 'winter', 'rain', 'cold', 'snow', 'clima', 'invierno', 'lluvia', 'frio', 'nieve'],
-      en: 'Exterior paint needs dry days above about 50°F, so in winter we focus on interiors and plan exteriors for spring. Booking early gets you the best dates.',
-      es: 'La pintura exterior necesita días secos sobre unos 10 °C, así que en invierno nos enfocamos en interiores y planificamos los exteriores para primavera. Reservar temprano le asegura las mejores fechas.' },
+      en: 'Outdoor painting needs dry days above about 50°F. In winter we do interiors and plan exteriors for spring.',
+      es: 'Afuera necesitamos días secos y sobre unos 10 °C. En invierno hacemos interiores y dejamos los exteriores para primavera.' },
     { k: ['color', 'colour', 'colores'],
-      en: 'We can help you pick colors! At the visit we bring real color samples and can paint test swatches on your wall.',
-      es: '¡Le ayudamos a elegir colores! En la visita llevamos muestras reales y podemos pintar pruebas en su pared.' },
+      en: 'We can help. We bring samples and can paint test swatches on your wall.',
+      es: 'Te ayudamos. Llevamos muestras y podemos hacer pruebas en tu pared.' },
     { k: ['lead', 'plomo', '1978'],
-      en: 'For homes built before 1978 we follow EPA lead-safe practices (example) to protect your family.',
-      es: 'En casas construidas antes de 1978 seguimos las prácticas de seguridad por plomo de la EPA (ejemplo) para proteger a su familia.' },
+      en: 'If it was built before 1978, we follow EPA lead-safe practices (example).',
+      es: 'Si es anterior a 1978, trabajamos con las normas de la EPA para plomo (ejemplo).' },
     { k: ['pay', 'deposit', 'card', 'pago', 'pagar', 'anticipo', 'tarjeta'],
-      en: 'We ask for a small deposit to book your dates and the rest when you’re happy with the final walkthrough. We take card, check and Zelle.',
-      es: 'Pedimos un pequeño anticipo para reservar las fechas y el resto cuando usted queda conforme en la revisión final. Aceptamos tarjeta, cheque y Zelle.' },
+      en: 'A small deposit books your dates, and you pay the rest once you’re happy. We take card, check and Zelle.',
+      es: 'Pedimos un anticipo chico para reservar y el resto cuando quedes conforme. Aceptamos tarjeta, cheque y Zelle.' },
     { k: ['spanish', 'espanol', 'hablan'],
-      en: '¡Sí! We speak English and Spanish. You can switch the site to Spanish with the ES button at the top.',
-      es: '¡Claro! Hablamos inglés y español. José y Lucía lo atienden en el idioma que prefiera.' },
+      en: 'We speak English and Spanish, whichever you like.',
+      es: 'Hablamos español e inglés, como te acomode.' },
     { k: ['human', 'person', 'call', 'phone', 'talk', 'llamar', 'telefono', 'hablar con', 'persona', 'whatsapp'],
       en: 'Of course! You can call or WhatsApp José at (828) 555-0147, Mon–Fri 7:30 AM – 5:30 PM.',
-      es: '¡Por supuesto! Puede llamar o escribir por WhatsApp a José al (828) 555-0147, de lunes a viernes de 7:30 a 17:30.' }
+      es: '¡Por supuesto! Puedes llamar o escribir por WhatsApp a José al (828) 555-0147, de lunes a viernes de 7:30 a 17:30.' }
   ];
   var PRICE_WORDS = ['price', 'cost', 'how much', 'estimate', 'quote', 'precio', 'cuanto', 'cotiz', 'estimado', 'valor', 'presupuesto'];
   var BOOK_WORDS = ['book', 'visit', 'appointment', 'schedule', 'agendar', 'visita', 'cita', 'agenda'];
@@ -198,7 +198,7 @@
   function labels() {
     if (!root) return;
     root.querySelector('.aic-sub').innerHTML = '<i class="aic-dot"></i>' + L('AI assistant · replies instantly', 'Asistente con IA · responde al instante');
-    input.placeholder = L('Type your question…', 'Escriba su pregunta…');
+    input.placeholder = L('Type your question…', 'Escribe tu pregunta…');
     root.querySelector('.aic-ft').textContent = L('Demo: AI replies are simulated. Prices are examples.', 'Demo: respuestas de IA simuladas. Precios de ejemplo.');
   }
   function open() {
@@ -236,45 +236,45 @@
     return [
       { t: L('Get a price estimate', 'Pedir un estimado de precio'), fn: startEstimate, primary: true },
       { t: L('Book a free visit', 'Agendar visita gratis'), fn: goBook },
-      { t: L('Ask a question', 'Hacer una pregunta'), fn: function () { bot(L('Sure! Type your question below. For example: <i>“Do you work in winter?”</i> or <i>“What paint do you use?”</i>', '¡Claro! Escriba su pregunta abajo. Por ejemplo: <i>“¿Trabajan en invierno?”</i> o <i>“¿Qué pintura usan?”</i>')); input.focus(); } }
+      { t: L('Ask a question', 'Hacer una pregunta'), fn: function () { bot(L('Sure! Type your question below. For example: <i>“Do you work in winter?”</i> or <i>“What paint do you use?”</i>', '¡Claro! Escribe tu pregunta abajo. Por ejemplo: <i>“¿Trabajan en invierno?”</i> o <i>“¿Qué pintura usan?”</i>')); input.focus(); } }
     ];
   }
   function greet() {
-    bot(L('Hi there! 👋 I’m the Andes Ridge assistant.', '¡Hola! 👋 Soy el asistente de Andes Ridge.'), null, 500);
-    bot(L('I can give you an <b>instant price estimate</b>, answer your questions, or <b>book a free visit</b>. What would you like to do?', 'Puedo darle un <b>estimado de precio al instante</b>, responder sus preguntas o <b>agendar una visita gratis</b>. ¿Qué le gustaría hacer?'), mainChips());
+    bot(L('Hi! 👋 I’m Andes Ridge’s virtual assistant. What would you like to freshen up at home?', '¡Hola! 👋 Soy el asistente virtual de Andes Ridge. ¿Qué te gustaría renovar en tu casa?'), null, 500);
+    bot(L('I can give you a ballpark price, answer questions or book a free visit.', 'Puedo darte un precio aproximado, responder dudas o agendar una visita gratis.'), mainChips());
   }
 
   function startEstimate() {
     C.svc = null; C.qi = 0; C.a = {}; C.ans = [];
     var chips = Object.keys(AR.SVC).map(function (k) { return { t: AR.SVC[k][lang()], fn: function () { C.svc = k; ask(); } }; });
-    bot(L('Great! What would you like us to paint?', '¡Perfecto! ¿Qué le gustaría pintar?'), chips);
+    bot(L('Sure, just a few quick questions. What do you want painted?', 'Dale, son un par de preguntas cortas. ¿Qué quieres pintar?'), chips);
   }
   function ask() {
     var qs = Q[C.svc];
     if (C.qi >= qs.length) return askWhen();
     var q = qs[C.qi], i = lang() === 'es' ? 1 : 0;
-    bot(q[1][i], q[2].map(function (o) { return { t: o[i], fn: function () { C.a[q[0]] = o[2]; C.ans.push(o[0]); C.qi++; ask(); } }; }));
+    bot(q[1][i], q[2].map(function (o) { return { t: o[i], fn: function () { C.a[q[0]] = o[2]; C.ans.push(o[lang() === 'es' ? 1 : 0]); C.qi++; ask(); } }; }));
   }
   function askWhen() {
     var o = [['As soon as possible', 'Lo antes posible'], ['In 1–3 months', 'En 1 a 3 meses'], ['Just planning', 'Solo estoy planificando']];
-    bot(L('Last one: when would you like to start?', 'Última pregunta: ¿cuándo le gustaría empezar?'), o.map(function (x) { return { t: x[lang() === 'es' ? 1 : 0], fn: function () { C.when = x[0]; showEstimate(); } }; }));
+    bot(L('Last one: when are you hoping to start?', 'Última: ¿para cuándo lo tienes pensado?'), o.map(function (x) { return { t: x[lang() === 'es' ? 1 : 0], fn: function () { C.when = x[0]; showEstimate(); } }; }));
   }
   function showEstimate() {
     var e = C.est = estimate(C.svc, C.a);
-    bot(L('Thanks! Let me calculate that for you…', '¡Gracias! Déjeme calcularlo…'), null, 500);
-    var card = '<div class="est"><span class="est-k">' + L('Your instant estimate', 'Su estimado al instante') + '</span>' +
+    bot(L('Okay, give me a second to work it out.', 'Ya, dame un segundo que saco la cuenta.'), null, 500);
+    var card = '<div class="est"><span class="est-k">' + L('Your instant estimate', 'Tu estimado al instante') + '</span>' +
       '<b class="est-v">' + money(e[0]) + ' – ' + money(e[1]) + '</b>' +
       '<span class="est-s">' + AR.SVC[C.svc][lang()] + ' · ' + esc(C.ans.join(' · ')) + '</span>' +
       '<ul><li>' + L('Includes prep, premium paint and daily cleanup', 'Incluye preparación, pintura premium y limpieza diaria') + '</li><li>' + L('Exact price after a free 30-min visit', 'Precio exacto tras una visita gratis de 30 min') + '</li></ul>' +
       '<span class="tag-ex">' + L('Example prices', 'Precios de ejemplo') + '</span></div>';
     bot(card, null, 1400);
-    bot(L('Most homes like yours land in the middle of that range. Want to lock in an exact price?', 'La mayoría de las casas como la suya quedan en la mitad de ese rango. ¿Quiere tener el precio exacto?'), [
+    bot(L('Want to book the visit, or should I send you this estimate?', '¿Quieres agendar la visita o prefieres que te mande este estimado?'), [
       { t: L('Book a free visit', 'Agendar visita gratis'), fn: goBook, primary: true },
-      { t: L('Text me this estimate', 'Envíenme este estimado'), fn: askName },
-      { t: L('I have a question', 'Tengo una pregunta'), fn: function () { bot(L('Of course, type it below 👇', 'Claro, escríbala abajo 👇')); input.focus(); } }
+      { t: L('Text me this estimate', 'Mándenme este estimado'), fn: askName },
+      { t: L('I have a question', 'Tengo una pregunta'), fn: function () { bot(L('Of course, type it below 👇', 'Claro, escríbela abajo 👇')); input.focus(); } }
     ]);
   }
-  function askName() { C.await = 'name'; bot(L('Happy to! What’s your first name?', '¡Con gusto! ¿Cuál es su nombre?')); input.focus(); }
+  function askName() { C.await = 'name'; bot(L('Sure. What’s your first name?', 'Claro. ¿Cómo te llamas?')); input.focus(); }
   function saveLead(contact) {
     var svc = C.svc || 'interior';
     AR.addLead({ name: C.name || 'Website visitor', town: '—', service: svc, detail: C.ans.join(', '), est: C.est || [0, 0], source: 'chat', status: 'nueva', phone: contact,
@@ -284,27 +284,38 @@
   function goBook() {
     try { sessionStorage.setItem('ar-book', JSON.stringify({ svc: C.svc, est: C.est, name: C.name })); } catch (e) {}
     var here = document.getElementById('visit');
-    if (here) { bot(L('Perfect, pick a day and time on the calendar 📅', 'Perfecto, elija día y hora en el calendario 📅'), null, 400).then(function () { setTimeout(function () { if (!window.matchMedia('(min-width:1024px)').matches) close(); here.scrollIntoView({ behavior: 'smooth' }); AR.prefillBooking && AR.prefillBooking(); }, 700); }); }
-    else { bot(L('Perfect! Taking you to our calendar 📅', '¡Perfecto! Lo llevo a nuestro calendario 📅'), null, 400).then(function () { setTimeout(function () { location.href = 'quote.html' + (lang() === 'es' ? '?lang=es' : '') + '#visit'; }, 700); }); }
+    if (here) { bot(L('Great, pick a day and time on the calendar 📅', 'Perfecto, elige el día y la hora en el calendario 📅'), null, 400).then(function () { setTimeout(function () { if (!window.matchMedia('(min-width:1024px)').matches) close(); here.scrollIntoView({ behavior: 'smooth' }); AR.prefillBooking && AR.prefillBooking(); }, 700); }); }
+    else { bot(L('Perfect! Taking you to our calendar 📅', '¡Perfecto! Te llevo a nuestro calendario 📅'), null, 400).then(function () { setTimeout(function () { location.href = 'quote.html' + (lang() === 'es' ? '?lang=es' : '') + '#visit'; }, 700); }); }
   }
+
+  var EXTRA = [
+    { r: /\b(bot|robot|are you (a )?(real|human|person)|eres (una? )?(persona|humano|real|bot))/, en: 'I’m a virtual assistant. If you’d rather talk to José, call or message him at (828) 555-0147.', es: 'Soy un asistente virtual. Si prefieres hablar con José, llámalo o escríbele al (828) 555-0147.' },
+    { r: /\b(expensive|too much|caro|carisimo)\b/, en: 'I understand. At the visit we can look at what to do first so it fits your budget.', es: 'Te entiendo. En la visita se puede ver qué hacer primero para ajustarlo a tu presupuesto.' },
+    { r: /\b(complain|complaint|reclamo|queja)/, en: 'I’m sorry that happened. To sort it out properly, please talk to José at (828) 555-0147.', es: 'Lamento que haya pasado eso. Para resolverlo bien, habla directo con José al (828) 555-0147.' },
+    { r: /\b(urgent|asap|emergency|urgente|emergencia)\b/, en: 'If it can’t wait, call (828) 555-0147, Monday to Friday, 7:30 AM to 5:30 PM.', es: 'Si no puede esperar, llama al (828) 555-0147, de lunes a viernes de 7:30 a 17:30.' },
+    { r: /\b(not sure|just looking|no estoy segur|solo miro|solo mirando)/, en: 'No rush. If it helps, the gallery has before and after examples.', es: 'Tranqui, puedes mirar sin apuro. Si te sirve, la galería tiene ejemplos de antes y después.' },
+    { r: /\b(bye|goodbye|chao|adios|hasta luego)\b/, en: 'Take care. I’m here if anything else comes up.', es: 'Que te vaya bien. Aquí estoy si te surge otra duda.' }
+  ];
 
   function handle(text) {
     var t = norm(text);
     if (C.await === 'name') {
       C.name = text.split(' ')[0].replace(/[^\p{L}'-]/gu, '').slice(0, 20) || text.slice(0, 20); C.await = 'contact';
-      return bot(L('Nice to meet you, ' + esc(C.name) + '! What’s the best phone number or email to send it to?', '¡Mucho gusto, ' + esc(C.name) + '! ¿A qué teléfono o correo se lo enviamos?'));
+      return bot(L('Nice to meet you, ' + esc(C.name) + '. Should I send it to a phone or an email?', 'Un gusto, ' + esc(C.name) + '. ¿Te lo mando a un teléfono o a un correo?'));
     }
     if (C.await === 'contact') {
       C.await = null; saveLead(text.slice(0, 60));
-      return bot(L('Done ✅ We sent your estimate. José will also reach out within 24 hours to answer any questions. <span class="tag-ex">Demo: nothing is really sent</span>', '¡Listo! ✅ Le enviamos su estimado. José también lo contactará en menos de 24 horas para resolver sus dudas. <span class="tag-ex">Demo: no se envía nada real</span>'),
+      return bot(L('All set, ' + esc(C.name) + ', I’ve noted it. (Demo: nothing is actually sent.)', 'Listo, ' + esc(C.name) + ', quedó anotado. (Demo: no se envía nada real.)'),
         [{ t: L('Book a free visit', 'Agendar visita gratis'), fn: goBook, primary: true }, { t: L('Ask a question', 'Hacer una pregunta'), fn: function () { input.focus(); } }]);
     }
-    if (/^(hi|hello|hey|hola|buenas|buenos)/.test(t)) return bot(L('Hello! 😊 How can I help you today?', '¡Hola! 😊 ¿En qué le puedo ayudar hoy?'), mainChips());
-    if (/(thank|gracias)/.test(t)) return bot(L('You’re welcome! Anything else I can help with?', '¡De nada! ¿Le ayudo en algo más?'), mainChips());
-    if (PRICE_WORDS.some(function (w) { return t.indexOf(w) > -1; })) { bot(L('I can give you a price range right now. It takes about 30 seconds.', 'Le puedo dar un rango de precio ahora mismo. Toma unos 30 segundos.')); return startEstimate(); }
+    for (var j = 0; j < EXTRA.length; j++) if (EXTRA[j].r.test(t)) return bot(EXTRA[j][lang()], mainChips());
+    if (/^(hi|hello|hey|hola|buenas|buenos)/.test(t)) return bot(L('Hi, glad you stopped by. How can I help?', '¡Hola! Qué bueno que pasaste. ¿En qué te ayudo?'), mainChips());
+    if (/(thank|gracias)/.test(t)) return bot(L('You’re welcome! Anything else?', '¡De nada! ¿Te ayudo con algo más?'), mainChips());
+    if (/(how long|cuanto (se )?(tiempo|demora|tarda))/.test(t)) return bot(FAQ[0][lang()], mainChips());
+    if (PRICE_WORDS.some(function (w) { return t.indexOf(w) > -1; })) { bot(L('I can give you a price range right now. It takes about 30 seconds.', 'Te puedo dar un rango de precio ahora mismo. Toma unos 30 segundos.')); return startEstimate(); }
     for (var i = 0; i < FAQ.length; i++) if (FAQ[i].k.some(function (w) { return t.indexOf(w) > -1; })) return bot(FAQ[i][lang()], [{ t: L('Get a price estimate', 'Pedir un estimado'), fn: startEstimate, primary: true }, { t: L('Book a free visit', 'Agendar visita gratis'), fn: goBook }]);
     if (BOOK_WORDS.some(function (w) { return t.indexOf(w) > -1; })) return goBook();
-    bot(L('Good question! I’ll pass it to José so he can answer you personally. Meanwhile, I can give you an instant estimate or book a visit.', '¡Buena pregunta! Se la paso a José para que le responda personalmente. Mientras tanto, le puedo dar un estimado o agendar una visita.'), mainChips());
+    bot(L('I don’t know that one. José can answer you at (828) 555-0147.', 'Esa no me la sé. José te puede responder al (828) 555-0147.'), mainChips());
   }
 
   // open chat from bubble and "#chat" links
