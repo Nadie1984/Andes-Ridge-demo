@@ -56,7 +56,7 @@
     var big = nuevos.slice().sort(function (a, b) { return (b.est ? b.est[1] : 0) - (a.est ? a.est[1] : 0); })[0];
 
     var resumen = 'Hoy tiene <b>' + hoyV.length + (hoyV.length === 1 ? ' visita' : ' visitas') + '</b>' + (hoyV[0] ? ', la primera a las ' + hoyV[0].time + ' con ' + esc(hoyV[0].name) : '') + '. ' +
-      'Llegaron <b>' + nuevos.length + (nuevos.length === 1 ? ' cliente nuevo' : ' clientes nuevos') + '</b>' + (big ? '; le conviene llamar primero a <b>' + esc(big.name) + '</b> (' + SVC(big.service).toLowerCase() + ', ' + range(big.est) + ')' : '') + '. ' +
+      (nuevos.length === 1 ? 'Llegó <b>1 cliente nuevo</b>' : 'Llegaron <b>' + nuevos.length + ' clientes nuevos</b>') + (big ? '; le conviene llamar primero a <b>' + esc(big.name) + '</b> (' + SVC(big.service).toLowerCase() + ', ' + range(big.est) + ')' : '') + '. ' +
       (porCerrar.length ? 'Hay ' + porCerrar.length + ' cotización esperando respuesta: ya le mandé un recordatorio a ' + esc(first(porCerrar[0].name)) + '. ' : '') +
       (sinResp.length ? 'Y tiene ' + sinResp.length + (sinResp.length === 1 ? ' reseña' : ' reseñas') + ' sin responder.' : '');
 
