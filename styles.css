@@ -620,3 +620,4 @@ body.panel-page{background:#F1EDE6;padding-bottom:84px}
 .pn-flow li::before{content:"○";position:absolute;left:4px;color:var(--muted)}
 .pn-flow li.ok::before{content:"✓";color:var(--pine)}
 .pn-flow li.ok::marker{content:none}
+.pn-auto li{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:0}

@@ -205,10 +205,10 @@
     $('#t-resenas').innerHTML = '<h1 class="pn-h1">Reseñas</h1>' +
       '<div class="pn-rhead"><div><b class="pn-big">' + (sum / cnt).toFixed(1).replace('.', ',') + '</b>' + stars(5) + '<small>' + cnt + ' reseñas en Google <span class="tag-ex">Ejemplo</span></small></div>' +
       '<div class="pn-card pn-auto"><h3>🤖 Pedido automático de reseñas</h3><ul>' +
-        '<li><span class="tg on"></span>Pedir reseña <b>2 horas</b> después de marcar el trabajo como terminado</li>' +
-        '<li><span class="tg on"></span>Recordatorio si no responde, a los <b>3 días</b></li>' +
-        '<li><span class="tg on"></span>Máximo <b>2 mensajes</b> por cliente, para no molestar</li>' +
-        '<li><span class="tg on"></span>Avisarme por WhatsApp si llega una reseña de 3 estrellas o menos</li></ul></div></div>' +
+        '<li><span class="tg on"></span><span>Pedir reseña <b>2 horas</b> después de marcar el trabajo como terminado</span></li>' +
+        '<li><span class="tg on"></span><span>Recordatorio si no responde, a los <b>3 días</b></span></li>' +
+        '<li><span class="tg on"></span><span>Máximo <b>2 mensajes</b> por cliente, para no molestar</span></li>' +
+        '<li><span class="tg on"></span><span>Avisarme por WhatsApp si llega una reseña de 3 estrellas o menos</span></li></ul></div></div>' +
       '<h2 class="pn-h2">Trabajos en curso</h2>' +
       (cur.length ? '<ul class="pn-list">' + cur.map(function (j) { return '<li class="pn-todo"><span class="pn-ic">🖌️</span><div><b>' + esc(j.name) + '</b> · ' + SVC(j.service) + '<small>' + esc(j.town) + '</small></div><div class="pn-acts"><a href="#" class="pbtn" data-finish="' + j.id + '">✓ Marcar terminado</a></div></li>'; }).join('') + '</ul>' : '<p class="pn-empty">No hay trabajos en curso.</p>') +
       (ped.length ? '<h2 class="pn-h2">Pedidos enviados</h2><ul class="pn-list">' + ped.map(function (j) {
