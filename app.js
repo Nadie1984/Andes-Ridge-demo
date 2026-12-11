@@ -68,12 +68,15 @@
   document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', resetReviews); });
   resetReviews();
   // Quote form (demo): validate, remember first name, go to thank-you page
-  var form = document.querySelector('.qform');
+  var form = document.querySelector('form.qform:not(.bk-form)');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault(); var ok = true;
     form.querySelectorAll('[required]').forEach(function (i) { var bad = !i.value.trim(); i.classList.toggle('err', bad); if (bad) ok = false; });
     if (!ok) { toast(lang() === 'es' ? 'Por favor complete su nombre y teléfono.' : 'Please add your name and phone.'); return; }
     try { sessionStorage.setItem('ar-name', form.name.value.trim().split(' ')[0]); } catch (x) {}
+    if (window.AR && AR.addLead) { var sv = ['interior','exterior','cabinets','deck','drywall','interior'][form.service.selectedIndex] || 'interior';
+      AR.addLead({ name: form.name.value.trim(), town: (form.zip.value.trim() || '—'), service: sv, detail: form.size.value.trim(), est: null, source: 'web', status: 'nueva', phone: form.phone.value.trim(),
+        msg: form.msg.value.trim() || 'Quote request form', sum: 'Llenó el formulario de cotización (' + AR.SVC[sv].es.toLowerCase() + (form.size.value.trim() ? ', ' + form.size.value.trim() : '') + ').' + (form.msg.value.trim() ? ' Mensaje: “' + form.msg.value.trim() + '”.' : '') }); }
     location.href = 'thanks.html';
   });
   var tn = document.querySelector('.tname');
