@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1E3A5F">
 <link rel="icon" href="assets/logo/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -51,10 +51,45 @@
   <p class="lead" data-es="Sin presión ni compromiso. Elija lo que más le acomode.">No pressure, no obligation. Choose what works best for you.</p>
 </div></section><section style="padding-top:16px"><div class="wrap">
  <div class="paths">
-  <a class="path" id="chat" href="#chat"><i><svg class="ico"><use href="#i-chat"/></svg></i><h3 data-es="Estimado al instante">Instant estimate</h3><p data-es="Responda unas preguntas en nuestro chat y reciba un rango de precio en menos de un minuto.">Answer a few questions in our chat and get a price range in under a minute.</p><span class="soon"><span data-es="Se construye en la Fase 4">Built in Phase 4</span></span></a>
-  <a class="path" href="#visit"><i><svg class="ico"><use href="#i-cal"/></svg></i><h3 data-es="Agende una visita gratis">Book a free visit</h3><p data-es="Elija día y hora, vamos a medir y le damos una cotización exacta.">Pick a day and time and we'll come measure and give you an exact quote.</p><span class="soon"><span data-es="Se construye en la Fase 4">Built in Phase 4</span></span></a>
+  <a class="path" id="chat" href="#chat"><i><svg class="ico"><use href="#i-chat"/></svg></i><h3 data-es="Estimado al instante">Instant estimate</h3><p data-es="Responda unas preguntas en nuestro chat y reciba un rango de precio en menos de un minuto.">Answer a few questions in our chat and get a price range in under a minute.</p><span class="soon ai">✨ <span data-es="Con IA">AI powered</span></span></a>
+  <a class="path" href="#visit"><i><svg class="ico"><use href="#i-cal"/></svg></i><h3 data-es="Agende una visita gratis">Book a free visit</h3><p data-es="Elija día y hora, vamos a medir y le damos una cotización exacta.">Pick a day and time and we'll come measure and give you an exact quote.</p><span class="soon"><span data-es="Agenda en línea">Online booking</span></span></a>
   <a class="path demo-call" href="#form"><i><svg class="ico"><use href="#i-phone"/></svg></i><h3 data-es="Hable con nosotros">Talk to us</h3><p data-es="Llame o escriba por WhatsApp al (828) 555-0147.">Call or WhatsApp (828) 555-0147.</p></a>
  </div>
+ <section class="book" id="visit" aria-labelledby="bk-h">
+  <div class="bk-steps">
+   <span class="eyebrow" data-es="Visita gratis · 30 minutos">Free visit · 30 minutes</span>
+   <h2 id="bk-h" data-es="Agende su visita gratis">Book your free visit</h2>
+   <p class="lead" data-es="Vamos a su casa, medimos, conversamos colores y le enviamos una cotización exacta por escrito en 24 horas.">We come to your home, measure, talk colors and send you an exact written quote within 24 hours.</p>
+   <h3 class="bk-lbl"><span class="n">1</span><span data-es="Elija un día">Pick a day</span></h3>
+   <div class="bk-days" role="group" aria-label="Days"></div>
+   <h3 class="bk-lbl"><span class="n">2</span><span data-es="Elija una hora">Pick a time</span></h3>
+   <div class="bk-times" role="group" aria-label="Times"></div>
+   <form class="bk-form qform" hidden novalidate>
+    <h3 class="bk-lbl" style="margin:0"><span class="n">3</span><span data-es="Sus datos">Your details</span></h3>
+    <p class="bk-sum"></p>
+    <div class="grid2">
+     <label><span data-es="Su nombre">Your name</span><input name="name" required autocomplete="name"></label>
+     <label><span data-es="Teléfono">Phone</span><input name="phone" type="tel" required autocomplete="tel"></label>
+    </div>
+    <label><span data-es="Dirección de la visita">Visit address</span><input name="address" required autocomplete="street-address"></label>
+    <label><span data-es="¿Qué necesita pintar?">What do you need painted?</span><select name="service"><option value="interior" data-es="Pintura interior">Interior painting</option><option value="exterior" data-es="Pintura exterior">Exterior painting</option><option value="cabinets" data-es="Gabinetes de cocina">Kitchen cabinets</option><option value="deck" data-es="Decks">Deck staining &amp; painting</option><option value="drywall" data-es="Reparación de drywall">Drywall repair</option></select></label>
+    <label><span data-es="Nota para José (opcional)">Note for José (optional)</span><textarea name="notes" rows="2"></textarea></label>
+    <label class="chk"><input type="checkbox" name="remind" checked><span data-es="Envíenme un recordatorio por mensaje el día antes">Text me a reminder the day before</span></label>
+    <button class="btn" type="submit"><svg class="ico"><use href="#i-cal"/></svg><span data-es="Confirmar visita">Confirm my visit</span></button>
+    <p class="demo-flag"><span data-es="Sitio demo: no se agenda nada real.">Demo site: nothing is really booked.</span></p>
+   </form>
+  </div>
+  <div class="bk-done" hidden>
+   <div class="bk-ok"><svg class="ico"><use href="#i-check"/></svg></div>
+   <h2><span data-es="¡Listo">You're booked</span>, <span class="bk-first"></span>!</h2>
+   <p class="bk-when"></p>
+   <p class="lead" data-es="José irá a medir y conversar colores. Le enviamos la cotización exacta en menos de 24 horas.">José will come to measure and talk colors. You'll get your exact quote within 24 hours.</p>
+   <div class="sms"><span class="sms-h" data-es="Mensaje automático que recibe el cliente">Automatic text you receive</span><p class="sms-txt"></p></div>
+   <p class="bk-rem"></p>
+   <div class="ctas"><button type="button" class="btn btn-blue bk-ics"><svg class="ico"><use href="#i-cal"/></svg><span data-es="Agregar a mi calendario">Add to my calendar</span></button><button type="button" class="btn btn-ghost bk-again" style="color:var(--blue)"><span data-es="Agendar otra">Book another</span></button></div>
+   <p class="demo-flag"><span data-es="Sitio demo: no se envió ningún mensaje real.">Demo site: no real message was sent.</span></p>
+  </div>
+ </section>
  <form class="qform" id="form" action="thanks.html" method="get" novalidate>
   <h2 data-es="O envíenos sus datos">Or send us your details</h2>
   <div class="grid2">
@@ -97,6 +132,7 @@
   <a class="q" href="quote.html"><svg class="ico"><use href="#i-quote"/></svg><span data-es="Cotización gratis">Free Quote</span></a>
 </nav>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
+<script src="ai.js?v=5"></script>
 </body>
 </html>
