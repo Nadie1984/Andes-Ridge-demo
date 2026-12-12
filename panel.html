@@ -8,35 +8,49 @@
 <meta name="theme-color" content="#1E3A5F">
 <link rel="icon" href="assets/logo/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="crm.css?v=5">
 </head>
 <body class="panel-page">
 <header class="pn-hd">
   <a class="brand" href="welcome.html" aria-label="Volver a la bienvenida"><img src="assets/logo/icon-dark.svg" alt="" width="46" height="34"><span><b>Andes Ridge</b><small>PANEL DEL PINTOR</small></span></a>
   <a class="pn-site" href="index.html" target="_blank" rel="noopener">Ver mi sitio ↗</a>
 </header>
-<p class="pn-demo">Panel de ejemplo: todos los clientes, montos y reseñas son inventados.</p>
+<p class="pn-demo">Panel de ejemplo: clientes, montos y reseñas inventados. Lo que usted cree se guarda en este aparato.</p>
 
+<div class="pn-shell">
 <nav class="pn-tabs" aria-label="Secciones del panel">
   <button type="button" data-tab="hoy" aria-pressed="true"><span class="ti">🏠</span>Hoy</button>
-  <button type="button" data-tab="clientes" aria-pressed="false"><span class="ti">💬</span>Clientes<b class="pn-badge" data-badge="clientes"></b></button>
+  <button type="button" data-tab="clientes" aria-pressed="false"><span class="ti">👥</span>Clientes<b class="pn-badge" data-badge="clientes"></b></button>
+  <button type="button" data-tab="trabajos" aria-pressed="false"><span class="ti">📝</span>Trabajos</button>
   <button type="button" data-tab="agenda" aria-pressed="false"><span class="ti">📅</span>Agenda</button>
-  <button type="button" data-tab="resenas" aria-pressed="false"><span class="ti">⭐</span>Reseñas<b class="pn-badge" data-badge="resenas"></b></button>
-  <button type="button" data-tab="informe" aria-pressed="false"><span class="ti">📈</span>Informe</button>
+  <button type="button" data-tab="cobros" aria-pressed="false"><span class="ti">💵</span>Cobros<b class="pn-badge" data-badge="cobros"></b></button>
+  <button type="button" data-tab="resenas" aria-pressed="false" class="m-hide"><span class="ti">⭐</span>Reseñas<b class="pn-badge" data-badge="resenas"></b></button>
+  <button type="button" data-tab="informe" aria-pressed="false" class="m-hide"><span class="ti">📈</span>Informe</button>
+  <button type="button" data-tab="ajustes" aria-pressed="false" class="m-hide"><span class="ti">⚙️</span>Ajustes</button>
+  <button type="button" data-tab="mas" aria-pressed="false" class="d-hide"><span class="ti">☰</span>Más<b class="pn-badge" data-badge="mas"></b></button>
 </nav>
 
 <main class="pn-main">
   <section class="pn-sec" id="t-hoy"></section>
   <section class="pn-sec" id="t-clientes" hidden></section>
+  <section class="pn-sec" id="t-ficha" hidden></section>
+  <section class="pn-sec" id="t-trabajos" hidden></section>
   <section class="pn-sec" id="t-agenda" hidden></section>
+  <section class="pn-sec" id="t-cobros" hidden></section>
   <section class="pn-sec" id="t-resenas" hidden></section>
   <section class="pn-sec" id="t-informe" hidden></section>
-  <p class="pn-foot">Demo diseñado por <b>Pedro Salinas</b> · <a href="https://pedrosalinas.cl" target="_blank" rel="noopener">pedrosalinas.cl</a> · <button type="button" class="pn-reset">Reiniciar datos del demo</button></p>
+  <section class="pn-sec" id="t-ajustes" hidden></section>
+  <section class="pn-sec" id="t-mas" hidden></section>
+  <p class="pn-foot">Demo diseñado por <b>Pedro Salinas</b> · <a href="https://pedrosalinas.cl" target="_blank" rel="noopener">pedrosalinas.cl</a></p>
 </main>
+</div>
 
+<button type="button" class="pn-fab" data-act="quick" aria-label="Crear algo nuevo">＋</button>
 <div class="pn-modal" hidden><div class="pn-modal-box" role="dialog" aria-modal="true"><button type="button" class="pn-modal-x" aria-label="Cerrar">×</button><div class="pn-modal-body"></div></div></div>
 <div class="pn-tip" role="tooltip" hidden></div>
+<div id="print-area"></div>
 
 <script src="ai.js?v=6"></script>
-<script src="panel.js?v=5"></script>
+<script src="crm.js?v=5"></script>
 </body>
 </html>
