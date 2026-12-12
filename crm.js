@@ -7,7 +7,7 @@
   var esc = AR.esc, money = AR.money, toast = AR.toast;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var CRMV = 2;
+  var CRMV = 3;
 
   // ================= utilidades =================
   function today() { return AR.dayISO(0); }
@@ -179,6 +179,7 @@
       'Patricia Long': [[-4, 'Quedó de pagar el resto la próxima semana.']],
       'Emily Carter': [[-1, 'Empezamos ayer. Llave escondida en la maceta azul.']]
     };
+    seedBuys(db);
     db.clients.forEach(function (c) { (notes[c.name] || []).forEach(function (n) { c.notes.unshift({ id: uid('n'), d: D(n[0]), t: n[1] }); }); });
     // lo que llegó desde el sitio antes de la actualización
     if (old) {
@@ -190,6 +191,14 @@
     return db;
   }
 
+  function seedBuys(db) {
+    var buys = {
+      'Greg Sullivan': [['J3', -9, '3842', 'Emerald Interior Acrylic Latex · Matte', 'Alabaster SW 7008', 'Base Extra White · W1 0Y16 · R2 0Y08 · Y3 0Y12', 10, 879.5], ['J3', -8, '3842', 'Emerald Urethane Trim Enamel · Satin', 'Extra White SW 7006', 'Base Extra White · sin colorante', 4, 349.8]],
+      'Patricia Long': [['J4', -18, '7710', 'Duration Exterior Acrylic Latex · Satin', 'Hale Navy HC-154 (igualado)', 'Base Deep · B1 3Y08 · L1 1Y40 · V1 0Y22 · N1 0Y18', 14, 1189.3], ['J4', -16, '7710', 'Loxon Exterior Primer', 'Blanco', 'Base Extra White · sin colorante', 5, 284.75]],
+      'Emily Carter': [['J1', -1, '5126', 'SuperPaint Interior · Eggshell', 'Pale Oak OC-20 (igualado)', 'Base Extra White · Y3 0Y10 · N1 0Y06 · R2 0Y02', 3, 209.85]]
+    };
+    db.clients.forEach(function (c) { if (buys[c.name] && !(c.purchases || []).length) c.purchases = buys[c.name].map(function (b) { return { id: uid('P'), job: b[0], d: AR.dayISO(b[1]), store: 'Sherwin-Williams #' + b[2], product: b[3], color: b[4], formula: b[5], qty: b[6], price: b[7] }; }); });
+  }
   // Conecta lo que llega desde el sitio (chat, formulario, agenda, reseña) con fichas de clientes.
   function findClient(db, name, phone) {
     var p = normPhone(phone), n = String(name || '').trim().toLowerCase();
@@ -206,7 +215,7 @@
     return c;
   }
   function sync(db) {
-    db.clients = db.clients || []; db.quotes = db.quotes || []; db.invoices = db.invoices || [];
+    db.clients = db.clients || []; db.clients.forEach(function (c) { if (!c.purchases) c.purchases = []; }); db.quotes = db.quotes || []; db.invoices = db.invoices || [];
     db.leads.forEach(function (l) {
       if (!l.client || !byId(db.clients, l.client)) {
         var c = ensureClient(db, { name: l.name, phone: l.phone, town: l.town, source: l.source, date: l.date, lang: /[áéíóñ¿]/i.test(l.msg || '') ? 'es' : 'en' });
@@ -229,7 +238,8 @@
   }
   function loadDB() {
     var d = AR.load();
-    if (d.crm !== CRMV) { d = crmSeed(d); AR.save(d); }
+    if (d.crm === 2) { sync(d); seedBuys(d); d.crm = CRMV; AR.save(d); }
+    else if (d.crm !== CRMV) { d = crmSeed(d); AR.save(d); }
     else { var n = JSON.stringify(d); sync(d); if (JSON.stringify(d) !== n) AR.save(d); }
     return d;
   }
@@ -429,6 +439,7 @@
       '<h2 class="pn-h2">Cotizaciones <button type="button" class="pn-mini" data-act="newquote" data-id="' + c.id + '">＋ Nueva</button></h2>' +
       (quotes.length ? '<ul class="pn-rows">' + quotes.map(qRow).join('') + '</ul>' : '<p class="pn-empty">Sin cotizaciones.</p>') +
       (jobs.length ? '<h2 class="pn-h2">Trabajos</h2><ul class="pn-rows">' + jobs.map(jRow).join('') + '</ul>' : '') +
+      buysSection(c) +
       '<h2 class="pn-h2">Facturas y pagos <button type="button" class="pn-mini" data-act="newinv" data-id="' + c.id + '">＋ Nueva</button></h2>' +
       (inv.length ? '<ul class="pn-rows">' + inv.map(iRow).join('') + '</ul>' : '<p class="pn-empty">Sin facturas.</p>') +
       '<h2 class="pn-h2">Visitas <button type="button" class="pn-mini" data-act="newvisit" data-id="' + c.id + '">＋ Agendar</button></h2>' +
@@ -792,7 +803,7 @@
       '<div class="pn-acts wrap" style="margin-top:14px">' +
         (st === 'por empezar' ? '<button type="button" class="pbtn big" data-j="start">▶ Empezar hoy</button>' : st === 'en curso' ? '<button type="button" class="pbtn big" data-j="finish">✓ Marcar terminado</button>' : '') +
         ((j.total || 0) - invd > 0 ? '<button type="button" class="pbtn ghost big" data-j="inv">💵 Facturar ' + money((j.total || 0) - invd) + '</button>' : '') +
-        '<button type="button" class="pbtn ghost big" data-j="edit">✏️ Fechas y equipo</button>' + (q ? '<button type="button" class="pbtn ghost big" data-j="quote">Ver cotización</button>' : '') + '</div>' +
+        '<button type="button" class="pbtn ghost big" data-j="edit">✏️ Fechas y equipo</button><button type="button" class="pbtn ghost big" data-j="buy">🧾 Subir recibo de pintura</button>' + (q ? '<button type="button" class="pbtn ghost big" data-j="quote">Ver cotización</button>' : '') + '</div>' +
       '<p class="pn-fine-links"><a href="#" data-j="client">Ver ficha del cliente</a> · <a href="#" data-j="del" class="danger">Borrar trabajo</a></p>');
     $$('.pn-modal-body [data-j]').forEach(function (b) {
       b.addEventListener('click', function (e) {
@@ -802,6 +813,7 @@
         else if (a === 'inv') invForm(j.client, j.id);
         else if (a === 'edit') jobForm(j);
         else if (a === 'quote') quoteView(q.id);
+        else if (a === 'buy') receipt(j.client, j.id);
         else if (a === 'client') { closeModal(); go('ficha', j.client); }
         else if (a === 'del') ask('¿Borrar este trabajo?', 'Las facturas del trabajo se mantienen.', 'Sí, borrar', function () { db.jobs.splice(db.jobs.indexOf(j), 1); save(); refresh(); toast('Trabajo borrado.'); }, true);
       });
@@ -833,9 +845,89 @@
     modal('<h2>✓ Trabajo terminado</h2><p class="pn-sub">¡Buen trabajo, ' + esc(S.owner) + '! El sistema se encarga del resto:</p>' +
       '<ol class="pn-flow"><li class="ok">Trabajo marcado como terminado</li>' + (S.auto.review ? '<li class="ok">Pedido de reseña programado para hoy, 2 horas después</li><li>Si no responde: recordatorio en 3 días</li>' : '<li>Pedido de reseña automático: apagado en Ajustes</li>') + '<li>Cuando deje la reseña, le avisamos por WhatsApp</li></ol>' +
       sms('Mensaje que recibirá ' + esc(n) + ' (inglés)', 'Hi ' + n + ', this is ' + S.owner + ' from Andes Ridge Painting. Thank you for letting us paint your home! Would you take 1 minute to tell us how we did? andesridgepainting.com/review', 'Hola ' + n + ', soy ' + S.owner + ' de Andes Ridge Painting. ¡Gracias por dejarnos pintar su casa! ¿Nos regala 1 minuto para contarnos cómo lo hicimos?') +
-      '<div class="pn-acts col">' + (owe > 0 ? '<button type="button" class="pbtn big" data-inv>💵 Facturar el saldo: ' + money(owe) + '</button>' : '') + '<a class="pbtn ghost big" target="_blank" rel="noopener" href="' + revLink(j) + '">Ver lo que ve el cliente ↗</a><button type="button" class="pbtn ghost big" data-close>Cerrar</button></div>');
+      '<div class="pn-acts col"><button type="button" class="pbtn big ghost" data-buy>🧾 Guardar recibos de pintura de este trabajo</button>' + (owe > 0 ? '<button type="button" class="pbtn big" data-inv>💵 Facturar el saldo: ' + money(owe) + '</button>' : '') + '<a class="pbtn ghost big" target="_blank" rel="noopener" href="' + revLink(j) + '">Ver lo que ve el cliente ↗</a><button type="button" class="pbtn ghost big" data-close>Cerrar</button></div>');
+    $('.pn-modal-body [data-buy]').addEventListener('click', function () { receipt(j.client, j.id); });
     var bi = $('.pn-modal-body [data-inv]'); if (bi) bi.addEventListener('click', function () { var i = makeInv(j, 'saldo', owe); invView(i.id); });
     $('.pn-modal-body [data-close]').addEventListener('click', closeModal);
+  }
+  // ---------- recibos de compra de pintura (historial por cliente) ----------
+  function buysSection(c) {
+    var b = (c.purchases || []).slice().sort(function (x, y) { return x.d < y.d ? 1 : -1; });
+    return '<h2 class="pn-h2">🧾 Compras de pintura <button type="button" class="pn-mini" data-act="buy" data-id="' + c.id + '">＋ Subir recibo</button></h2>' +
+      (b.length ? '<ul class="pn-rows pn-buys">' + b.map(function (p) {
+        var j = byId(db.jobs, p.job);
+        return '<li><a href="#" data-act="buyview" data-id="' + c.id + '" data-p="' + p.id + '">' + (p.img ? '<img src="' + p.img + '" alt="" class="pn-rthumb">' : '<span class="pn-rthumb">🧾</span>') +
+          '<span class="pn-bmain"><b>' + esc(p.product) + '</b><small>🎨 ' + esc(p.color) + (p.qty ? ' · ' + p.qty + ' gal' : '') + '</small><small>' + fd(p.d) + ' · ' + esc(p.store) + (j ? ' · ' + SVC(j.service) : '') + '</small></span><span class="pn-amt">' + money2(p.price) + '</span></a></li>';
+      }).join('') + '<li class="pn-btot"><span>Total en pintura y materiales</span><b>' + money2(sum(b, function (p) { return num(p.price); })) + '</b></li></ul>'
+      : '<p class="pn-empty">Saque una foto al recibo de la tienda y queda guardado: color, fórmula y precio. Así, si el cliente pide un retoque en 3 años, tiene la fórmula exacta.</p>');
+  }
+  function money2(n) { n = num(n); return '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  function shrink(file, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      var im = new Image();
+      im.onload = function () { var k = Math.min(1, 640 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); cb(cv.toDataURL('image/jpeg', 0.6)); };
+      im.onerror = function () { cb(null); };
+      im.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }
+  // Lectura simulada del recibo: propone datos creíbles según el trabajo y los colores del cliente.
+  function readReceipt(c, jid) {
+    var j = byId(db.jobs, jid) || cJobs(c.id)[0], svc = j ? j.service : 'interior';
+    var P = { exterior: ['Duration Exterior Acrylic Latex · Satin', 5, 92.99], interior: ['Emerald Interior Acrylic Latex · Matte', 5, 87.99], cabinets: ['Emerald Urethane Trim Enamel · Satin', 3, 89.99], deck: ['SuperDeck Semi-Transparent Stain', 5, 64.99], drywall: ['ProMar 200 Zero VOC · Eggshell', 2, 54.99] }[svc];
+    var col = (c.colors || [])[0], color = col ? col.color + (col.code ? ' ' + col.code : '') : ({ exterior: 'Naval SW 6244', interior: 'Agreeable Gray SW 7029', cabinets: 'Urbane Bronze SW 7048', deck: 'Cedar', drywall: 'Pure White SW 7005' }[svc]);
+    var F = ['Base Extra White · B1 0Y14 · W1 1Y02 · Y3 0Y06', 'Base Deep · B1 2Y30 · L1 1Y12 · N1 0Y20', 'Base Ultradeep · B1 4Y02 · R3 0Y28 · L1 2Y06'];
+    var store = (c.purchases || [])[0] ? c.purchases[0].store : 'Sherwin-Williams #3842';
+    return { d: today(), store: store, job: j ? j.id : '', product: P[0], color: color, formula: F[(c.name.length + svc.length) % 3], qty: P[1], price: Math.round(P[1] * P[2] * 1.07 * 100) / 100 };
+  }
+  function receipt(cid, jid) {
+    var c = C(cid);
+    modal('<h2>🧾 Recibo de pintura</h2><p class="pn-sub">' + esc(c.name) + '. Saque una foto al recibo o súbalo, y la IA ordena los datos por usted.</p>' +
+      '<div class="pn-acts col"><label class="pbtn big">📷 Tomar foto o subir recibo<input type="file" accept="image/*" capture="environment" data-file hidden></label><button type="button" class="pbtn ghost big" data-manual>✏️ Llenar a mano</button></div>' +
+      '<p class="pn-note">En el celular se abre la cámara directo. En el computador, elija la foto o el escaneo del recibo.</p>', 'wide');
+    $('.pn-modal-body [data-manual]').addEventListener('click', function () { buyForm(cid, { job: jid || '', d: today(), store: ((c.purchases || [])[0] || {}).store || '' }); });
+    $('.pn-modal-body [data-file]').addEventListener('change', function () {
+      var f = this.files[0]; if (!f) return;
+      shrink(f, function (img) {
+        modal('<h2>🧾 Leyendo el recibo…</h2>' + (img ? '<img src="' + img + '" alt="Recibo" class="pn-rimg">' : '') + '<p class="pn-scan"><span></span>✨ La IA está leyendo fecha, tienda, producto, color, fórmula y precio…</p>', 'wide');
+        setTimeout(function () { var x = readReceipt(c, jid); x.img = img; x.ai = true; buyForm(cid, x); }, 1800);
+      });
+    });
+  }
+  function buyForm(cid, p, existing) {
+    var c = C(cid), js = cJobs(cid);
+    modal('<h2>' + (existing ? 'Editar compra' : '🧾 Datos del recibo') + '</h2>' + (p.ai ? '<p class="pn-ok">✨ Leído por la IA. Revise que esté todo bien antes de guardar.</p>' : '') +
+      (p.img ? '<img src="' + p.img + '" alt="Recibo" class="pn-rimg sm">' : '') +
+      '<form class="fm">' +
+      '<div class="fm-2">' + fld('Fecha', inp('d', p.d, 'date')) + fld('Tienda y número', inp('store', p.store, 'text', ' placeholder="Ej.: Sherwin-Williams #3842"')) + '</div>' +
+      fld('Trabajo', sel('job', [['', 'Sin trabajo asignado']].concat(js.map(function (j) { return [j.id, SVC(j.service) + (j.start ? ' · ' + fd(j.start) : '') + ' · ' + money(j.total || 0)]; })), p.job)) +
+      fld('Tipo de pintura', inp('product', p.product, 'text', ' placeholder="Ej.: Emerald Interior · Matte" required')) +
+      '<div class="fm-2">' + fld('Color', inp('color', p.color, 'text', ' placeholder="Ej.: Agreeable Gray SW 7029"')) + fld('Galones', inp('qty', p.qty, 'number', ' min="0" step="0.25"')) + '</div>' +
+      fld('Fórmula', inp('formula', p.formula, 'text', ' placeholder="Base y colorantes de la etiqueta"')) +
+      fld('Precio total (US$)', inp('price', p.price, 'number', ' min="0" step="0.01" required')) +
+      '<label class="fm-check"><input type="checkbox" name="addcolor"' + (existing ? '' : ' checked') + '> Agregar también este color a “Colores usados”</label>' +
+      '<div class="pn-acts wrap"><button type="submit" class="pbtn big">Guardar compra</button></div></form>', 'wide');
+    $('.pn-modal-body .fm').addEventListener('submit', function (e) {
+      e.preventDefault(); var v = formVals(this);
+      var rec = existing || { id: uid('P') };
+      rec.d = v.d; rec.store = v.store; rec.job = v.job; rec.product = v.product; rec.color = v.color; rec.qty = num(v.qty); rec.formula = v.formula; rec.price = num(v.price); if (p.img) rec.img = p.img;
+      c.purchases = c.purchases || []; if (!existing) c.purchases.push(rec);
+      var m = v.color.match(/^(.*?)\s+((?:SW|HC|OC|AF|CSP)[\s-]?\d+[\w-]*)/i), cname = (m ? m[1] : v.color).toLowerCase();
+      if (v.addcolor && v.color && !c.colors.some(function (k) { return k.color.toLowerCase() === cname || (k.color + ' ' + k.code).toLowerCase() === v.color.toLowerCase(); })) { c.colors.push({ area: v.job && byId(db.jobs, v.job) ? SVC(byId(db.jobs, v.job).service) : 'General', brand: /sherwin/i.test(v.store) ? 'Sherwin-Williams' : /benjamin/i.test(v.store) ? 'Benjamin Moore' : /behr|home depot/i.test(v.store) ? 'Behr' : /ppg/i.test(v.store) ? 'PPG' : 'Otra', color: m ? m[1] : v.color, code: m ? m[2] : '' }); }
+      if (!existing) log(cid, 'Compra guardada: ' + v.product + ' (' + v.color + '), ' + money2(rec.price));
+      if (!trySave() && rec.img) { delete rec.img; trySave(); toast('El aparato está sin espacio: se guardaron los datos, pero no la foto.'); }
+      closeModal(); if (cur === 'ficha') R.ficha(cid); else go('ficha', cid); if (rec.img || !p.img) toast('Compra guardada en el historial de ' + first(c.name) + ' ✓');
+    });
+  }
+  function trySave() { try { localStorage.setItem(AR.KEY, JSON.stringify(db)); badges(); return true; } catch (e) { return false; } }
+  function buyView(cid, pid) {
+    var c = C(cid), p = byId(c.purchases || [], pid); if (!p) return; var j = byId(db.jobs, p.job);
+    modal('<h2>🧾 ' + esc(p.product) + '</h2><p class="pn-sub">' + esc(c.name) + (j ? ' · ' + SVC(j.service) : '') + '</p>' + (p.img ? '<img src="' + p.img + '" alt="Recibo" class="pn-rimg">' : '') +
+      '<dl class="pn-dl"><dt>Fecha</dt><dd>' + fdl(p.d) + '</dd><dt>Tienda</dt><dd>' + esc(p.store || '—') + '</dd><dt>Trabajo</dt><dd>' + (j ? SVC(j.service) + ' · ' + money(j.total || 0) : '—') + '</dd><dt>Pintura</dt><dd>' + esc(p.product) + '</dd><dt>Color</dt><dd>' + esc(p.color || '—') + '</dd><dt>Fórmula</dt><dd><code>' + esc(p.formula || '—') + '</code></dd><dt>Cantidad</dt><dd>' + (p.qty ? p.qty + ' galones' : '—') + '</dd><dt>Precio</dt><dd><b>' + money2(p.price) + '</b></dd></dl>' +
+      '<div class="pn-acts wrap" style="margin-top:14px"><button type="button" class="pbtn ghost big" data-e>✏️ Editar</button><button type="button" class="pbtn ghost big danger" data-x>Borrar</button></div>', 'wide');
+    $('.pn-modal-body [data-e]').addEventListener('click', function () { buyForm(cid, p, p); });
+    $('.pn-modal-body [data-x]').addEventListener('click', function () { ask('¿Borrar esta compra?', esc(p.product) + ', ' + money2(p.price) + '.', 'Sí, borrar', function () { c.purchases.splice(c.purchases.indexOf(p), 1); save(); R.ficha(cid); toast('Compra borrada.'); }, true); });
   }
   function revLink(j) { return 'review.html?n=' + encodeURIComponent(j.name) + '&s=' + j.service + '&t=' + encodeURIComponent(j.town || '') + '&j=' + j.id; }
 
@@ -1213,6 +1305,8 @@
       case 'newlead': leadForm(id); break;
       case 'lost': var l = lead(id); ask('¿Marcar como perdido?', SVC(l.service) + ' de ' + esc(l.name) + '.', 'Sí, perdido', function () { l.status = 'perdida'; var q = l.quote && byId(db.quotes, l.quote); if (q && q.status === 'enviada') { q.status = 'rechazada'; q.decided = today(); } save(); refresh(); toast('Marcado como perdido.'); }); break;
       case 'addcolor': colorForm(id); break;
+      case 'buy': receipt(id, t.dataset.job || ''); break;
+      case 'buyview': buyView(id, t.dataset.p); break;
       case 'delcolor': var cl = C(id); cl.colors.splice(+t.dataset.i, 1); save(); R.ficha(id); break;
       case 'delnote': var cn = C(id); cn.notes = cn.notes.filter(function (n) { return n.id !== t.dataset.n; }); save(); R.ficha(id); break;
       case 'newquote': quoteEditor(null, { client: id || '', lead: t.dataset.lead || null }); break;

@@ -252,3 +252,21 @@ body.aic-open .pn-fab{display:none}
 .pn-rep span.tag-ex{display:inline-flex;justify-self:start}
 .pn-rep{display:grid;justify-items:start;align-content:start}
 .pn-main{padding-bottom:90px}
+/* recibos de pintura */
+.pn-buys a{justify-content:flex-start}
+.pn-rthumb{width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--mist);display:grid;place-items:center;font-size:1.4rem;flex:none;border:1px solid var(--line)}
+.pn-bmain{flex:1;min-width:0}
+.pn-bmain b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn-buys .pn-amt{margin-left:auto}
+.pn-btot{display:flex;justify-content:space-between;padding:12px 14px;background:var(--mist);font-size:.88rem;font-weight:600}
+.pn-btot b{color:var(--blue)}
+.pn-rimg{display:block;max-width:100%;max-height:340px;margin:10px auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.pn-rimg.sm{max-height:160px}
+.pn-scan{text-align:center;font-weight:600;color:var(--blue)}
+.pn-scan span{display:block;height:4px;border-radius:2px;margin:0 auto 10px;width:60%;background:linear-gradient(90deg,transparent,var(--terra),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:scan 1s linear infinite}
+@keyframes scan{from{background-position:-50% 0}to{background-position:150% 0}}
+.pn-ok{background:var(--pine-50);color:var(--pine);font-weight:600;font-size:.9rem;border-radius:12px;padding:10px 12px;margin:0 0 8px}
+.pn-dl code{font-size:.85rem;background:var(--mist);padding:2px 6px;border-radius:6px;word-break:break-word}
+.pn-fgrid{grid-template-columns:minmax(0,1fr)}
+.pn-fgrid>div{min-width:0}
+@media (min-width:720px){.pn-fgrid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
