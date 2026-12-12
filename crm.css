@@ -270,3 +270,20 @@ body.aic-open .pn-fab{display:none}
 .pn-fgrid{grid-template-columns:minmax(0,1fr)}
 .pn-fgrid>div{min-width:0}
 @media (min-width:720px){.pn-fgrid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+/* fórmula con columnas, como la etiqueta */
+.pn-fmlbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pn-fbase{margin:0 0 6px;font-size:.88rem}
+.pn-fml{width:100%;border-collapse:collapse;font:500 .92rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.pn-fml th{font-weight:700;text-align:center;border-bottom:1.5px solid var(--charcoal);padding:4px 6px;white-space:nowrap}
+.pn-fml th:first-child,.pn-fml td:first-child{text-align:left}
+.pn-fml td{text-align:center;padding:5px 6px;border-bottom:1px solid var(--line)}
+.pn-fml tr:last-child td{border-bottom:0}
+.pn-fmled{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0;display:grid;gap:8px;min-width:0}
+.pn-fmled legend{font-weight:600;font-size:.85rem;padding:0 4px}
+.pn-fml.edit{font-size:.85rem}
+.pn-fml.edit td{padding:3px 2px;border:0}
+.pn-fml.edit th{font-size:.72rem;padding:3px 2px}
+.pn-fml.edit select{font:500 14px var(--sans);padding:6px 4px;border:1.5px solid var(--line);border-radius:8px;width:100%;max-width:150px;background:#fff}
+.pn-fml.edit input{width:100%;min-width:30px;max-width:52px;font:500 16px ui-monospace,Menlo,monospace;text-align:center;padding:6px 2px;border:1.5px solid var(--line);border-radius:8px}
+.pn-fml.edit .pn-x{width:28px;height:28px}
+.pn-fmled .pn-mini{justify-self:start;margin:0}

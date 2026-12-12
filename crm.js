@@ -7,7 +7,7 @@
   var esc = AR.esc, money = AR.money, toast = AR.toast;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var CRMV = 3;
+  var CRMV = 4;
 
   // ================= utilidades =================
   function today() { return AR.dayISO(0); }
@@ -193,9 +193,9 @@
 
   function seedBuys(db) {
     var buys = {
-      'Greg Sullivan': [['J3', -9, '3842', 'Emerald Interior Acrylic Latex · Matte', 'Alabaster SW 7008', 'Base Extra White · W1 0Y16 · R2 0Y08 · Y3 0Y12', 10, 879.5], ['J3', -8, '3842', 'Emerald Urethane Trim Enamel · Satin', 'Extra White SW 7006', 'Base Extra White · sin colorante', 4, 349.8]],
-      'Patricia Long': [['J4', -18, '7710', 'Duration Exterior Acrylic Latex · Satin', 'Hale Navy HC-154 (igualado)', 'Base Deep · B1 3Y08 · L1 1Y40 · V1 0Y22 · N1 0Y18', 14, 1189.3], ['J4', -16, '7710', 'Loxon Exterior Primer', 'Blanco', 'Base Extra White · sin colorante', 5, 284.75]],
-      'Emily Carter': [['J1', -1, '5126', 'SuperPaint Interior · Eggshell', 'Pale Oak OC-20 (igualado)', 'Base Extra White · Y3 0Y10 · N1 0Y06 · R2 0Y02', 3, 209.85]]
+      'Greg Sullivan': [['J3', -9, '3842', 'Emerald Interior Acrylic Latex · Matte', 'Alabaster SW 7008', { base: 'Extra White', rows: [['W1', '', '12', '1', ''], ['Y3', '', '3', '', '1'], ['N1', '', '2', '1', '']] }, 10, 879.5], ['J3', -8, '3842', 'Emerald Urethane Trim Enamel · Satin', 'Extra White SW 7006', { base: 'Extra White', rows: [] }, 4, 349.8]],
+      'Patricia Long': [['J4', -18, '7710', 'Duration Exterior Acrylic Latex · Satin', 'Hale Navy HC-154 (igualado)', { base: 'Deep', rows: [['B1', '1', '8', '1', ''], ['L1', '2', '12', '', '1'], ['R2', '', '4', '1', '']] }, 14, 1189.3], ['J4', -16, '7710', 'Loxon Exterior Primer', 'Blanco', { base: 'Extra White', rows: [] }, 5, 284.75]],
+      'Emily Carter': [['J1', -1, '5126', 'SuperPaint Interior · Eggshell', 'Pale Oak OC-20 (igualado)', { base: 'Extra White', rows: [['Y3', '', '6', '', '1'], ['N1', '', '3', '1', ''], ['B1', '', '', '1', '1']] }, 3, 209.85]]
     };
     db.clients.forEach(function (c) { if (buys[c.name] && !(c.purchases || []).length) c.purchases = buys[c.name].map(function (b) { return { id: uid('P'), job: b[0], d: AR.dayISO(b[1]), store: 'Sherwin-Williams #' + b[2], product: b[3], color: b[4], formula: b[5], qty: b[6], price: b[7] }; }); });
   }
@@ -238,7 +238,7 @@
   }
   function loadDB() {
     var d = AR.load();
-    if (d.crm === 2) { sync(d); seedBuys(d); d.crm = CRMV; AR.save(d); }
+    if (d.crm === 2 || d.crm === 3) { sync(d); d.clients.forEach(function (c) { c.purchases = c.purchases.filter(function (x) { return typeof x.formula !== 'string' || x.img; }); }); seedBuys(d); d.crm = CRMV; AR.save(d); }
     else if (d.crm !== CRMV) { d = crmSeed(d); AR.save(d); }
     else { var n = JSON.stringify(d); sync(d); if (JSON.stringify(d) !== n) AR.save(d); }
     return d;
@@ -861,6 +861,14 @@
       }).join('') + '<li class="pn-btot"><span>Total en pintura y materiales</span><b>' + money2(sum(b, function (p) { return num(p.price); })) + '</b></li></ul>'
       : '<p class="pn-empty">Saque una foto al recibo de la tienda y queda guardado: color, fórmula y precio. Así, si el cliente pide un retoque en 3 años, tiene la fórmula exacta.</p>');
   }
+  var CCE = { B1: 'Black', R2: 'Maroon', Y3: 'Deep Gold', W1: 'White', L1: 'Blue', N1: 'Raw Umber', R3: 'Magenta', G2: 'New Green', R4: 'New Red', Y1: 'Yellow Oxide', Y4: 'Medium Yellow', O1: 'Orange' };
+  function fObj(f) { if (f && typeof f === 'object') return { base: f.base || '', rows: f.rows || [] }; return { base: '', rows: [], text: f || '' }; }
+  function fmlTable(f) {
+    f = fObj(f);
+    if (f.text) return '<p class="pn-note">' + esc(f.text) + '</p>';
+    return '<div class="pn-fmlbox">' + (f.base ? '<p class="pn-fbase">Base: <b>' + esc(f.base) + '</b></p>' : '') +
+      (f.rows.length ? '<table class="pn-fml"><thead><tr><th>CCE*Color Cast</th><th>OZ</th><th>32</th><th>64</th><th>128</th></tr></thead><tbody>' + f.rows.map(function (r) { return '<tr><td>' + esc(r[0]) + ' ' + esc(CCE[r[0]] || '') + '</td>' + [1, 2, 3, 4].map(function (k) { return '<td>' + esc(r[k] && r[k] !== '0' ? r[k] : '-') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '<p class="pn-note">Sin colorante.</p>') + '</div>';
+  }
   function money2(n) { n = num(n); return '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
   function shrink(file, cb) {
     var r = new FileReader();
@@ -877,7 +885,7 @@
     var j = byId(db.jobs, jid) || cJobs(c.id)[0], svc = j ? j.service : 'interior';
     var P = { exterior: ['Duration Exterior Acrylic Latex · Satin', 5, 92.99], interior: ['Emerald Interior Acrylic Latex · Matte', 5, 87.99], cabinets: ['Emerald Urethane Trim Enamel · Satin', 3, 89.99], deck: ['SuperDeck Semi-Transparent Stain', 5, 64.99], drywall: ['ProMar 200 Zero VOC · Eggshell', 2, 54.99] }[svc];
     var col = (c.colors || [])[0], color = col ? col.color + (col.code ? ' ' + col.code : '') : ({ exterior: 'Naval SW 6244', interior: 'Agreeable Gray SW 7029', cabinets: 'Urbane Bronze SW 7048', deck: 'Cedar', drywall: 'Pure White SW 7005' }[svc]);
-    var F = ['Base Extra White · B1 0Y14 · W1 1Y02 · Y3 0Y06', 'Base Deep · B1 2Y30 · L1 1Y12 · N1 0Y20', 'Base Ultradeep · B1 4Y02 · R3 0Y28 · L1 2Y06'];
+    var F = [{ base: 'Extra White', rows: [['B1', '', '2', '1', '1'], ['R2', '', '', '1', ''], ['Y3', '', '6', '', '1']] }, { base: 'Deep', rows: [['B1', '1', '12', '1', ''], ['L1', '', '20', '1', '1'], ['N1', '', '6', '', '1']] }, { base: 'Ultradeep', rows: [['B1', '2', '4', '', '1'], ['R3', '', '18', '1', ''], ['Y3', '', '9', '1', '1']] }];
     var store = (c.purchases || [])[0] ? c.purchases[0].store : 'Sherwin-Williams #3842';
     return { d: today(), store: store, job: j ? j.id : '', product: P[0], color: color, formula: F[(c.name.length + svc.length) % 3], qty: P[1], price: Math.round(P[1] * P[2] * 1.07 * 100) / 100 };
   }
@@ -904,12 +912,25 @@
       fld('Trabajo', sel('job', [['', 'Sin trabajo asignado']].concat(js.map(function (j) { return [j.id, SVC(j.service) + (j.start ? ' · ' + fd(j.start) : '') + ' · ' + money(j.total || 0)]; })), p.job)) +
       fld('Tipo de pintura', inp('product', p.product, 'text', ' placeholder="Ej.: Emerald Interior · Matte" required')) +
       '<div class="fm-2">' + fld('Color', inp('color', p.color, 'text', ' placeholder="Ej.: Agreeable Gray SW 7029"')) + fld('Galones', inp('qty', p.qty, 'number', ' min="0" step="0.25"')) + '</div>' +
-      fld('Fórmula', inp('formula', p.formula, 'text', ' placeholder="Base y colorantes de la etiqueta"')) +
+      '<fieldset class="pn-fmled"><legend>Fórmula (como en la etiqueta del galón)</legend>' + fld('Base', inp('fbase', fObj(p.formula).base, 'text', ' list="pn-bases" placeholder="Ej.: Extra White"') + '<datalist id="pn-bases"><option>Extra White</option><option>Deep</option><option>Ultradeep</option><option>Light</option><option>Medium</option></datalist>') +
+        '<table class="pn-fml edit"><thead><tr><th>CCE*Color Cast</th><th>OZ</th><th>32</th><th>64</th><th>128</th><th></th></tr></thead><tbody></tbody></table><button type="button" class="pn-mini" data-addrow>＋ Agregar colorante</button></fieldset>' +
       fld('Precio total (US$)', inp('price', p.price, 'number', ' min="0" step="0.01" required')) +
       '<label class="fm-check"><input type="checkbox" name="addcolor"' + (existing ? '' : ' checked') + '> Agregar también este color a “Colores usados”</label>' +
       '<div class="pn-acts wrap"><button type="submit" class="pbtn big">Guardar compra</button></div></form>', 'wide');
+    var tb = $('.pn-modal-body .pn-fml tbody');
+    function addRow(r) {
+      r = r || ['', '', '', '', ''];
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><select aria-label="Colorante"><option value="">—</option>' + Object.keys(CCE).map(function (k) { return '<option value="' + k + '"' + (k === r[0] ? ' selected' : '') + '>' + k + ' ' + CCE[k] + '</option>'; }).join('') + '</select></td>' +
+        [1, 2, 3, 4].map(function (i) { return '<td><input inputmode="numeric" aria-label="' + ['OZ', '32', '64', '128'][i - 1] + '" value="' + esc(r[i] === '-' ? '' : r[i] || '') + '" placeholder="-"></td>'; }).join('') + '<td><button type="button" class="pn-x" aria-label="Quitar colorante">×</button></td>';
+      tr.querySelector('.pn-x').addEventListener('click', function () { tb.removeChild(tr); });
+      tb.appendChild(tr);
+    }
+    var f0 = fObj(p.formula); (f0.rows.length ? f0.rows : [null]).forEach(addRow);
+    $('.pn-modal-body [data-addrow]').addEventListener('click', function () { addRow(); });
     $('.pn-modal-body .fm').addEventListener('submit', function (e) {
       e.preventDefault(); var v = formVals(this);
+      v.formula = { base: v.fbase, rows: $$('tr', tb).map(function (tr) { return $$('select,input', tr).map(function (el) { return el.value.trim(); }); }).filter(function (x) { return x[0] && (x[1] || x[2] || x[3] || x[4]); }) };
       var rec = existing || { id: uid('P') };
       rec.d = v.d; rec.store = v.store; rec.job = v.job; rec.product = v.product; rec.color = v.color; rec.qty = num(v.qty); rec.formula = v.formula; rec.price = num(v.price); if (p.img) rec.img = p.img;
       c.purchases = c.purchases || []; if (!existing) c.purchases.push(rec);
@@ -924,7 +945,7 @@
   function buyView(cid, pid) {
     var c = C(cid), p = byId(c.purchases || [], pid); if (!p) return; var j = byId(db.jobs, p.job);
     modal('<h2>🧾 ' + esc(p.product) + '</h2><p class="pn-sub">' + esc(c.name) + (j ? ' · ' + SVC(j.service) : '') + '</p>' + (p.img ? '<img src="' + p.img + '" alt="Recibo" class="pn-rimg">' : '') +
-      '<dl class="pn-dl"><dt>Fecha</dt><dd>' + fdl(p.d) + '</dd><dt>Tienda</dt><dd>' + esc(p.store || '—') + '</dd><dt>Trabajo</dt><dd>' + (j ? SVC(j.service) + ' · ' + money(j.total || 0) : '—') + '</dd><dt>Pintura</dt><dd>' + esc(p.product) + '</dd><dt>Color</dt><dd>' + esc(p.color || '—') + '</dd><dt>Fórmula</dt><dd><code>' + esc(p.formula || '—') + '</code></dd><dt>Cantidad</dt><dd>' + (p.qty ? p.qty + ' galones' : '—') + '</dd><dt>Precio</dt><dd><b>' + money2(p.price) + '</b></dd></dl>' +
+      '<dl class="pn-dl"><dt>Fecha</dt><dd>' + fdl(p.d) + '</dd><dt>Tienda</dt><dd>' + esc(p.store || '—') + '</dd><dt>Trabajo</dt><dd>' + (j ? SVC(j.service) + ' · ' + money(j.total || 0) : '—') + '</dd><dt>Pintura</dt><dd>' + esc(p.product) + '</dd><dt>Color</dt><dd>' + esc(p.color || '—') + '</dd><dt>Cantidad</dt><dd>' + (p.qty ? p.qty + ' galones' : '—') + '</dd><dt>Precio</dt><dd><b>' + money2(p.price) + '</b></dd></dl><h3 class="pn-h3">Fórmula</h3>' + fmlTable(p.formula) + '' +
       '<div class="pn-acts wrap" style="margin-top:14px"><button type="button" class="pbtn ghost big" data-e>✏️ Editar</button><button type="button" class="pbtn ghost big danger" data-x>Borrar</button></div>', 'wide');
     $('.pn-modal-body [data-e]').addEventListener('click', function () { buyForm(cid, p, p); });
     $('.pn-modal-body [data-x]').addEventListener('click', function () { ask('¿Borrar esta compra?', esc(p.product) + ', ' + money2(p.price) + '.', 'Sí, borrar', function () { c.purchases.splice(c.purchases.indexOf(p), 1); save(); R.ficha(cid); toast('Compra borrada.'); }, true); });
