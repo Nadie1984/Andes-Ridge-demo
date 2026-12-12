@@ -4,7 +4,8 @@
 // Los envíos (WhatsApp, texto, correo) y la IA son simulados. Empresa y datos de ejemplo.
 (function () {
   'use strict';
-  var esc = AR.esc, money = AR.money, toast = AR.toast;
+  var esc = AR.esc, money = AR.money;
+  function toast(m) { AR.toast(m); var t = document.querySelectorAll('.toast'); t = t[t.length - 1]; if (t) { t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); } }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var CRMV = 4;
@@ -274,9 +275,27 @@
   }
 
   // ================= modal, confirmación, formularios =================
-  var onClose = null;
-  function modal(html, cls, after) { var b = $('.pn-modal-box'); b.className = 'pn-modal-box' + (cls ? ' ' + cls : ''); $('.pn-modal-body').innerHTML = html; $('.pn-modal').hidden = false; document.body.classList.add('aic-open'); b.scrollTop = 0; onClose = after || null; var f = $('.pn-modal-body input:not([type=hidden]),.pn-modal-body textarea'); if (f && window.innerWidth > 720 && !f.dataset.nofocus) f.focus(); }
-  function closeModal() { $('.pn-modal').hidden = true; document.body.classList.remove('aic-open'); var f = onClose; onClose = null; if (f) f(); }
+  var onClose = null, lastFocus = null;
+  function modal(html, cls, after) {
+    var b = $('.pn-modal-box'), wasOpen = !$('.pn-modal').hidden;
+    if (!wasOpen) lastFocus = document.activeElement;
+    b.className = 'pn-modal-box' + (cls ? ' ' + cls : ''); $('.pn-modal-body').innerHTML = html; $('.pn-modal').hidden = false; document.body.classList.add('aic-open'); b.scrollTop = 0; onClose = after || null;
+    var h = $('.pn-modal-body h2'); if (h) { h.id = 'pn-mt'; b.setAttribute('aria-labelledby', 'pn-mt'); }
+    var f = $('.pn-modal-body input:not([type=hidden]):not([type=file]),.pn-modal-body textarea');
+    if (f && window.innerWidth > 720 && !f.dataset.nofocus) f.focus(); else { b.setAttribute('tabindex', '-1'); b.focus({ preventScroll: true }); }
+  }
+  function closeModal() {
+    $('.pn-modal').hidden = true; document.body.classList.remove('aic-open'); var f = onClose; onClose = null; if (f) { f(); return; }
+    if (lastFocus && document.body.contains(lastFocus)) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+  // mantener el foco dentro de la ventana mientras está abierta
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || $('.pn-modal').hidden) return;
+    var els = $$('.pn-modal-box a[href],.pn-modal-box button:not([disabled]),.pn-modal-box input:not([type=hidden]),.pn-modal-box select,.pn-modal-box textarea,.pn-modal-box summary').filter(function (x) { return x.offsetParent !== null; });
+    if (!els.length) return; var a = els[0], z = els[els.length - 1];
+    if (e.shiftKey && (document.activeElement === a || document.activeElement === $('.pn-modal-box'))) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  });
   $('.pn-modal-x').addEventListener('click', closeModal);
   $('.pn-modal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('.pn-modal').hidden) closeModal(); });
@@ -286,7 +305,7 @@
     $('.pn-modal-body [data-no]').addEventListener('click', closeModal);
   }
   function fld(label, input, cls) { return '<label class="fm-f' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span>' + input + '</label>'; }
-  function inp(name, val, type, extra) { return '<input name="' + name + '" type="' + (type || 'text') + '" value="' + esc(val == null ? '' : val) + '"' + (extra || '') + '>'; }
+  function inp(name, val, type, extra) { return '<input name="' + name + '" type="' + (type || 'text') + '" value="' + esc(val == null ? '' : val) + '" autocomplete="off"' + (type === 'email' || type === 'tel' ? ' spellcheck="false"' : '') + (type === 'number' ? ' inputmode="decimal"' : '') + (extra || '') + '>'; }
   function sel(name, opts, val, extra) { return '<select name="' + name + '"' + (extra || '') + '>' + opts.map(function (o) { o = Array.isArray(o) ? o : [o, o]; return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(val) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>'; }
   function svcOpts() { return SVCK.map(function (k) { return [k, SVC(k)]; }); }
   function clientOpts(withNew) { var o = db.clients.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (c) { return [c.id, c.name + (c.town ? ' · ' + c.town : '')]; }); if (withNew) o.unshift(['', '— Elegir cliente —']); return o; }
@@ -400,7 +419,7 @@
     var all = db.clients.slice().sort(function (a, b) { return lastAct(b) < lastAct(a) ? -1 : 1; });
     var list = all.filter(match);
     $('#t-clientes').innerHTML = '<div class="pn-head"><div><h1 class="pn-h1">Clientes</h1><p class="pn-sub">' + db.clients.length + ' clientes. Todo lo que llega del chat, el sitio, el teléfono y Google queda aquí solo.</p></div><button type="button" class="pbtn big" data-act="newclient">＋ Nuevo cliente</button></div>' +
-      '<div class="pn-search"><input type="search" placeholder="Buscar por nombre, teléfono o pueblo…" value="' + esc(cQuery) + '" aria-label="Buscar cliente"></div>' +
+      '<div class="pn-search"><input type="search" autocomplete="off" spellcheck="false" placeholder="Buscar por nombre, teléfono o pueblo…" value="' + esc(cQuery) + '" aria-label="Buscar cliente"></div>' +
       '<div class="pn-filters">' + F.map(function (x) {
         var n = all.filter(function (c) { var s = stage(c.id); return x[0] === 'todos' || (x[0] === 'activos' ? s === 'ganada' || s === 'curso' : s === x[0]); }).length;
         return '<button type="button" class="chip" data-f="' + x[0] + '" aria-pressed="' + (cFilt === x[0]) + '">' + x[1] + ' <small>' + n + '</small></button>';
@@ -856,7 +875,7 @@
     return '<h2 class="pn-h2">🧾 Compras de pintura <button type="button" class="pn-mini" data-act="buy" data-id="' + c.id + '">＋ Subir recibo</button></h2>' +
       (b.length ? '<ul class="pn-rows pn-buys">' + b.map(function (p) {
         var j = byId(db.jobs, p.job);
-        return '<li><a href="#" data-act="buyview" data-id="' + c.id + '" data-p="' + p.id + '">' + (p.img ? '<img src="' + p.img + '" alt="" class="pn-rthumb">' : '<span class="pn-rthumb">🧾</span>') +
+        return '<li><a href="#" data-act="buyview" data-id="' + c.id + '" data-p="' + p.id + '">' + (p.img ? '<img src="' + p.img + '" alt="" width="48" height="48" class="pn-rthumb">' : '<span class="pn-rthumb">🧾</span>') +
           '<span class="pn-bmain"><b>' + esc(p.product) + '</b><small>🎨 ' + esc(p.color) + (p.qty ? ' · ' + p.qty + ' gal' : '') + '</small><small>' + fd(p.d) + ' · ' + esc(p.store) + (j ? ' · ' + SVC(j.service) : '') + '</small></span><span class="pn-amt">' + money2(p.price) + '</span></a></li>';
       }).join('') + '<li class="pn-btot"><span>Total en pintura y materiales</span><b>' + money2(sum(b, function (p) { return num(p.price); })) + '</b></li></ul>'
       : '<p class="pn-empty">Saque una foto al recibo de la tienda y queda guardado: color, fórmula y precio. Así, si el cliente pide un retoque en 3 años, tiene la fórmula exacta.</p>');
@@ -1328,8 +1347,8 @@
       case 'addcolor': colorForm(id); break;
       case 'buy': receipt(id, t.dataset.job || ''); break;
       case 'buyview': buyView(id, t.dataset.p); break;
-      case 'delcolor': var cl = C(id); cl.colors.splice(+t.dataset.i, 1); save(); R.ficha(id); break;
-      case 'delnote': var cn = C(id); cn.notes = cn.notes.filter(function (n) { return n.id !== t.dataset.n; }); save(); R.ficha(id); break;
+      case 'delcolor': var cl = C(id), ci = +t.dataset.i, ck = cl.colors[ci]; ask('¿Borrar este color?', esc(ck.area + ': ' + ck.color), 'Sí, borrar', function () { cl.colors.splice(ci, 1); save(); R.ficha(id); toast('Color borrado.'); }, true); break;
+      case 'delnote': var cn = C(id), nid = t.dataset.n; ask('¿Borrar esta nota?', 'No se puede deshacer.', 'Sí, borrar', function () { cn.notes = cn.notes.filter(function (n) { return n.id !== nid; }); save(); R.ficha(id); toast('Nota borrada.'); }, true); break;
       case 'newquote': quoteEditor(null, { client: id || '', lead: t.dataset.lead || null }); break;
       case 'quote': quoteView(id); break;
       case 'follow': followUp(byId(db.quotes, id)); break;

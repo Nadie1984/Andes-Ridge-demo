@@ -287,3 +287,24 @@ body.aic-open .pn-fab{display:none}
 .pn-fml.edit input{width:100%;min-width:30px;max-width:52px;font:500 16px ui-monospace,Menlo,monospace;text-align:center;padding:6px 2px;border:1.5px solid var(--line);border-radius:8px}
 .pn-fml.edit .pn-x{width:28px;height:28px}
 .pn-fmled .pn-mini{justify-self:start;margin:0}
+/* auditoría UX/UI (guías de interfaz web) */
+body.panel-page{-webkit-tap-highlight-color:transparent}
+.panel-page a,.panel-page button,.panel-page label,.panel-page select,.panel-page summary{touch-action:manipulation}
+.panel-page :is(a,button,select,summary,[tabindex]):focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.panel-page :is(input,textarea,select):focus-visible{box-shadow:0 0 0 3px rgba(30,58,95,.18)}
+.pn-modal-box:focus{outline:none}
+.pn-modal-box{overscroll-behavior:contain}
+.pn-h1,.pn-hello h1,.pn-modal-box h2,.pn-h2{text-wrap:balance}
+.pn-sub,.pn-note,.pn-ai p{text-wrap:pretty}
+.pn-kpi b,.pn-fstats b,.pn-amt,.qe-sub,.qe-tot b,.qe-nums input,.qdoc td,.pn-rep b,.pn-fml,.pn-btot b,.pn-big,.hb em,.pn-days b,.pn-time{font-variant-numeric:tabular-nums}
+.fm-f select,.qe-add select,.pn-catrow select,.pn-fml.edit select{background-color:#fff;color:var(--charcoal)}
+.pbtn{transition:background-color .15s,border-color .15s,filter .15s}
+.pbtn:hover{filter:brightness(1.07)}
+.pbtn.ghost:hover{background:var(--blue-50);border-color:#C9D4E1;filter:none}
+.pn-kpi:hover,.pn-tile:hover,.pn-job:hover{border-color:#C9BFAF}
+.pn-tabs button:hover{color:var(--blue)}
+.chip:focus-visible,.pn-seg button:focus-visible,.pn-days button:focus-visible{outline-offset:1px}
+.pn-citem b,.pn-proj,.pn-notes p,.pn-data dd{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){
+  .pn-modal-box,.pn-mic.on,.pn-scan span{animation:none!important}
+}
