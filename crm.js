@@ -354,6 +354,7 @@
     var sinResp = db.jobs.filter(function (j) { return j.status === 'recibida' && !j.reply; });
     var big = nuevos.slice().sort(function (a, b) { return (b.est ? b.est[1] : 0) - (a.est ? a.est[1] : 0); })[0];
     var trabajosHoy = hoyItems.filter(function (x) { return x.k === 'j'; });
+    var pd = plataData();
     var res = [];
     res.push('Hoy tiene <b>' + hoyV.length + (hoyV.length === 1 ? ' visita' : ' visitas') + '</b>' + (hoyV[0] ? ', la primera a las ' + hoyV[0].o.time + ' con ' + esc(hoyV[0].o.name) : '') + (trabajosHoy.length ? ' y ' + trabajosHoy.length + (trabajosHoy.length === 1 ? ' trabajo en curso' : ' trabajos en curso') : '') + '.');
     if (nuevos.length) res.push('Llegaron <b>' + nuevos.length + (nuevos.length === 1 ? ' cliente nuevo' : ' clientes nuevos') + '</b>' + (big ? '; le conviene llamar primero a <b>' + esc(big.name) + '</b> (' + SVC(big.service).toLowerCase() + (big.est && big.est[0] ? ', ' + money(big.est[0]) + ' – ' + money(big.est[1]) : '') + ')' : '') + '.');
@@ -385,6 +386,7 @@
 
     $('#t-hoy').innerHTML =
       '<div class="pn-hello"><h1>' + saludo + ', ' + esc(S.owner) + '</h1><p>' + fdl(T) + '</p></div>' +
+      plataHTML(pd) +
       '<div class="pn-ai"><span class="pn-ai-k">✨ Resumen del día, hecho por la IA</span><p>' + res.join(' ') + '</p></div>' +
       '<div class="pn-kpis">' +
         kpi(nuevos.length, 'Clientes nuevos', 'clientes') + kpi(hoyV.length, 'Visitas hoy', 'agenda') +
@@ -401,7 +403,90 @@
           '<p class="pn-note">Usted no tiene que abrir nada: le avisamos al instante, en español.</p><span class="tag-ex">Ejemplo</span></div>' +
         '<div class="pn-card pn-calls"><h3>☎️ Llamadas que la IA contestó por usted</h3><b class="pn-big">6</b><p>esta semana, mientras usted estaba pintando. 4 terminaron en visita agendada.</p><p class="pn-note">Las empresas de servicios para el hogar no contestan cerca de 1 de cada 4 llamadas. Cada una puede ser un trabajo de miles de dólares.</p><span class="tag-ex">Ejemplo</span></div>' +
       '</div>';
+    plataAnimate(pd);
   };
+
+  // ================= LA PLATA DEL MES (gráfico en vivo) =================
+  var plPrev = null;
+  function monthWeeks() {
+    var T = today(), y = +T.slice(0, 4), m = +T.slice(5, 7), last = new Date(y, m, 0).getDate();
+    var start = T.slice(0, 8) + '01', end = T.slice(0, 8) + (last < 10 ? '0' : '') + last, w = [], d = start;
+    while (d <= end) { var dow = new Date(d + 'T12:00:00').getDay(), e = addDays(d, (7 - dow) % 7); if (e > end) e = end; w.push({ from: d, to: e }); d = addDays(e, 1); }
+    if (w.length > 1 && diff(w[0].from, w[0].to) < 2) { w[1].from = w[0].from; w.shift(); }
+    if (w.length > 1 && diff(w[w.length - 1].from, w[w.length - 1].to) < 2) { w[w.length - 2].to = w[w.length - 1].to; w.pop(); }
+    return { start: start, end: end, weeks: w };
+  }
+  function plataData() {
+    var M = monthWeeks(), T = today();
+    var wk = M.weeks.map(function (w) { return { from: w.from, to: w.to, paid: 0, owed: 0, late: 0, pays: [], invs: [], now: T >= w.from && T <= w.to }; });
+    function find(d) { for (var k = 0; k < wk.length; k++) if (d >= wk[k].from && d <= wk[k].to) return wk[k]; return null; }
+    db.invoices.forEach(function (i) {
+      (i.payments || []).forEach(function (p) { var w = find(p.d); if (w) { w.paid += num(p.amt); w.pays.push({ i: i, p: p }); } });
+      var bal = iTotal(i) - iPaid(i); if (bal <= 0) return;
+      var w = find(i.due < T ? T : i.due); if (!w) return; // lo vencido se cobra esta semana
+      w.owed += bal; if (i.due < T) w.late += bal; w.invs.push(i);
+    });
+    function tot(k) { return Math.round(sum(wk, function (w) { return w[k]; })); }
+    return { M: M, wk: wk, paid: tot('paid'), owed: tot('owed'), late: tot('late'), goal: S.goal || 20000 };
+  }
+  function plRange(w) { return w.from === w.to ? fd(w.from) : +w.from.slice(8) + '–' + fd(w.to); }
+  function plataHTML(d) {
+    var max = Math.max.apply(null, d.wk.map(function (w) { return w.paid + w.owed; }).concat([1]));
+    var pP = Math.min(1, d.paid / d.goal), pO = Math.min(1, (d.paid + d.owed) / d.goal), falta = Math.max(0, d.goal - d.paid);
+    var mes = new Date(d.M.start + 'T12:00:00').toLocaleDateString('es-US', { month: 'long' });
+    var hora = new Date().toLocaleTimeString('es-US', { hour: 'numeric', minute: '2-digit' });
+    var bars = d.wk.map(function (w, k) {
+      var t = w.paid + w.owed;
+      return '<button type="button" class="pl-col' + (w.now ? ' now' : '') + '" data-act="plweek" data-id="' + k + '" aria-label="Semana del ' + fd(w.from) + ' al ' + fd(w.to) + ': cobrado ' + money(w.paid) + ', por cobrar ' + money(w.owed) + '">' +
+        '<span class="pl-val">' + (t ? money(t) : '—') + '</span>' +
+        '<span class="pl-stack"><i class="pl-o" data-s="' + (t / max) + '"></i><i class="pl-p" data-s="' + (w.paid / max) + '"></i></span>' +
+        '<span class="pl-lbl">' + plRange(w) + (w.now ? '<em>esta semana</em>' : '') + '</span></button>';
+    }).join('');
+    return '<section class="pn-card pl" aria-labelledby="pl-h">' +
+      '<div class="pl-top"><div><h2 id="pl-h" class="pl-h">💰 La plata de ' + mes + '</h2><span class="pl-live"><i aria-hidden="true"></i>En vivo · actualizado ' + hora + '</span></div>' +
+        '<button type="button" class="pbtn ghost pl-sim" data-act="plsim">▶ Simular un pago</button></div>' +
+      '<div class="pl-big"><b class="pl-num" data-n="' + d.paid + '">' + money(d.paid) + '</b><span>cobrado de su meta de <b>' + money(d.goal) + '</b></span></div>' +
+      '<div class="pl-track" role="img" aria-label="Avance hacia la meta: ' + Math.round(pP * 100) + '% cobrado"><i class="pl-to" data-s="' + pO + '" data-x="1"></i><i class="pl-tp" data-s="' + pP + '" data-x="1"></i></div>' +
+      '<div class="pl-legend"><span><i class="dp" aria-hidden="true"></i>Cobrado <b>' + money(d.paid) + '</b></span><span><i class="do" aria-hidden="true"></i>Por cobrar <b>' + money(d.owed) + '</b>' + (d.late ? ' <small>(' + money(d.late) + ' vencido)</small>' : '') + '</span>' +
+        '<span class="pl-falta">' + (falta ? 'Le faltan <b>' + money(falta) + '</b> para la meta' : '🎉 <b>¡Meta cumplida!</b>') + '</span></div>' +
+      '<div class="pl-chart">' + bars + '</div>' +
+      '<p class="pn-note pl-foot">Toque una semana para ver quién pagó y a quién cobrarle. La meta se cambia en Ajustes. <span class="tag-ex">Ejemplo</span></p>' +
+    '</section>';
+  }
+  function plataAnimate(d) {
+    var root = $('#t-hoy .pl'); if (!root) return;
+    var red = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = $$('[data-s]', root), prev = plPrev, to = els.map(function (el) { return +el.dataset.s; });
+    function tf(el, v) { return el.dataset.x ? 'scaleX(' + v + ')' : 'scaleY(' + v + ')'; }
+    plPrev = { s: to, paid: d.paid };
+    if (red) { els.forEach(function (el, k) { el.style.transform = tf(el, to[k]); }); return; }
+    els.forEach(function (el, k) { el.style.transition = 'none'; el.style.transform = tf(el, prev && prev.s.length === to.length ? prev.s[k] : 0); });
+    void root.offsetWidth;
+    requestAnimationFrame(function () { els.forEach(function (el, k) { el.style.transition = ''; el.style.transform = tf(el, to[k]); }); });
+    var n = $('.pl-num', root), a = prev ? prev.paid : 0, b = d.paid;
+    if (a !== b) {
+      var t0 = null;
+      (function step(t) { if (!t0) t0 = t; var x = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - x, 3); n.textContent = money(Math.round(a + (b - a) * e)); if (x < 1) requestAnimationFrame(step); })(performance.now());
+      if (prev && b > a) { n.classList.add('bump'); setTimeout(function () { n.classList.remove('bump'); }, 1200); }
+    }
+  }
+  function plWeek(k) {
+    var w = plataData().wk[+k]; if (!w) return;
+    function nm(i) { var c = C(i.client); return c ? esc(c.name) : 'Cliente'; }
+    modal('<h2>Semana del ' + fd(w.from) + ' al ' + fd(w.to) + '</h2>' +
+      '<div class="pn-fstats"><div><b>' + money(w.paid) + '</b><span>cobrado</span></div><div class="' + (w.owed ? 'warn' : '') + '"><b>' + money(w.owed) + '</b><span>por cobrar</span></div></div>' +
+      '<h3 class="pn-h3">Pagos recibidos</h3>' + (w.pays.length ? '<ul class="pn-rows">' + w.pays.map(function (x) { return '<li><a href="#" class="pn-row" data-act="inv" data-id="' + x.i.id + '"><span><b>' + nm(x.i) + '</b><small>Factura #' + x.i.num + ' · ' + fd(x.p.d) + ' · ' + esc(x.p.method) + '</small></span><b>' + money(x.p.amt) + '</b></a></li>'; }).join('') + '</ul>' : '<p class="pn-empty">Ningún pago esta semana todavía.</p>') +
+      '<h3 class="pn-h3">Por cobrar</h3>' + (w.invs.length ? '<ul class="pn-rows">' + w.invs.map(function (i) { var late = i.due < today(); return '<li><a href="#" class="pn-row" data-act="inv" data-id="' + i.id + '"><span><b>' + nm(i) + '</b><small>Factura #' + i.num + ' · ' + (late ? 'vencida ' + rel(i.due) : 'vence ' + fd(i.due)) + '</small></span><b' + (late ? ' class="pl-late"' : '') + '>' + money(iTotal(i) - iPaid(i)) + '</b></a></li>'; }).join('') + '</ul>' : '<p class="pn-empty">Nada pendiente. 🎉</p>'));
+  }
+  function plSim() {
+    var T = today(), open = db.invoices.filter(function (i) { return iTotal(i) - iPaid(i) > 0; });
+    open.sort(function (a, b) { return a.due < b.due ? -1 : 1; });
+    var i = open[0]; if (!i) { toast('No hay facturas por cobrar. ¡Todo pagado! 🎉'); return; }
+    var bal = iTotal(i) - iPaid(i), c = C(i.client);
+    i.payments = i.payments || []; i.payments.push({ d: T, amt: bal, method: 'Zelle' });
+    if (c) log(c.id, 'Pago recibido por Zelle: ' + money(bal));
+    save(); refresh(); toast('💵 ¡' + (c ? first(c.name) : 'Un cliente') + ' pagó ' + money(bal) + '! Mire cómo sube el gráfico.');
+  }
   function kpi(n, l, go, cls) { return '<a href="#" class="pn-kpi ' + (cls || '') + '" data-act="go" data-id="' + go + '"><b>' + n + '</b><span>' + l + '</span></a>'; }
   function li(ic, cls, main, smallTxt, acts) { return '<li class="pn-todo"><span class="pn-ic ' + cls + '">' + ic + '</span><div>' + main + '<small>' + smallTxt + '</small></div><div class="pn-acts">' + acts + '</div></li>'; }
 
@@ -1287,6 +1372,7 @@
     $('#t-ajustes').innerHTML = '<a href="#" class="pn-back m-only" data-act="go" data-id="mas">‹ Más</a><h1 class="pn-h1">Ajustes</h1><p class="pn-sub">Lo dejamos configurado por usted en la instalación. Aquí puede cambiar lo básico.</p>' +
       '<div class="pn-card"><h3>🏢 Su empresa</h3><form class="fm" id="f-co">' + '<div class="fm-2">' + fld('Su nombre', inp('owner', S.owner)) + fld('Empresa', inp('company', S.company)) + '</div><div class="fm-2">' + fld('Teléfono', inp('phone', S.phone, 'tel')) + fld('Correo', inp('email', S.email, 'email')) + '</div>' +
         '<div class="fm-2">' + fld('Anticipo por defecto', sel('deposit', [[0, 'Sin anticipo'], [20, '20%'], [25, '25%'], [30, '30%'], [40, '40%'], [50, '50%']], S.deposit)) + fld('Plazo de pago de facturas', sel('due', [[0, 'Al recibirla'], [7, '7 días'], [15, '15 días'], [30, '30 días']], S.due)) + '</div>' +
+        fld('Meta de cobro mensual (US$)', inp('goal', S.goal || 20000, 'number')) +
         '<div class="pn-acts"><button type="submit" class="pbtn">Guardar</button></div></form></div>' +
       '<div class="pn-card"><h3>💲 Su lista de precios</h3><p class="pn-note" style="margin:0 0 10px">Con estos precios se arman las cotizaciones. El nombre en inglés es el que ve el cliente. <span class="tag-ex">Precios de ejemplo</span></p><div class="pn-cat">' +
         S.catalog.map(function (c, i) { return '<div class="pn-catrow" data-i="' + i + '"><input value="' + esc(c.es) + '" data-k="es" aria-label="Nombre en español"><input value="' + esc(c.en) + '" data-k="en" aria-label="Nombre en inglés" class="en"><select data-k="unit" aria-label="Unidad">' + Object.keys(UNIT).map(function (u) { return '<option value="' + u + '"' + (u === c.unit ? ' selected' : '') + '>' + UNIT[u][0] + '</option>'; }).join('') + '</select><label class="pr">$<input value="' + c.price + '" data-k="price" inputmode="decimal" aria-label="Precio"></label><button type="button" class="pn-x" data-delcat="' + i + '" aria-label="Borrar partida">×</button></div>'; }).join('') +
@@ -1295,7 +1381,7 @@
       '<div class="pn-card pn-auto"><h3>🤖 Mensajes automáticos</h3><ul>' + tg('follow', 'Seguimiento de cotizaciones a los 3 y 7 días si el cliente no responde') + tg('remind', 'Recordatorio de visita al cliente el día antes') + tg('onway', 'Aviso “voy en camino” con un toque') + tg('review', 'Pedir reseña al terminar un trabajo') + tg('pay', 'Recordatorio amable de facturas vencidas') + '</ul></div>' +
       '<div class="pn-card"><h3>💾 Respaldo de datos</h3><p class="pn-note" style="margin:0 0 10px">En este demo los datos se guardan en este aparato. Puede descargar una copia y cargarla en otro computador o celular.</p><div class="pn-acts wrap"><button type="button" class="pbtn ghost" data-act="backup">⬇️ Descargar respaldo</button><label class="pbtn ghost">⬆️ Cargar respaldo<input type="file" accept="application/json,.json" data-restore hidden></label><button type="button" class="pbtn ghost" data-act="csv">📄 Clientes a Excel (CSV)</button></div></div>' +
       '<div class="pn-card"><h3>↺ Reiniciar demo</h3><p class="pn-note" style="margin:0 0 10px">Vuelve a los clientes de ejemplo. Útil antes de mostrarle el demo a un pintor.</p><button type="button" class="pbtn ghost danger" data-act="reset">Reiniciar datos del demo</button></div>';
-    $('#f-co').addEventListener('submit', function (e) { e.preventDefault(); var v = formVals(this); ['owner', 'company', 'phone', 'email'].forEach(function (k) { S[k] = v[k]; }); S.deposit = +v.deposit; S.due = +v.due; save(); toast('Datos guardados ✓'); });
+    $('#f-co').addEventListener('submit', function (e) { e.preventDefault(); var v = formVals(this); ['owner', 'company', 'phone', 'email'].forEach(function (k) { S[k] = v[k]; }); S.deposit = +v.deposit; S.due = +v.due; S.goal = Math.round(num(v.goal)) || 20000; save(); toast('Datos guardados ✓'); });
     $('#f-hr').addEventListener('submit', function (e) { e.preventDefault(); var v = formVals(this); S.hours = { week: v.week, sat: v.sat, sun: v.sun }; save(); toast('Horarios guardados ✓'); });
     $$('#t-ajustes [data-tg]').forEach(function (b) { b.addEventListener('click', function () { A[b.dataset.tg] = !A[b.dataset.tg]; save(); b.classList.toggle('on', A[b.dataset.tg]); b.setAttribute('aria-pressed', A[b.dataset.tg]); toast(A[b.dataset.tg] ? 'Activado ✓' : 'Apagado'); }); });
     $$('.pn-catrow').forEach(function (r) {
@@ -1362,6 +1448,8 @@
         $('.pn-modal-body [data-ok]').addEventListener('click', function () { log(v.client, 'Aviso “voy en camino” enviado'); save(); closeModal(); toast('Demo: aviso enviado ✓'); }); break;
       case 'newinv': invForm(id || '', t.dataset.job || ''); break;
       case 'inv': invView(id); break;
+      case 'plweek': plWeek(id); break;
+      case 'plsim': plSim(); break;
       case 'payremind': payRemind(byId(db.invoices, id)); break;
       case 'suggest': suggest(byId(db.jobs, id)); break;
       case 'sendrep': toast('Demo: informe enviado a su WhatsApp ✓'); break;
