@@ -130,6 +130,7 @@
     return [Math.round(lo * m / r) * r, Math.round(hi * m / r) * r];
   }
   AR.estimate = estimate;
+  AR.Q = Q;
 
   // ---------- FAQ knowledge (simulated AI answers) ----------
   var FAQ = [
