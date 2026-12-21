@@ -621,3 +621,19 @@ body.panel-page{background:#F1EDE6;padding-bottom:84px}
 .pn-flow li.ok::before{content:"✓";color:var(--pine)}
 .pn-flow li.ok::marker{content:none}
 .pn-auto li{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:0}
+
+/* ---------- Fase 6: demo ribbon (Esencial / Deluxe) ---------- */
+.demo-ribbon{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:7px 12px;background:#0A1522;color:rgba(242,238,231,.74);font-size:.78rem}
+.demo-ribbon a{color:#F2EEE7;text-decoration:none;padding:3px 12px;border-radius:99px;border:1px solid rgba(242,238,231,.25);font-weight:600}
+.demo-ribbon a[aria-current]{background:#C8A26B;border-color:#C8A26B;color:#0F1D2E}
+.wel-plans{display:grid;gap:12px;margin:22px 0 6px;text-align:left}
+.wel-plan{display:block;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;background:#fff;transition:border-color .2s,box-shadow .2s}
+.wel-plan:hover{border-color:var(--blue);box-shadow:var(--shadow)}
+.wel-plan b{font-family:var(--serif);font-size:1.3rem;color:var(--blue);display:block}
+.wel-plan .pr{display:block;font-weight:700;color:var(--terra-600);margin:2px 0 6px}
+.wel-plan p{margin:0;font-size:.92rem;color:var(--muted)}
+.wel-plan.dx{background:#0F1D2E;border-color:#0F1D2E}
+.wel-plan.dx b{color:#F2EEE7}.wel-plan.dx .pr{color:#E2C99C}.wel-plan.dx p{color:rgba(242,238,231,.74)}
+@media (min-width:720px){.wel-plans{grid-template-columns:1fr 1fr}}
+.wel-h2{font-size:1.25rem;color:var(--blue);margin:26px 0 0}
+.wel{max-width:660px}
