@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/film/poster.webp" as="image">
 <link rel="stylesheet" href="styles.css?v=6">
-<link rel="stylesheet" href="lux.css?v=1">
+<link rel="stylesheet" href="lux.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HousePainter","name":"Andes Ridge Painting Co. (demo)","telephone":"+1-828-555-0147","address":{"@type":"PostalAddress","addressLocality":"Weaverville","addressRegion":"NC","postalCode":"28787","addressCountry":"US"},"areaServed":["Weaverville","Black Mountain","Asheville","Woodfin","Hendersonville"],"openingHours":"Mo-Fr 07:30-17:30"}
 </script>
@@ -56,7 +56,7 @@
 
 <main id="top">
   <!-- FILM: the same camera, from bare lot to finished, painted home -->
-  <section class="film" id="film" data-keys="0,21,27,39,47,60" data-hold="0.3" aria-label="From bare boards to a finished home">
+  <section class="film" id="film" data-keys="0,21,27,40,47,60" data-hold="0.3" data-tour="3" data-tour-len="3" data-tour-imgs="slate,blue,sage,cream" aria-label="From bare boards to a finished home">
     <div class="film-stick">
       <canvas class="film-canvas" aria-hidden="true"></canvas>
       <div class="film-shade"></div>
@@ -85,6 +85,12 @@
         <p class="ph-n" data-es="Etapa 03 — Su color">Stage 03 — Your color</p>
         <h2 class="ph-t" data-es="Con <em>color</em>">In <em>color</em></h2>
         <p class="ph-l" data-es="Pizarra, azul puerto, salvia o crema. Pruébelos en una casa real más abajo antes de gastar una gota.">Slate, harbor blue, sage or cream. Try them on a real house further down before we spend a drop.</p>
+        <ol class="ph-cols" aria-label="Example colors">
+          <li class="on"><i style="--c:#e7d8c4"></i><span data-es="Crema">Cream</span></li>
+          <li><i style="--c:#5f6670"></i><span data-es="Pizarra">Slate</span></li>
+          <li><i style="--c:#3f5a7e"></i><span data-es="Azul puerto">Harbor blue</span></li>
+          <li><i style="--c:#858c76"></i><span data-es="Salvia">Sage</span></li>
+        </ol>
       </div>
       <div class="ph ph-step" data-k="4">
         <p class="ph-n" data-es="Etapa 04 — Dos manos de terminación">Stage 04 — Two finish coats</p>
@@ -523,6 +529,6 @@
 
 <script src="app.js?v=6"></script>
 <script src="ai.js?v=7"></script>
-<script src="lux.js?v=1"></script>
+<script src="lux.js?v=2"></script>
 </body>
 </html>
