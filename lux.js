@@ -90,12 +90,42 @@
       }
     })();
   }).catch(function () {});
+  var TOUR = (film.dataset.tourImgs || '').split(',').filter(Boolean).map(function (n) { var im = new Image(); im.decoding = 'async'; im.onload = function () { F.drawn = -1; }; im.src = 'assets/film/colors/' + n + (MOBILE ? '-m' : '-d') + '.webp'; return im; });
+  var colLis = $$('.ph-cols li');
   function near(i) { if (F.ok[i]) return i; for (var d = 1; d < F.n; d++) { if (F.ok[i - d]) return i - d; if (F.ok[i + d]) return i + d; } return -1; }
   function sizeCanvas() { var dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(stick.clientWidth * dpr); cv.height = Math.round(stick.clientHeight * dpr); F.drawn = -1; }
   addEventListener('resize', sizeCanvas); sizeCanvas();
   function drawImg(im, a) { var cw = cv.width, ch = cv.height, s = Math.max(cw / F.w, ch / F.h), dw = F.w * s, dh = F.h * s; ctx.globalAlpha = a; ctx.drawImage(im, (cw - dw) / 2, (ch - dh) / 2, dw, dh); }
+  // Paint the next color on like a roller pass: a soft vertical edge sweeping left to right
+  function wipeImg(im, w) {
+    if (!im || !im.complete || !im.naturalWidth || w <= 0) return;
+    var cw = cv.width, ch = cv.height, feather = cw * 0.14, x = -feather + (cw + feather * 2) * w, n = 10, j;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Math.max(0, x - feather), ch); ctx.clip(); drawImg(im, 1); ctx.restore();
+    for (j = 0; j < n; j++) {
+      var x0 = x - feather + feather * 2 * j / n, x1 = x - feather + feather * 2 * (j + 1) / n;
+      if (x1 <= 0 || x0 >= cw) continue;
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, x1 - x0 + 1, ch); ctx.clip(); drawImg(im, 1 - (j + 0.5) / n); ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
   // Scroll 0..1 → stage position 0..SEG, pausing briefly at each stage
-  function filmPos(s) { var u = s * (SEG + HOLD), i = Math.floor(u); if (i >= SEG) return SEG; return i + smooth(clamp((u - i - HOLD) / (1 - HOLD))); }
+  // The "In color" stage gets a longer stop where the house tries on four colors
+  var TOUR_K = +(film.dataset.tour || -1), TOUR_LEN = +(film.dataset.tourLen || 0), tour = 0;
+  var HOLDS = KEYS.map(function (_, i) { return HOLD + (i === TOUR_K ? TOUR_LEN : 0); }), MOVE = 1 - HOLD;
+  var TOTAL = HOLDS.reduce(function (a, b) { return a + b; }, 0) + SEG * MOVE;
+  // Scroll 0..1 → [stage position 0..SEG (pausing at each stage), color tour 0..1]
+  function filmPos(s) {
+    var u = s * TOTAL, i, after;
+    for (i = 0; i <= SEG; i++) {
+      after = TOUR_K >= 0 && i > TOUR_K ? 1 : 0;
+      if (u <= HOLDS[i]) return [i, i === TOUR_K ? clamp((u - HOLD * 0.5) / TOUR_LEN) : after];
+      u -= HOLDS[i];
+      if (i === SEG) break;
+      if (u <= MOVE) return [i + smooth(u / MOVE), TOUR_K >= 0 && i >= TOUR_K ? 1 : 0];
+      u -= MOVE;
+    }
+    return [SEG, 1];
+  }
   function posToFrame(p) { var i = Math.min(SEG - 1, Math.floor(p)), f = p - i; return lerp(KEYS[i], KEYS[i + 1], f); }
   var pos = 0;
 
@@ -160,14 +190,29 @@
     });
 
     // film
-    var fb = film.getBoundingClientRect(), sp = clamp(-fb.top / (fb.height - vh || 1)), tgt = filmPos(sp);
-    pos = RM ? tgt : lerp(pos, tgt, 1 - Math.exp(-dt / 80)); if (Math.abs(pos - tgt) < 0.0005) pos = tgt;
+    var fb = film.getBoundingClientRect(), sp = clamp(-fb.top / (fb.height - vh || 1)), fp = filmPos(sp), tgt = fp[0], k2 = 1 - Math.exp(-dt / 80);
+    pos = RM ? tgt : lerp(pos, tgt, k2); if (Math.abs(pos - tgt) < 0.0005) pos = tgt;
+    tour = RM ? fp[1] : lerp(tour, fp[1], k2); if (Math.abs(tour - fp[1]) < 0.0005) tour = fp[1];
     if (F.n && fb.bottom > 0) {
-      var fi = posToFrame(pos), key = Math.round(fi * 100);
+      var fi = posToFrame(pos), NT = TOUR.length, inTour = NT && Math.abs(pos - TOUR_K) < 0.002 && tour > 0 && tour < 1;
+      var tj = 0, tw = 0;
+      if (inTour) { var tu = tour * NT; tj = Math.min(NT - 1, Math.floor(tu)); tw = smooth(clamp((tu - tj - 0.4) / 0.6)); }
+      else if (NT && Math.abs(pos - TOUR_K) < 0.002 && tour >= 1) { tj = NT - 1; tw = 1; inTour = true; }
+      var key = Math.round(fi * 100) + (inTour ? '|' + tj + '|' + Math.round(tw * 300) : '');
       if (key !== F.drawn) {
         var i0 = Math.floor(fi), fr = fi - i0, a = near(i0), bb = near(Math.min(F.n - 1, i0 + 1));
-        if (a >= 0) { drawImg(F.imgs[a], 1); if (bb >= 0 && bb !== a && fr > 0.02) drawImg(F.imgs[bb], fr); ctx.globalAlpha = 1; F.drawn = key; }
+        if (a >= 0) {
+          if (inTour) {
+            // film frame (cream) → slate → harbor blue → sage → cream, one roller pass each
+            var base = tj === 0 ? F.imgs[a] : TOUR[tj - 1];
+            if (!(base && base.complete && base.naturalWidth)) base = F.imgs[a];
+            drawImg(base, 1); wipeImg(TOUR[tj], tw);
+          } else { drawImg(F.imgs[a], 1); if (bb >= 0 && bb !== a && fr > 0.02) drawImg(F.imgs[bb], fr); }
+          ctx.globalAlpha = 1; F.drawn = key;
+        }
       }
+      var ci = inTour ? (tw > 0.5 ? tj + 1 : tj) % NT : 0;
+      colLis.forEach(function (li, j) { li.classList.toggle('on', j === ci); });
       load.style.setProperty('--lp', (F.loaded / F.n).toFixed(3));
     }
     phs.forEach(function (p) {
