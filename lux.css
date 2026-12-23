@@ -507,3 +507,11 @@ body.nav-lock .top{color:var(--white)}
 }
 .in-img-m{display:none}
 @media (prefers-reduced-motion:reduce){.sec-t{transform:none}.ba-frame img{transition:none}.inside-frame .in-img,.inside-frame .in-img-m{transition:none}}
+/* Phone: the page only scrolls up and down */
+html{overflow-x:hidden}
+@supports (overflow:clip){html{overflow-x:clip}}
+.lux .sec,.lux .homes,.lux .film{max-width:100vw}
+@media (max-width:760px){
+  .inside{overflow:hidden}
+  .lux .colors,.lux .bas,.lux .lux-rev{overflow:hidden}
+}
