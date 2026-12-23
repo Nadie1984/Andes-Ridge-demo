@@ -67,9 +67,17 @@
   var KEYS = film.dataset.keys.split(',').map(Number), SEG = KEYS.length - 1, HOLD = +(film.dataset.hold || 0.3);
   var phs = $$('.ph').map(function (el) { return { el: el, k: +el.dataset.k, v: el.dataset.k === '0' ? 1 : 0 }; });
   var F = { n: 0, imgs: [], ok: [], loaded: 0, drawn: -1, w: 1280, h: 720 };
-  fetch('assets/film/manifest.json').then(function (r) { return r.json(); }).then(function (m) {
+  var TOUR_N = (film.dataset.tourImgs || '').split(',').filter(Boolean);
+  var TOUR = TOUR_N.map(function () { var im = new Image(); im.decoding = 'async'; im.onload = function () { F.drawn = -1; }; return im; });
+  // Sharp AVIF frames (4K source) where the browser supports AVIF; the older WebP set otherwise
+  var AVIF = new Promise(function (res) { var t = new Image(); t.onload = function () { res(t.width > 0); }; t.onerror = function () { res(false); }; t.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A='; });
+  var FDIR = 'assets/film/', FEXT = '.webp';
+  AVIF.then(function (ok) { return fetch('assets/film/' + (ok ? 'hd/' : '') + 'manifest.json'); }).then(function (r) { return r.json(); }).then(function (m) {
     var set = MOBILE ? 'm' : 'd';
+    if (m.dir) FDIR = m.dir; if (m.ext) FEXT = m.ext;
     F.n = m.n; F.w = MOBILE ? m.mw : m.w; F.h = MOBILE ? m.mh : m.h;
+    if (m.keys && m.keys.length === KEYS.length) m.keys.forEach(function (k, j) { KEYS[j] = k; });
+    TOUR.forEach(function (im, j) { im.src = FDIR + 'colors/' + TOUR_N[j] + (MOBILE ? '-m' : '-d') + FEXT; });
     F.imgs = new Array(F.n); F.ok = new Array(F.n).fill(false);
     // Load keyframes first, then fill the gaps coarse to fine
     var order = [], seen = {};
@@ -84,13 +92,13 @@
           var im = new Image(); im.decoding = 'async';
           im.onload = function () { F.ok[i] = true; F.loaded++; active--; F.drawn = -1; next(); };
           im.onerror = function () { active--; next(); };
-          im.src = 'assets/film/' + set + '/f' + String(i + 1).padStart(4, '0') + '.webp';
+          im.src = FDIR + set + '/f' + String(i + 1).padStart(4, '0') + FEXT;
           F.imgs[i] = im;
         })(order[q++]);
       }
     })();
   }).catch(function () {});
-  var TOUR = (film.dataset.tourImgs || '').split(',').filter(Boolean).map(function (n) { var im = new Image(); im.decoding = 'async'; im.onload = function () { F.drawn = -1; }; im.src = 'assets/film/colors/' + n + (MOBILE ? '-m' : '-d') + '.webp'; return im; });
+
   var colLis = $$('.ph-cols li');
   function near(i) { if (F.ok[i]) return i; for (var d = 1; d < F.n; d++) { if (F.ok[i - d]) return i - d; if (F.ok[i + d]) return i + d; } return -1; }
   function sizeCanvas() { var dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(stick.clientWidth * dpr); cv.height = Math.round(stick.clientHeight * dpr); F.drawn = -1; }
