@@ -261,8 +261,8 @@
 
     masks.forEach(function (m) { var v = m.kind === 'wide' ? prog(m.el, 0.98, 0.3) : prog(m.el, 0.95, 0.35), tg = 1 - ease(v); m.m = RM ? 0 : lerp(m.m, tg, k); m.el.style.setProperty('--m', m.m.toFixed(4)); });
 
-    var sr = steps.getBoundingClientRect(); steps.style.setProperty('--pl', clamp((vh * 0.6 - sr.top) / sr.height).toFixed(4));
-    stepLis.forEach(function (li) { li.classList.toggle('on', li.getBoundingClientRect().top + 30 < vh * 0.6); });
+    var sr = steps.getBoundingClientRect(), pl = clamp((vh * 0.6 - sr.top) / sr.height); steps.style.setProperty('--pl', pl.toFixed(4)); steps.style.setProperty('--po', clamp(pl * 10).toFixed(3));
+    stepLis.forEach(function (li) { li.classList.toggle('on', li.getBoundingClientRect().top + 46 < vh * 0.6); });
 
     word.style.setProperty('--fw', (RM ? 1 : ease(prog(word, 1.05, 0.6))).toFixed(4));
     requestAnimationFrame(frame);
