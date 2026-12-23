@@ -27,6 +27,16 @@
   $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
 
+  // ---------- Buttons: arrow circle + flood overlay ----------
+  var ARW = '<svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M779.2 473.2 322.4 16.4c-21.4-21.4-56.1-21.4-77.5 0s-21.4 56.1 0 77.5L662.9 512 244.8 930.1c-21.4 21.4-21.4 56.1 0 77.5 10.7 10.7 24.8 16.1 38.8 16.1s28.1-5.4 38.8-16.1L779.2 550.8c21.4-21.4 21.4-56.1 0-77.6z"/></svg>';
+  $$('.lux .btn').forEach(function (b) {
+    var a = document.createElement('span'); a.className = 'btn-ar'; a.innerHTML = ARW;
+    var o = document.createElement('span'); o.className = 'btn-ov';
+    b.appendChild(a); b.appendChild(o);
+    function size() { var w = b.offsetWidth; if (w) b.style.setProperty('--grow', Math.ceil((w * 2.1) / 42)); }
+    b.addEventListener('pointerenter', size); b.addEventListener('focus', size);
+  });
+
   // ---------- Hover easing (buttons, links, cards) ----------
   var hov = $$('[data-h]').map(function (el) {
     var o = { el: el, v: 0, tg: 0 };
