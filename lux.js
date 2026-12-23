@@ -321,27 +321,26 @@
   function qLabel(svc, key) { if (svc === 'drywall' && key === 'scope') return LABEL.dscope; if (key === 'size') return LABEL.size[svc]; return LABEL[key]; }
   var E = { svc: 'interior', pick: {}, est: [0, 0] }, svcBox = $('.qc-svc'), qBox = $('.qc-qs');
   var lo = $('.qc-v .lo'), hi = $('.qc-v .hi'), cur = [0, 0];
+  // Native dropdowns: familiar on every phone, one tap to open, readable at any size
+  function field(id, label, options, sel, onChange) {
+    var wrap = document.createElement('div'); wrap.className = 'qc-q';
+    var lb = document.createElement('label'); lb.htmlFor = id; lb.textContent = label; wrap.appendChild(lb);
+    var box = document.createElement('div'); box.className = 'qc-sel';
+    var s = document.createElement('select'); s.id = id;
+    options.forEach(function (o, i) { var op = document.createElement('option'); op.value = i; op.textContent = o; if (i === sel) op.selected = true; s.appendChild(op); });
+    s.addEventListener('change', function () { onChange(+s.value); });
+    box.appendChild(s); wrap.appendChild(box); return wrap;
+  }
   function renderSvc() {
     svcBox.innerHTML = '';
-    SVC_KEYS.forEach(function (k) {
-      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', k === E.svc ? 'true' : 'false');
-      b.textContent = AR.SVC[k][lang()]; b.addEventListener('click', function () { setService(k); }); svcBox.appendChild(b);
-    });
+    svcBox.appendChild(field('eq-svc', L('What do you need painted?', '¿Qué necesita pintar?'), SVC_KEYS.map(function (k) { return AR.SVC[k][lang()]; }), SVC_KEYS.indexOf(E.svc), function (i) { setService(SVC_KEYS[i]); var f = document.getElementById('eq-svc'); if (f) f.focus(); }));
   }
   function renderQs() {
     qBox.innerHTML = '';
     (AR.Q[E.svc] || []).forEach(function (q, qi) {
-      var key = q[0], lb = qLabel(E.svc, key), wrap = document.createElement('div'); wrap.className = 'qc-q';
-      var p = document.createElement('p'); p.id = 'eq' + qi; p.textContent = lb[lang() === 'es' ? 1 : 0]; wrap.appendChild(p);
-      var opts = document.createElement('div'); opts.className = 'opts'; opts.setAttribute('role', 'radiogroup'); opts.setAttribute('aria-labelledby', p.id); wrap.appendChild(opts);
+      var key = q[0], lb = qLabel(E.svc, key);
       if (E.pick[key] == null) E.pick[key] = 0;
-      q[2].forEach(function (o, oi) {
-        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', E.pick[key] === oi ? 'true' : 'false');
-        b.textContent = o[lang() === 'es' ? 1 : 0];
-        b.addEventListener('click', function () { E.pick[key] = oi; $$('button', opts).forEach(function (x, xi) { x.setAttribute('aria-checked', xi === oi ? 'true' : 'false'); }); calc(); });
-        opts.appendChild(b);
-      });
-      qBox.appendChild(wrap);
+      qBox.appendChild(field('eq' + qi, lb[lang() === 'es' ? 1 : 0], q[2].map(function (o) { return o[lang() === 'es' ? 1 : 0]; }), E.pick[key], function (i) { E.pick[key] = i; calc(); }));
     });
   }
   function answers() { var a = {}; (AR.Q[E.svc] || []).forEach(function (q) { a[q[0]] = q[2][E.pick[q[0]]][2]; }); return a; }
