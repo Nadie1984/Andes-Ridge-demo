@@ -156,12 +156,44 @@
   var par = $$('[data-par]').map(function (el) { return { el: el, img: $('img', el) }; });
   var ba = $('.ba-frame'), baRange = $('.ba-range'), baX = 88, baUser = false;
   baRange.addEventListener('input', function () { baUser = true; baX = +baRange.value; });
+  // Before/after project tabs
+  var baTabs = $$('.ba-tabs [data-ba]'), baA = $('.ba-after'), baB = $('.ba-before img');
+  baTabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      if (t.getAttribute('aria-selected') === 'true') return;
+      baTabs.forEach(function (o) { o.setAttribute('aria-selected', o === t ? 'true' : 'false'); });
+      var k = t.dataset.ba, es = document.documentElement.lang === 'es', j = es ? 1 : 0;
+      ba.classList.add('swap');
+      setTimeout(function () {
+        baA.src = 'assets/img/photos/' + k + '-after.webp'; baA.alt = t.dataset.aa.split('|')[j] + (es ? ' (ejemplo)' : ' (example)');
+        baB.src = 'assets/img/photos/' + k + '-before.webp'; baB.alt = t.dataset.ab.split('|')[j] + (es ? ' (ejemplo)' : ' (example)');
+        baUser = true; baX = 50; baRange.value = 50;
+        var done = 0; function on() { if (++done >= 2) ba.classList.toggle('swap', false); }
+        [baA, baB].forEach(function (im) { if (im.complete) on(); else { im.onload = on; im.onerror = on; } });
+      }, 220);
+    });
+  });
   var homes = $('.homes'), track = $('.homes-track'), hcur = $('.homes-cur'), hbar = $('.homes-bar');
   var cards = $$('.home-c, .home-cta', track), hImgs = $$('.home-img', track), tx = 0;
   var horiz = !RM && !MOBILE;
   function sizeHomes() { if (!horiz) { homes.style.height = ''; return; } var dist = Math.max(0, track.scrollWidth - innerWidth); homes.style.height = (innerHeight + dist * 0.95) + 'px'; }
   addEventListener('resize', sizeHomes); addEventListener('load', sizeHomes); sizeHomes();
   if (!horiz) track.addEventListener('scroll', function () { var w = track.scrollWidth - track.clientWidth; hbar.style.setProperty('--hp', w ? (track.scrollLeft / w).toFixed(3) : 0); });
+  var inStick = $('.inside-stick'), secTs = $$('.sec-t');
+  // Phone only: depth carousel for the "Inside" photos
+  (function () {
+    var mq = matchMedia('(max-width:760px)'), cards = $$('.inside-frame .in-img, .inside-frame .in-img-m'), order = cards.map(function (_, i) { return i; }), timer = null, VIS = 4;
+    function lay() { order.forEach(function (ci, d) { var c = cards[ci]; c.style.setProperty('--d', Math.min(d, VIS)); c.classList.toggle('is-hid', d >= VIS); }); }
+    function step() {
+      var front = cards[order[0]]; front.classList.add('is-out');
+      order.push(order.shift()); order.forEach(function (ci, d) { if (d < order.length - 1) cards[ci].style.setProperty('--d', Math.min(d, VIS)); cards[ci].classList.toggle('is-hid', d >= VIS && d < order.length - 1); });
+      setTimeout(function () { front.classList.add('is-jump'); front.classList.toggle('is-out', false); front.style.setProperty('--d', VIS); front.classList.add('is-hid'); void front.offsetWidth; front.classList.toggle('is-jump', false); }, 900);
+    }
+    function start() { if (timer || RM) return; timer = setInterval(function () { if (!document.hidden) step(); }, 3200); }
+    function stop() { clearInterval(timer); timer = null; cards.forEach(function (c) { c.style.removeProperty('--d'); c.classList.toggle('is-hid', false); }); }
+    function sync() { if (mq.matches) { cards.forEach(function (c) { c.loading = 'eager'; }); lay(); start(); } else stop(); }
+    if (mq.addEventListener) mq.addEventListener('change', sync); sync();
+  })();
   var inBlocks = $$('.in-b'), inImgs = $$('.in-img'), inDots = $$('.inside-dots li'), inS = inImgs.map(function (_, i) { return i === 0 ? 1 : 0; });
   var masks = $$('[data-mask]').map(function (el) { return { el: el, kind: el.dataset.mask, m: 1 }; });
   var steps = $('.psteps'), stepLis = $$('li', steps), word = $('.bf-word');
@@ -266,7 +298,9 @@
     hcur.textContent = String(Math.min(best + 1, 7)).padStart(2, '0');
 
     var act = 0; bd = 1e9;
-    inBlocks.forEach(function (b, j) { var r = b.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - vh * 0.55); if (d < bd) { bd = d; act = j; } });
+    var inRef = vh * 0.55; if (innerWidth <= 1024 && inStick) { var sb = inStick.getBoundingClientRect().bottom; inRef = sb + (vh - sb) * 0.4; }
+    inBlocks.forEach(function (b, j) { var r = b.getBoundingClientRect(), d = Math.abs(r.top + (innerWidth <= 1024 ? Math.min(r.height, 160) : r.height) / 2 - inRef); if (d < bd) { bd = d; act = j; } });
+    for (var si = 0; si < secTs.length; si++) { var st = secTs[si].getBoundingClientRect(); if (st.bottom < -100 || st.top > vh + 100) continue; var pp = clamp((vh - st.top) / (vh + st.height)); secTs[si].style.setProperty('--dy', RM ? '0px' : ((0.5 - pp) * 44).toFixed(1) + 'px'); }
     inBlocks.forEach(function (b, j) { b.style.setProperty('--a', j === act ? 1 : 0); });
     inImgs.forEach(function (im, j) { var tg = j <= act ? 1 : 0; inS[j] = RM ? tg : lerp(inS[j], tg, 1 - Math.exp(-dt / 160)); if (Math.abs(inS[j] - tg) < 0.002) inS[j] = tg; im.style.setProperty('--s', inS[j].toFixed(4)); });
     inDots.forEach(function (d, j) { d.classList.toggle('on', j === act); });
