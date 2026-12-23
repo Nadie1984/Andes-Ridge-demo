@@ -54,11 +54,16 @@
       });
     })(el);
     var words = $$('.w>span', el);
-    if (!RM) words.forEach(function (w) { w.style.transform = 'translate3d(0,108%,0)'; });
-    return { el: el, words: words, lines: null, t0: null, done: RM };
+    if (RM) el.classList.add('is-in');
+    return { el: el, words: words, done: RM };
   });
+  // Text that comes into focus (opacity + blur), like the line reveal
+  var rises = $$('[data-rise]').map(function (el) { if (RM) el.classList.add('is-in'); return { el: el, d: +(el.dataset.d || 0), done: RM }; });
+  var EZ = 'cubic-bezier(0.215, 0.61, 0.355, 1)';
+  var LINE_K = [{ transform: 'translateY(90%)', opacity: 0, filter: 'blur(0.4rem)' }, { opacity: 0.5, filter: 'blur(0.4rem)', offset: 0.2 }, { transform: 'none', opacity: 1, filter: 'blur(0)' }];
+  var FOCUS_K = [{ opacity: 0, filter: 'blur(0.4rem)' }, { opacity: 1, filter: 'blur(0)' }];
   // A language switch rewrites the text: make sure nothing stays hidden
-  onLang.push(function () { splits.forEach(function (s) { s.done = true; }); });
+  onLang.push(function () { splits.forEach(function (s) { s.done = true; s.el.classList.add('is-in'); }); rises.forEach(function (r) { r.done = true; r.el.classList.add('is-in'); }); });
   var counts = $$('[data-count]').map(function (el) { return { el: el, to: +el.dataset.count, from: +(el.dataset.from || 0), dec: +(el.dataset.dec || 0), t0: null, done: false }; });
 
   // ---------- Film ----------
@@ -173,20 +178,17 @@
     hov.forEach(function (h) { if (h.v === h.tg) return; h.v = Math.abs(h.tg - h.v) < 0.002 ? h.tg : lerp(h.v, h.tg, hk); h.el.style.setProperty('--h', h.v.toFixed(4)); });
 
     splits.forEach(function (s) {
-      if (s.done && !s.flush) { s.flush = true; s.words.forEach(function (w) { w.style.transform = ''; }); return; }
       if (s.done) return;
-      if (s.t0 === null) {
-        var b = s.el.getBoundingClientRect(); if (!(b.top < vh * 0.9 && b.bottom > 0)) return;
-        s.t0 = t;
-        var tops = []; s.words.forEach(function (w) { var o = Math.round(w.parentNode.offsetTop); if (tops.indexOf(o) < 0) tops.push(o); }); tops.sort(function (a, b) { return a - b; });
-        s.lines = s.words.map(function (w) { return tops.indexOf(Math.round(w.parentNode.offsetTop)); });
-      }
-      var all = true;
-      s.words.forEach(function (w, j) {
-        var p = clamp((t - s.t0 - s.lines[j] * 110) / 900); if (p < 1) all = false;
-        w.style.transform = p >= 1 ? '' : 'translate3d(0,' + ((1 - ease(p)) * 108).toFixed(2) + '%,0)';
-      });
-      if (all) { s.done = true; s.flush = true; }
+      var b = s.el.getBoundingClientRect(); if (!(b.top < vh * 0.9 && b.bottom > 0)) return;
+      s.done = true;
+      var tops = []; s.words.forEach(function (w) { var o = Math.round(w.parentNode.offsetTop); if (tops.indexOf(o) < 0) tops.push(o); }); tops.sort(function (a, b) { return a - b; });
+      s.words.forEach(function (w) { var ln = tops.indexOf(Math.round(w.parentNode.offsetTop)); w.animate(LINE_K, { duration: 750, delay: ln * 60, easing: EZ, fill: 'backwards' }); });
+      s.el.classList.add('is-in');
+    });
+    rises.forEach(function (r) {
+      if (r.done) return;
+      var b = r.el.getBoundingClientRect(); if (!(b.top < vh * 0.9 && b.bottom > 0)) return;
+      r.done = true; r.el.animate(FOCUS_K, { duration: 700, delay: r.d, easing: EZ, fill: 'backwards' }); r.el.classList.add('is-in');
     });
 
     counts.forEach(function (c) {
