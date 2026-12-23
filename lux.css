@@ -31,9 +31,22 @@
 .js .lux [data-rise]:not(.is-in){opacity:0}
 
 /* Buttons */
-.lux .btn{--h:0;position:relative;display:inline-flex;align-items:center;gap:8px;height:48px;min-height:0;padding:0 24px;border:0;border-radius:6px;background:var(--acc);color:#fff;font:600 14.5px/1 var(--sans);letter-spacing:.01em;overflow:hidden;isolation:isolate;cursor:pointer;transform:translateY(calc(var(--h) * -2px));box-shadow:0 calc(var(--h) * 12px) calc(var(--h) * 28px) rgba(201,102,60,calc(var(--h) * .35));transition:none}
-.lux .btn::before{content:"";position:absolute;inset:0;background:var(--acc2);z-index:-1;transform:scaleX(var(--h));transform-origin:0 50%}
-.lux .btn:hover{background:var(--acc);border:0}
+/* Buttons: pill + arrow circle; on hover the circle grows and floods the button */
+.lux .btn{--ov:#fbfaf6;--ovt:var(--ink);--bg:var(--acc);--fg:#fff;--ic:#fbfaf6;--ia:var(--acc);position:relative;display:inline-flex;align-items:center;gap:14px;height:56px;min-height:0;padding:0 7px 0 26px;border:0;border-radius:999px;background:var(--bg);color:var(--fg);font:600 15px/1 var(--sans);letter-spacing:.005em;overflow:hidden;isolation:isolate;cursor:pointer;transform:none;box-shadow:none;transition:color .45s cubic-bezier(.215,.61,.355,1);-webkit-tap-highlight-color:transparent}
+.lux .btn::before{content:none}
+.lux .btn:hover{background:var(--bg);border:0}
+.lux .btn>span:not(.btn-ar):not(.btn-ov){flex:1;text-align:center;position:relative;z-index:2}
+.lux .btn>svg{position:relative;z-index:2}
+.lux .btn .btn-ar{position:relative;z-index:2;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--ic);color:var(--ia);transition:background-color .45s cubic-bezier(.215,.61,.355,1),color .45s cubic-bezier(.215,.61,.355,1)}
+.lux .btn .btn-ar svg{width:13px;height:13px;fill:currentColor;transition:transform .45s cubic-bezier(.215,.61,.355,1)}
+.lux .btn .btn-ov{position:absolute;z-index:1;right:7px;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:var(--ov);transform:scale(0);transition:transform .6s cubic-bezier(.215,.61,.355,1);pointer-events:none}
+.lux .btn:hover,.lux .btn:focus-visible{color:var(--ovt)}
+.lux .btn:hover .btn-ov,.lux .btn:focus-visible .btn-ov{transform:scale(var(--grow,14))}
+.lux .btn:hover .btn-ar,.lux .btn:focus-visible .btn-ar{background:var(--bg);color:var(--fg)}
+.lux .btn:hover .btn-ar svg,.lux .btn:focus-visible .btn-ar svg{transform:translateX(2px)}
+.lux .btn:active .btn-ar{transform:scale(.94)}
+.lux .btn:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+.lux .sec-light .btn,.lux .qc .btn,.lux .book .btn{--ov:var(--ink);--ovt:#fbfaf6}
 .lux .btn .ico{width:18px;height:18px}
 .btn-sm{--h:0;display:inline-flex;align-items:center;height:36px;padding:0 15px;border-radius:5px;font-size:13px;font-weight:500;color:var(--white);box-shadow:inset 0 0 0 1px rgba(251,250,246,calc(.42 + var(--h) * .5));background:rgba(22,20,15,calc(.12 + var(--h) * .3));backdrop-filter:blur(6px)}
 .lux .link{--h:0;border:0;padding:0;display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:500;color:inherit;opacity:calc(.82 + var(--h) * .18)}
@@ -340,8 +353,8 @@ body.nav-lock .top{color:var(--white)}
 .contact .link-d{color:#fff}
 .lux .book{max-width:none;margin:0;border:0;border-radius:14px;color:var(--ink);scroll-margin-top:90px}
 .lux .book h2{font:400 clamp(30px,3.2vw,44px)/1.05 var(--serif);letter-spacing:-.02em;color:var(--ink)}
-.lux .book .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.lux .book .btn-blue{background:var(--ink)}
+.lux .book .btn-ghost{--bg:transparent;--fg:var(--ink);--ic:var(--ink);--ia:#fbfaf6;box-shadow:inset 0 0 0 1px var(--line)}
+.lux .book .btn-blue{--bg:var(--ink);--ic:#fbfaf6;--ia:var(--ink);--ov:var(--acc);--ovt:#fff}
 
 /* Footer */
 .bigfoot{background:var(--ink);color:var(--white);padding:clamp(80px,10vw,140px) 0 calc(28px + env(safe-area-inset-bottom));overflow:hidden}
@@ -429,6 +442,7 @@ body.nav-lock .top{color:var(--white)}
   .col-img{transition:none}
   .homes-track{overflow-x:auto;transform:none}
   .tst-track{animation:none}
+  .lux .btn .btn-ov,.lux .btn .btn-ar,.lux .btn .btn-ar svg{transition:none}
   .tst-row{overflow-x:auto}
   .tst-set[aria-hidden]{display:none}
 }
