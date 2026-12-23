@@ -297,16 +297,6 @@
   $('[data-keep-color]').addEventListener('click', function () { kept = { b: picks[ci], c: picks[ci].style.getPropertyValue('--c') }; setService('exterior'); showKept(); });
   function showKept() { var el = $('.qc-color'); if (!kept) { el.hidden = true; return; } el.hidden = false; $('b', el).textContent = nameOf(kept.b); $('i', el).style.setProperty('--c', kept.c); }
 
-  // ---------- Reviews ----------
-  var items = $$('.rev-i'), ri = 0, rc = $('.rev-count');
-  function showRev(n) { ri = (n + items.length) % items.length; items.forEach(function (it, j) { it.classList.toggle('on', j === ri); it.setAttribute('aria-hidden', j === ri ? 'false' : 'true'); }); rc.textContent = (ri + 1) + ' / ' + items.length; }
-  $('.rev-prev').addEventListener('click', function () { showRev(ri - 1); });
-  $('.rev-next').addEventListener('click', function () { showRev(ri + 1); });
-  var sx = null, stage = $('.rev-stage');
-  stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
-  stage.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) showRev(ri + (dx < 0 ? 1 : -1)); sx = null; });
-  showRev(0);
-
   // ---------- Newsletter (demo) ----------
   $('.bf-form').addEventListener('submit', function (e) { e.preventDefault(); if (AR.toast) AR.toast(L('Demo: on a real site you would now be subscribed.', 'Demo: en un sitio real ya quedaría suscrito.')); e.target.reset(); });
 
