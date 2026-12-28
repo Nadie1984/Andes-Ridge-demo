@@ -162,6 +162,7 @@
     t.addEventListener('click', function () {
       if (t.getAttribute('aria-selected') === 'true') return;
       baTabs.forEach(function (o) { o.setAttribute('aria-selected', o === t ? 'true' : 'false'); });
+      var row = t.parentNode; if (row.scrollWidth > row.clientWidth + 2) { var d = t.getBoundingClientRect().left - row.getBoundingClientRect().left - 40; row.scrollTo({ left: row.scrollLeft + d, behavior: RM ? 'auto' : 'smooth' }); }
       var k = t.dataset.ba, es = document.documentElement.lang === 'es', j = es ? 1 : 0;
       ba.classList.add('swap');
       setTimeout(function () {
