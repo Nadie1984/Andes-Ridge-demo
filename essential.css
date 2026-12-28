@@ -67,8 +67,8 @@ h2{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.022em}
 .hero{display:grid;min-height:0;background:var(--blue)}
 .hero::before{display:none}
 .hero-pic{position:relative;overflow:hidden;aspect-ratio:3/2;background:#8d9298}
-.hero-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 60%}
-.hero-pic .faded{filter:saturate(.3) sepia(.22) contrast(.8) brightness(.96);clip-path:inset(0 0 0 100%)}
+.hero-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 62%}
+.hero-pic .faded{clip-path:inset(0 0 0 100%)}
 .hero-pic .edge{position:absolute;inset:0;border-left:4px solid #fff;transform:translateX(101%)}
 .hero .hero-pic .tag-ex{top:auto;right:auto;left:14px;bottom:14px}
 .hero .wrap{padding-top:28px;padding-bottom:32px}
@@ -78,8 +78,10 @@ h2{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.022em}
 .hero .ctas{margin:22px 0 14px}
 .hero small{color:#C9D6E4;font-size:.9rem}
 @media (prefers-reduced-motion:no-preference){
-  .hero-pic .faded{animation:paint 1.7s var(--inout) .45s backwards}
-  .hero-pic .edge{animation:roll 1.7s var(--inout) .45s backwards}
+  /* waits (paused on the old color) until both photos are loaded: see essential.js */
+  .js .hero-pic .faded{animation:paint 1.8s var(--inout) .5s backwards paused}
+  .js .hero-pic .edge{animation:roll 1.8s var(--inout) .5s backwards paused}
+  .js .hero-pic.go .faded,.js .hero-pic.go .edge{animation-play-state:running}
 }
 @keyframes paint{from{clip-path:inset(0)}}
 @keyframes roll{from{transform:none}}
@@ -126,6 +128,9 @@ h2{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.022em}
 .ba .handle::after{content:"";width:50px;height:50px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E3A5F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat;transition:scale .16s var(--out)}
 .ba:active .handle::after{scale:.94}
 .ba:has(input:focus-visible){outline:3px solid var(--terra);outline-offset:3px}
+.ba-one{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.ba-one img{width:100%;height:100%;object-fit:cover}
+.ba-one .tag-ex{position:absolute;top:12px;left:12px}
 .ba-cap{font-size:1rem;color:var(--blue-ink)}
 
 /* Steps: one line, real order */
@@ -234,7 +239,7 @@ h2{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.022em}
 @media (min-width:1024px){
   .hero{min-height:min(760px,calc(100svh - 106px));grid-template-columns:max(46vw,calc(50vw - 40px)) 1fr;align-items:stretch}
   .hero-pic{grid-column:2;grid-row:1;aspect-ratio:auto}
-  .hero-pic img{object-position:38% 50%}
+  .hero-pic img{object-position:62% 50%}
   .hero .wrap{grid-column:1;grid-row:1;align-self:center;margin:0;max-width:none;padding:56px 48px 56px max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)))}
   .hero h1{font-size:clamp(3.4rem,5.1vw,5rem)}
   .hero .ctas{margin:30px 0 18px}
@@ -250,9 +255,10 @@ h2{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.022em}
   #services .svc:nth-child(-n+2) img{aspect-ratio:auto;height:420px}
   #services .svc:nth-child(-n+2) h3{font-size:1.75rem}
 
-  #work .ba-list{grid-template-columns:1.72fr 1fr;grid-template-rows:auto auto;gap:28px 32px}
-  #work .ba-list figure:first-child{grid-row:1/3;display:flex;flex-direction:column}
-  #work .ba-list figure:first-child .ba{flex:1;aspect-ratio:auto;min-height:480px}
+  #work .ba-list{grid-template-columns:1fr 1fr;gap:40px 32px}
+  #work .ba-list figure:first-child{grid-column:1/-1}
+  #work .ba-list figure:first-child .ba{aspect-ratio:1493/640}
+  #work .ba-list figure:not(:first-child) .ba{aspect-ratio:3/2}
 
   .how .steps{grid-template-columns:repeat(4,1fr);gap:0}
   .how .steps li{grid-template-columns:1fr;gap:20px;padding-right:32px;align-content:start}

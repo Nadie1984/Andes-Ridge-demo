@@ -30,6 +30,14 @@
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', label); });
   }
 
+  // Cover: start painting the house once both photos are ready
+  var pic = document.querySelector('.hero-pic');
+  if (pic) {
+    var go = function () { pic.classList.add('go'); };
+    Promise.all([].map.call(pic.querySelectorAll('img'), function (i) { return i.decode().catch(function () {}); })).then(go);
+    setTimeout(go, 4000);
+  }
+
   // The first slider moves once by itself, to show that it can be dragged
   var ba = document.querySelector('.ba'), r = ba && ba.querySelector('input');
   if (!r || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
