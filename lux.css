@@ -546,7 +546,7 @@ html{overflow-x:hidden}
 .brands-set{display:flex;align-items:center;gap:clamp(56px,7vw,110px);padding-right:clamp(56px,7vw,110px);min-width:100vw;justify-content:space-around}
 .brands-mq .brand{flex:none;display:flex;align-items:center;height:56px}
 .brands-mq img{height:100%;width:auto;max-width:200px;object-fit:contain}
-.brands-mq:hover .brands-track{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){.brands-mq:hover .brands-track{animation-play-state:paused}}
 @media (max-width:760px){.brands-mq .brand{height:40px}.brands-mq img{max-width:140px}}
 @media (prefers-reduced-motion:reduce){.brands-track{animation:none}.brands-set[aria-hidden]{display:none}.brands-mq{overflow-x:auto}}
 @media (min-width:761px){
@@ -578,3 +578,6 @@ html{overflow-x:hidden}
 /* ---- 28 dic (5): phone colors in 2 rows of 4 ---- */
 @media (max-width:760px){.lux .col-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.lux .col-pick button{width:100%;min-width:0;justify-content:flex-start;padding:0 6px 0 4px;gap:5px;font-size:11.5px}.lux .col-pick button{height:auto;min-height:40px;padding-top:4px;padding-bottom:4px;border-radius:20px;text-align:left;line-height:1.1}.lux .col-pick button span{min-width:0;overflow-wrap:break-word}.lux .col-pick i{flex:none;width:22px;height:22px}}
 @media (max-width:400px){.lux .col-pick{gap:5px}.lux .col-pick button{padding:4px 4px 4px 4px;gap:4px;font-size:11px}.lux .col-pick i{width:17px;height:17px}}
+
+/* ---- 28 dic (6): phone brand ribbon 30% faster, never pauses ---- */
+@media (max-width:760px){.brands-track{animation-duration:28s;animation-play-state:running!important}}
