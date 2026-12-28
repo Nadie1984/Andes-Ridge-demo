@@ -328,17 +328,23 @@
 
   // ---------- Color studio ----------
   var colImgs = $$('.col-img'), picks = $$('.col-pick button'), colName = $('.col-name'), ci = 0, kept = null;
+  var colPending = -1;
   function nameOf(b) { return b.dataset.n.split('|')[lang() === 'es' ? 1 : 0]; }
   function pickColor(n) {
     if (n === ci) return;
+    var im = colImgs[n];
+    if (im.dataset.src && !im.getAttribute('src')) { im.src = im.dataset.src; }
+    if (!im.complete) { picks.forEach(function (b, j) { b.setAttribute('aria-checked', j === n ? 'true' : 'false'); }); colPending = n; im.onload = im.onerror = function () { im.onload = im.onerror = null; if (colPending === n) pickColor(n); }; return; }
+    colPending = -1;
     colImgs.forEach(function (im, j) { im.classList.remove('under'); if (j === ci) im.classList.add('under'); });
-    colImgs[ci].classList.remove('on'); colImgs[n].classList.add('on'); ci = n;
+    if (colImgs[ci]) colImgs[ci].classList.remove('on'); colImgs[n].classList.add('on'); ci = n;
     picks.forEach(function (b, j) { b.setAttribute('aria-checked', j === n ? 'true' : 'false'); });
     if (colName) colName.textContent = nameOf(picks[n]);
   }
   picks.forEach(function (b, j) {
     b.addEventListener('click', function () { pickColor(j); });
-    b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (!d) return; e.preventDefault(); var n = (ci + d + picks.length) % picks.length; pickColor(n); picks[n].focus(); });
+    b.addEventListener('pointerenter', function () { var im = colImgs[j]; if (im && im.dataset.src && !im.getAttribute('src')) im.src = im.dataset.src; });
+    b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (!d) return; e.preventDefault(); var vis = picks.filter(function (x) { return x.offsetParent; }), at = vis.indexOf(b), nb = vis[(at + d + vis.length) % vis.length], n = picks.indexOf(nb); pickColor(n); nb.focus(); });
   });
   onLang.push(function () { if (colName) colName.textContent = nameOf(picks[ci]); showKept(); });
   var keepBtn = $('[data-keep-color]'); if (keepBtn) keepBtn.addEventListener('click', function () { kept = { b: picks[ci], c: picks[ci].style.getPropertyValue('--c') }; setService('exterior'); showKept(); });

@@ -534,3 +534,32 @@ html{overflow-x:hidden}
 .inside-frame .in-img,.inside-frame .in-img-m{cursor:pointer}
 @media (min-width:761px){.inside-txt{padding-bottom:18vh}}
 @media (max-width:760px){.lux .svc-c{grid-template-columns:42px 1fr;gap:4px 16px;padding:16px 18px}.lux .svc-c .svc-ic{width:42px;height:42px}.lux .svc-c h3{font-size:21px}.lux .svc-c p{font-size:13.5px;line-height:1.45}.lux .svc-c small{font-size:12px}}
+
+/* ---- 28 dic (2): materials photo ends with the warranty line; brand strip; 16 colors ---- */
+@media (min-width:761px){
+  .mat-g{align-items:stretch}
+  .mat-tall{aspect-ratio:auto;height:100%;min-height:360px}
+  .mat-list div:last-child{border-bottom:1px solid var(--line)}
+}
+.brands-mq{position:relative;margin:clamp(44px,6vw,80px) calc(50% - 50vw) 0;width:100vw;overflow:hidden;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+.brands-track{display:flex;width:max-content;animation:tst-mq 40s linear infinite}
+.brands-set{display:flex;align-items:center;gap:clamp(56px,7vw,110px);padding-right:clamp(56px,7vw,110px);min-width:100vw;justify-content:space-around}
+.brands-mq .brand{flex:none;display:flex;align-items:center;height:56px}
+.brands-mq img{height:100%;width:auto;max-width:200px;object-fit:contain}
+.brands-mq:hover .brands-track{animation-play-state:paused}
+@media (max-width:760px){.brands-mq .brand{height:40px}.brands-mq img{max-width:140px}}
+@media (prefers-reduced-motion:reduce){.brands-track{animation:none}.brands-set[aria-hidden]{display:none}.brands-mq{overflow-x:auto}}
+@media (min-width:761px){
+  .lux .col-pick{gap:6px;justify-content:space-between}
+  .lux .col-pick button{height:38px;padding:0 11px 0 5px;gap:6px;font-size:12.5px}
+  .lux .col-pick i{width:24px;height:24px}
+}
+@media (max-width:760px){
+  .lux .col-pick{flex-wrap:wrap;overflow:visible}
+  .lux .col-pick .col-x{display:none}
+}
+.brands-mq{padding:12px 0}
+.brands-mq .brand{height:30px}
+.brands-set{gap:clamp(48px,6vw,90px);padding-right:clamp(48px,6vw,90px)}
+@media (max-width:760px){.brands-mq{padding:10px 0}.brands-mq .brand{height:24px}}
+@media (min-width:761px){.mat-tall{height:auto;min-height:0}.mat-tall img{position:absolute;inset:0}.lux .col-pick{gap:4px}.lux .col-pick button{padding:0 9px 0 4px;gap:5px;font-size:12px}.lux .col-pick i{width:22px;height:22px}}
