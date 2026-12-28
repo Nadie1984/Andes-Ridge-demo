@@ -333,6 +333,7 @@
   function pickColor(n) {
     if (n === ci) return;
     var im = colImgs[n];
+    if (im.loading === 'lazy') im.loading = 'eager';
     if (im.dataset.src && !im.getAttribute('src')) { im.src = im.dataset.src; }
     if (!im.complete) { picks.forEach(function (b, j) { b.setAttribute('aria-checked', j === n ? 'true' : 'false'); }); colPending = n; im.onload = im.onerror = function () { im.onload = im.onerror = null; if (colPending === n) pickColor(n); }; return; }
     colPending = -1;

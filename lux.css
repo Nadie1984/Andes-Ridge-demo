@@ -563,3 +563,11 @@ html{overflow-x:hidden}
 .brands-set{gap:clamp(48px,6vw,90px);padding-right:clamp(48px,6vw,90px)}
 @media (max-width:760px){.brands-mq{padding:10px 0}.brands-mq .brand{height:24px}}
 @media (min-width:761px){.mat-tall{height:auto;min-height:0}.mat-tall img{position:absolute;inset:0}.lux .col-pick{gap:4px}.lux .col-pick button{padding:0 9px 0 4px;gap:5px;font-size:12px}.lux .col-pick i{width:22px;height:22px}}
+
+/* ---- 28 dic (3): services centered, in brand terracotta ---- */
+.lux .svcs{margin-left:auto;margin-right:auto}
+.lux .svc-c:not(.svc-cta){background:var(--acc);border-color:var(--acc);color:#fff}
+.lux .svc-c:not(.svc-cta) p{color:rgba(255,255,255,.88)}
+.lux .svc-c:not(.svc-cta) small{color:rgba(255,255,255,.8)}
+.lux .svc-c:not(.svc-cta) .svc-ic{filter:invert(1)}
+@media (max-width:760px){.lux .svc-c{grid-template-columns:50px 1fr}.lux .svc-c .svc-ic{width:50px;height:50px}}
