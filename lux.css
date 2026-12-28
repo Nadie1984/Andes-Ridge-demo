@@ -571,3 +571,6 @@ html{overflow-x:hidden}
 .lux .svc-c:not(.svc-cta) small{color:rgba(255,255,255,.8)}
 .lux .svc-c:not(.svc-cta) .svc-ic{filter:invert(1)}
 @media (max-width:760px){.lux .svc-c{grid-template-columns:50px 1fr}.lux .svc-c .svc-ic{width:50px;height:50px}}
+
+/* ---- 28 dic (4): Inside blocks always full color ---- */
+.lux .in-b{opacity:1}
