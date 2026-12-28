@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/logo/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css?v=6">
-<link rel="stylesheet" href="essential.css?v=2">
+<link rel="stylesheet" href="essential.css?v=3">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -196,26 +196,36 @@
 
   <!-- 4.10 Areas -->
   <section id="areas">
-    <div class="wrap areas-grid">
-      <div>
+    <div class="wrap">
+      <div class="z-head">
         <h2 data-es="Atendemos con orgullo el oeste de Carolina del Norte">Proudly serving Western North Carolina</h2>
-        <p class="lead" data-es="Con base en Weaverville. Pintamos casas en Black Mountain, Asheville, Woodfin y Hendersonville.">Based in Weaverville. Painting homes in Black Mountain, Asheville, Woodfin and Hendersonville.</p>
-        <div class="chips"><a class="hot" href="area-weaverville.html">Weaverville</a><a class="hot" href="area-black-mountain.html">Black Mountain</a><a href="area-asheville.html">Asheville</a><a href="area-woodfin.html">Woodfin</a><a href="area-hendersonville.html">Hendersonville</a></div>
+        <p class="lead" data-es="Con base en Weaverville. Elija su ciudad y véala en el mapa.">Based in Weaverville. Choose your town and see it on the map.</p>
       </div>
-      <div class="map" aria-label="Illustrated map of the service area">
-        <svg viewBox="0 0 400 300" font-family="Inter" font-size="12">
-          <path d="M0 230 C60 190 110 205 160 185 S260 150 320 165 S380 140 400 130 V300 H0Z" fill="#2B4C75"/>
-          <path d="M0 260 C70 235 130 250 190 232 S300 210 400 200 V300 H0Z" fill="#3F5E4A" opacity=".85"/>
-          <path d="M175 40 C185 90 190 150 200 200 S215 260 210 300" fill="none" stroke="#6E8DB5" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>
-          <g fill="#F4EFE7">
-            <circle cx="190" cy="62" r="9" fill="#C0623B" stroke="#F4EFE7" stroke-width="3"/><text x="206" y="58" font-weight="700">Weaverville</text><text x="206" y="73" font-size="10" opacity=".7">HQ</text>
-            <circle cx="180" cy="112" r="5"/><text x="120" y="116">Woodfin</text>
-            <circle cx="192" cy="150" r="6"/><text x="120" y="155">Asheville</text>
-            <circle cx="300" cy="140" r="7" fill="#C0623B" stroke="#F4EFE7" stroke-width="2"/><text x="268" y="122" font-weight="700">Black Mountain</text>
-            <circle cx="175" cy="248" r="5"/><text x="70" y="252">Hendersonville</text>
-          </g>
-          <text x="20" y="26" fill="#F4EFE7" opacity=".6" font-size="10" letter-spacing="2">BLUE RIDGE · NC</text>
-        </svg>
+      <div class="zones">
+        <div class="z-map">
+          <div class="z-in">
+            <img class="z-base" src="assets/img/essential/map-1400.webp" srcset="assets/img/essential/map-1400.webp 1400w, assets/img/essential/map-2200.webp 2200w" sizes="(max-width:1023px) 150vw, 1140px" width="2200" height="933" alt="Weaverville, Woodfin, Asheville, Black Mountain, Hendersonville" loading="lazy">
+            <img class="z-city" data-z="weaverville" src="assets/img/essential/map-weaverville.webp" alt="" loading="lazy" style="left:26.17%;top:5.603%;width:16.447%;height:16.379%">
+            <img class="z-city" data-z="woodfin" src="assets/img/essential/map-woodfin.webp" alt="" loading="lazy" style="left:24.635%;top:25.345%;width:13.596%;height:15.948%">
+            <img class="z-city" data-z="asheville" src="assets/img/essential/map-asheville.webp" alt="" loading="lazy" style="left:39.108%;top:28.534%;width:16.923%;height:22.241%">
+            <img class="z-city" data-z="black" src="assets/img/essential/map-black.webp" alt="" loading="lazy" style="left:63.706%;top:28.966%;width:15.278%;height:14.914%">
+            <img class="z-city" data-z="hender" src="assets/img/essential/map-hender.webp" alt="" loading="lazy" style="left:52.083%;top:54.31%;width:16.155%;height:20.776%">
+          </div>
+        </div>
+        <div class="z-btns" role="group" aria-label="Weaverville, Woodfin, Asheville, Black Mountain, Hendersonville">
+          <button type="button" data-z="weaverville" aria-pressed="false"><i aria-hidden="true">1</i>Weaverville</button>
+          <button type="button" data-z="woodfin" aria-pressed="false"><i aria-hidden="true">2</i>Woodfin</button>
+          <button type="button" data-z="asheville" aria-pressed="false"><i aria-hidden="true">3</i>Asheville</button>
+          <button type="button" data-z="black" aria-pressed="false"><i aria-hidden="true">4</i>Black Mountain</button>
+          <button type="button" data-z="hender" aria-pressed="false"><i aria-hidden="true">5</i>Hendersonville</button>
+        </div>
+      </div>
+      <div class="z-info" aria-live="polite">
+        <div data-z="weaverville"><p data-es="Weaverville es nuestra casa. Desde las casitas de Main Street hasta las casas nuevas cerca de Reems Creek, conocemos estas casas y el clima que enfrentan.">Weaverville is home. From Main Street cottages to new builds off Reems Creek, we know these houses and the weather they face.</p><a class="link" href="area-weaverville.html" data-es="Pintura en Weaverville">Painting in Weaverville</a></div>
+        <div data-z="woodfin"><p data-es="Casas junto al río y cabañas en los cerros, pintadas para resistir la humedad y la sombra.">Riverside homes and hillside cabins painted to handle humidity and shade.</p><a class="link" href="area-woodfin.html" data-es="Pintura en Woodfin">Painting in Woodfin</a></div>
+        <div data-z="asheville"><p data-es="Desde las casas históricas de Montford hasta los bungalows de West Asheville, pintura cuidadosa que respeta el carácter de su casa.">From Montford's historic homes to West Asheville bungalows, careful painting that respects your home's character.</p><a class="link" href="area-asheville.html" data-es="Pintura en Asheville">Painting in Asheville</a></div>
+        <div data-z="black"><p data-es="Casas históricas, cabañas de montaña y casas de arriendo. Ayudamos a que las casas de Black Mountain se vean lindas y resistan el clima.">Historic cottages, mountain cabins and vacation rentals. We help Black Mountain homes look their best and stand up to the elements.</p><a class="link" href="area-black-mountain.html" data-es="Pintura en Black Mountain">Painting in Black Mountain</a></div>
+        <div data-z="hender"><p data-es="Casas históricas del centro y comunidades de jubilados. Equipos amables y ordenados, y cotizaciones claras.">Historic downtown homes and retirement communities. Friendly, tidy crews and clear quotes.</p><a class="link" href="area-hendersonville.html" data-es="Pintura en Hendersonville">Painting in Hendersonville</a></div>
       </div>
     </div>
   </section>
@@ -272,6 +282,6 @@
 
 <script src="app.js?v=5"></script>
 <script src="ai.js?v=7"></script>
-<script src="essential.js?v=2"></script>
+<script src="essential.js?v=3"></script>
 </body>
 </html>
