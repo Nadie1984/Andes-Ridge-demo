@@ -327,3 +327,6 @@ h2{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.022em}
 @media (hover:hover) and (min-width:1024px){.z-btns button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.12)}}
 @media (hover:hover) and (max-width:1023px){.z-btns button:not([aria-pressed=true]):hover{border-color:var(--blue)}}
 @media (prefers-reduced-motion:reduce){.z-in,.z-city,.z-city.on,.z-info>div{transition:none}}
+
+/* Six menu items: a little tighter on small laptops */
+@media (min-width:1024px) and (max-width:1139px){.nav{gap:18px}}
