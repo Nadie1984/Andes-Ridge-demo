@@ -38,50 +38,81 @@
     setTimeout(go, 4000);
   }
 
-  // Zones: the chosen town is painted orange on the map (phones also move closer to it)
+  // Zones: the chosen town is painted orange and the map moves closer to it.
+  // Mouse: on hover, over the town or its button. Touch and keyboard: on tap or Enter.
   var zones = document.querySelector('.zones');
   if (zones) {
-    var zin = zones.querySelector('.z-in'), cities = [].slice.call(zones.querySelectorAll('.z-city'));
-    var marks = [].slice.call(document.querySelectorAll('#areas [data-z]')), current = null;
+    var S = 1.9, zmap = zones.querySelector('.z-map'), zin = zones.querySelector('.z-in');
+    var marks = [].slice.call(document.querySelectorAll('#areas [data-z]')), boxes = {}, current = null, near = null;
+    [].forEach.call(zones.querySelectorAll('.z-city'), function (i) {
+      var s = i.style;
+      boxes[i.dataset.z] = { l: parseFloat(s.left), t: parseFloat(s.top), w: parseFloat(s.width), h: parseFloat(s.height) };
+    });
+    var wide = matchMedia('(min-width:1024px)');
     var clamp = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
-    var pick = function (id, zoom) {
+    // Where the picture goes for each town, in % of its own size. In place: the town grows
+    // where it is, so it stays under the mouse. Otherwise it moves to the middle of the frame.
+    var shift = function (b, inPlace) {
+      var x = b.l + b.w / 2, y = b.t + b.h / 2;
+      if (inPlace) return { x: x * (1 - S), y: (y < 20 ? 4 : y) * (1 - S) };
+      return { x: clamp(52.5 - S * x, 86 - 100 * S, 19), y: clamp(50 - S * (y - 5), 100 - 100 * S, 0) };
+    };
+    var pick = function (id) {
       current = id;
       marks.forEach(function (m) {
         var on = m.dataset.z === id;
         if (m.tagName === 'BUTTON') m.setAttribute('aria-pressed', on ? 'true' : 'false'); else m.classList.toggle('on', on);
       });
-      var c = id && cities.filter(function (i) { return i.dataset.z === id; })[0];
-      if (c && zoom) {
-        var S = 1.9, x = parseFloat(c.style.left) + parseFloat(c.style.width) / 2, y = parseFloat(c.style.top) + parseFloat(c.style.height) / 2 - 5;
-        zin.style.setProperty('--zx', clamp(52.5 - S * x, 86 - 100 * S, 19) + '%');
-        zin.style.setProperty('--zy', clamp(50 - S * y, 100 - 100 * S, 0) + '%');
-      }
-      zin.classList.toggle('zoom', !!(c && zoom));
     };
-    var choose = function (id) {
-      // The first tap on the town painted by default only moves closer
-      var again = id === current && (zin.classList.contains('zoom') || matchMedia('(min-width:1024px)').matches);
-      pick(again ? null : id, true);
+    var zoom = function (id, inPlace) {
+      near = id ? { id: id, at: shift(boxes[id], inPlace) } : null;
+      if (near) { zin.style.setProperty('--zx', near.at.x + '%'); zin.style.setProperty('--zy', near.at.y + '%'); }
+      zin.classList.toggle('zoom', !!near);
     };
-    zones.querySelector('.z-btns').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) choose(b.dataset.z); });
-    // Tapping a town on the map works too
-    zones.querySelector('.z-map').addEventListener('click', function (e) {
-      var r = zin.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
-      var hit = cities.filter(function (i) {
-        var l = parseFloat(i.style.left), t = parseFloat(i.style.top);
-        return x >= l && x <= l + parseFloat(i.style.width) && y >= t - 5 && y <= t + parseFloat(i.style.height);
-      })[0];
-      if (hit) choose(hit.dataset.z);
+    var inside = function (b, x, y) { return x >= b.l && x <= b.l + b.w && y >= b.t - 5 && y <= b.t + b.h; };
+    // Town under a point of the screen. The town already close is checked first, at its big size.
+    var townAt = function (e) {
+      var r = zmap.getBoundingClientRect(), x = (e.clientX - r.left - zin.offsetLeft) / zin.offsetWidth * 100, y = (e.clientY - r.top) / zin.offsetHeight * 100;
+      if (near && inside(boxes[near.id], (x - near.at.x) / S, (y - near.at.y) / S)) return near.id;
+      return Object.keys(boxes).filter(function (k) { return inside(boxes[k], x, y); })[0] || null;
+    };
+
+    // A short wait, so crossing the map quickly does not shake it
+    var wait, target = null;
+    var hover = function (id) {
+      if (id === target) return;
+      target = id; clearTimeout(wait);
+      wait = setTimeout(function () { if (id) pick(id); zoom(id, true); }, id ? 90 : 160);
+    };
+    zones.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var b = e.target.closest('.z-btns button');
+      if (b) hover(b.dataset.z);
+      else if (e.target.closest('.z-map')) hover(townAt(e));
     });
+    zones.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover(null); });
+
+    var pointer = '';
+    zones.addEventListener('pointerdown', function (e) { pointer = e.pointerType; });
+    zones.addEventListener('click', function (e) {
+      var b = e.target.closest('.z-btns button'), id = b ? b.dataset.z : e.target.closest('.z-map') ? townAt(e) : null;
+      if (!id) return;
+      clearTimeout(wait);
+      if (e.detail && pointer === 'mouse') { target = id; pick(id); zoom(id, true); return; }
+      // Tap or Enter again on the same town: back to the whole map
+      var again = near && near.id === id;
+      target = null; pick(again ? null : id); zoom(again ? null : id, wide.matches);
+    });
+
     // The home town gets painted when the map comes into view
     if ('IntersectionObserver' in window) {
       var zio = new IntersectionObserver(function (en) {
         if (!en[0].isIntersecting) return;
         zio.disconnect();
-        if (!current) pick('weaverville', false);
+        if (!current) pick('weaverville');
       }, { threshold: 0.5 });
-      zio.observe(zones.querySelector('.z-map'));
-    } else pick('weaverville', false);
+      zio.observe(zmap);
+    } else pick('weaverville');
   }
 
   // The first slider moves once by itself, to show that it can be dragged
