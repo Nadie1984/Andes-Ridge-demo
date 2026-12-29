@@ -311,7 +311,7 @@ h2{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.022em}
 .z-info>div{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .2s ease}
 .z-info>div.on{visibility:visible;opacity:1}
 .z-info p{margin:0 0 6px;max-width:62ch}
-@media (max-width:1023px){.z-in.zoom{transform:translate(var(--zx),var(--zy)) scale(1.9)}}
+.z-in.zoom{transform:translate(var(--zx),var(--zy)) scale(1.9)}
 @media (min-width:1024px){
   .z-head{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end;margin-bottom:36px}
   .z-head h2,.z-head .lead{margin:0}
