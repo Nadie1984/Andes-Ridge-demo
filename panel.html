@@ -9,8 +9,10 @@
 <link rel="icon" href="assets/logo/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=6">
 <link rel="stylesheet" href="crm.css?v=5">
+<script>/* propuesta de estilos: panel.html?tema=taller | estudio */(function(){var t=(location.search.match(/tema=(\w+)/)||[])[1];if(t==="taller"||t==="estudio"){document.write('<link rel="stylesheet" href="crm-'+t+'.css?v=1">');document.documentElement.dataset.tema=t;}})();</script>
 </head>
 <body class="panel-page">
+<script>if(document.documentElement.dataset.tema)document.body.classList.add("t-"+document.documentElement.dataset.tema);</script>
 <header class="pn-hd">
   <a class="brand" href="welcome.html" aria-label="Volver a la bienvenida"><img src="assets/logo/icon-dark.svg" alt="" width="46" height="34"><span><b>Andes Ridge</b><small>PANEL DEL PINTOR</small></span></a>
   <a class="pn-site" href="index.html" target="_blank" rel="noopener">Ver mi sitio ↗</a>
