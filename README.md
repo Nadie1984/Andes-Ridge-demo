@@ -18,3 +18,9 @@ US$3.000–7.000. Foto de portada que se "pinta" con una pincelada al cargar, es
 ilustrada, antes/después grande con selector de proyectos, pasos con línea de avance, calculadora de precio en
 vivo (usa los mismos precios de `ai.js`) y agenda de visita. Respeta "reducir movimiento" del teléfono.
 La franja de arriba ("Versión: Esencial | Deluxe") cambia entre las dos versiones del demo.
+
+## Página de bienvenida (`welcome.html`)
+
+Presenta los precios a los pintores. Usa solo `welcome.css`, `welcome.js` y `assets/img/welcome/`.
+Los precios están en `welcome.html`, en `welcome.js` y en la imagen `compartir-2.jpg`: al cambiar uno, cambiar los tres.
+Muestra el precio fundador para los primeros 3 clientes; después vuelve el precio normal.
