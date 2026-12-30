@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/logo/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=6">
 <link rel="stylesheet" href="crm.css?v=5">
-<script>/* propuesta de estilos: panel.html?tema=taller | estudio */(function(){var t=(location.search.match(/tema=(\w+)/)||[])[1];if(t==="taller"||t==="estudio"){document.write('<link rel="stylesheet" href="crm-'+t+'.css?v=1">');document.documentElement.dataset.tema=t;}})();</script>
+<script>/* propuesta de estilos: panel.html?tema=taller | estudio */(function(){var t=(location.search.match(/tema=(\w+)/)||[])[1];if(t==="taller"||t==="estudio"||t==="lima"){document.write('<link rel="stylesheet" href="crm-'+t+'.css?v=2">');document.documentElement.dataset.tema=t;}})();</script>
 </head>
 <body class="panel-page">
 <script>if(document.documentElement.dataset.tema)document.body.classList.add("t-"+document.documentElement.dataset.tema);</script>
@@ -53,6 +53,6 @@
 <div id="print-area"></div>
 
 <script src="ai.js?v=7"></script>
-<script src="crm.js?v=5"></script>
+<script src="crm.js?v=6"></script>
 </body>
 </html>
