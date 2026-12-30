@@ -127,3 +127,8 @@ details[open] summary::after{content:"–"}details p{padding:0 40px 22px 0;color
 @media (max-width:639px){.cmp .btn{display:none}}
 @media (min-width:640px){.cmp table{table-layout:fixed}.cmp thead th:first-child{width:42%}}
 .try a{align-content:start}
+s{color:rgba(255,255,255,.62)}
+.fund{display:flex;flex-wrap:wrap;gap:16px 36px;margin-top:18px}.fund dt{font-weight:600}.fund dd{font-size:2.3rem;font-weight:600;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}.fund small{font-size:.55em}.fund s{font-size:1.1rem;font-weight:500;letter-spacing:0;margin-left:4px}
+.deal{margin-top:10px;padding:14px 22px;border-radius:18px;background:#16200A;text-align:center;line-height:1.4;color:rgba(255,255,255,.88)}.deal b{color:var(--lime)}
+.price .was{font-weight:600;color:var(--lime);margin-bottom:8px}.price .was s{font-weight:500;margin-left:4px}
+.deal{text-wrap:balance}
