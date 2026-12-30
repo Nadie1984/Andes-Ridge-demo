@@ -178,3 +178,10 @@ body.t-lima::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:
 .t-lima .pn-proj .pn-ai,.t-lima .pn-modal .pn-ai{background:rgba(198,255,0,.08);color:var(--txt);border:1px solid rgba(198,255,0,.25)}
 .t-lima .pn-proj .pn-ai b,.t-lima .pn-modal .pn-ai b{color:var(--txt)}.t-lima .pn-proj .pn-ai-k,.t-lima .pn-modal .pn-ai-k{color:var(--lime);opacity:1}
 .t-lima .st-due{background:rgba(255,122,89,.16);color:var(--warn)}
+/* resto de piezas que venían en blanco */
+.t-lima .pn-rhead>div:first-child,.t-lima .pn-lead details,.t-lima .src,.t-lima .pn-orig,.t-lima .pn-tr p,.t-lima .pn-dl code,.t-lima .pn-x:hover{background:var(--glass);border:1px solid var(--hair);color:var(--txt)}
+.t-lima .pn-rhead b,.t-lima .pn-big{color:var(--txt);font-weight:500}
+.t-lima .qe-actions{background:rgba(18,18,18,.96);backdrop-filter:blur(16px);border-top:1px solid var(--hair)}
+.t-lima .qdoc-note{background:#F6F3EC;color:#1F2328}
+.t-lima .pn-x{color:var(--txt2)}
+.t-lima .pn-empty{color:var(--txt2)}
