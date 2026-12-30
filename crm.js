@@ -1057,7 +1057,7 @@
   function revLink(j) { return 'review.html?n=' + encodeURIComponent(j.name) + '&s=' + j.service + '&t=' + encodeURIComponent(j.town || '') + '&j=' + j.id; }
 
   // ================= AGENDA =================
-  var agWeek = 0, agDay = null;
+  var agMonth = 0, agDay = null;
   function weekStart(off) { var d = new Date(today() + 'T12:00:00'), wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd + off * 7); return d.toISOString().slice(0, 10); }
   function dayItems(day) {
     var out = db.visits.filter(function (v) { return v.date === day; }).map(function (v) { return { k: 'v', t: tm(v.time), o: v }; });
@@ -1076,23 +1076,35 @@
       '<small class="' + (v.done ? 'ok' : v.reminder ? 'ok' : '') + '">' + (v.done ? '✓ Visita hecha' : v.reminder ? '✓ Recordatorio enviado al cliente' : 'Sin recordatorio') + '</small></div>' +
       '<div class="pn-acts">' + (v.done ? '<a href="#" class="pbtn" data-act="newquote" data-id="' + v.client + '" data-lead="' + (v.lead || '') + '">📝 Cotizar</a>' : '<a class="pbtn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.address || c2.address || '') + '">🗺️ Cómo llegar</a><a href="#" class="pbtn" data-act="onway" data-id="' + v.id + '">🚐 Voy en camino</a>') + '<a href="#" class="pbtn ghost" data-act="visit" data-id="' + v.id + '">' + (v.done ? 'Ver' : '⋯') + '</a></div></li>';
   }
+  function monthStart(off) { var d = new Date(today() + 'T12:00:00'); d.setDate(1); d.setMonth(d.getMonth() + off); return d.toISOString().slice(0, 10); }
+  function monthOf(iso) { var t = new Date(today() + 'T12:00:00'), d = new Date(iso + 'T12:00:00'); return (d.getFullYear() - t.getFullYear()) * 12 + d.getMonth() - t.getMonth(); }
   R.agenda = function () {
-    var ws = weekStart(agWeek); agDay = agDay || today();
-    if (agDay < ws || agDay > addDays(ws, 6)) agDay = agWeek === 0 ? today() : ws;
-    var days = []; for (var i = 0; i < 7; i++) days.push(addDays(ws, i));
+    var ms = monthStart(agMonth), md = new Date(ms + 'T12:00:00'), y = md.getFullYear(), mo = md.getMonth();
+    agDay = agDay || today(); if (monthOf(agDay) !== agMonth) agDay = agMonth === 0 ? today() : ms;
+    var nDays = new Date(y, mo + 1, 0).getDate(), lead0 = (md.getDay() + 6) % 7, cells = [], nv = 0, nj = 0, i;
+    for (i = 0; i < lead0; i++) cells.push('<span class="cal-x" aria-hidden="true"></span>');
+    for (i = 1; i <= nDays; i++) {
+      var d = ms.slice(0, 8) + (i < 10 ? '0' : '') + i, its0 = dayItems(d), v = its0.filter(function (x) { return x.k === 'v'; }).length, jb = its0.length - v;
+      nv += v; if (jb) nj++;
+      var lab = fdl(d) + (v ? ', ' + v + (v > 1 ? ' visitas' : ' visita') : '') + (jb ? ', día de trabajo' : '');
+      cells.push('<button type="button" data-day="' + d + '" aria-pressed="' + (d === agDay) + '" aria-label="' + lab + '" class="' + (d === today() ? 'today ' : '') + (d < today() ? 'past ' : '') + (jb ? 'has-j' : '') + '"><b>' + i + '</b><i>' + (v ? '<em></em>'.repeat(Math.min(v, 3)) : '') + '</i></button>');
+    }
+    while (cells.length % 7) cells.push('<span class="cal-x" aria-hidden="true"></span>');
+    var wk = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'], mName = cap(md.toLocaleDateString('es-US', { month: 'long' }));
     var its = dayItems(agDay);
     var up = db.visits.filter(function (v) { return v.date > agDay && !v.done; }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : tm(a.time) - tm(b.time); }).slice(0, 5);
     $('#t-agenda').innerHTML = '<div class="pn-head"><div><h1 class="pn-h1">Agenda</h1><p class="pn-sub">Visitas para cotizar y días de trabajo. Los clientes también agendan solos desde el sitio.</p></div><button type="button" class="pbtn big" data-act="newvisit">＋ Agendar visita</button></div>' +
-      '<div class="pn-week"><button type="button" class="pn-wnav" data-w="-1" aria-label="Semana anterior">‹</button><div class="pn-days">' + days.map(function (d) {
-        var n = dayItems(d).length;
-        return '<button type="button" data-day="' + d + '" aria-pressed="' + (d === agDay) + '" class="' + (d === today() ? 'today' : '') + '"><small>' + fdw(d) + '</small><b>' + +d.slice(8) + '</b><i>' + (n ? '•'.repeat(Math.min(n, 3)) : '') + '</i></button>';
-      }).join('') + '</div><button type="button" class="pn-wnav" data-w="1" aria-label="Semana siguiente">›</button></div>' +
-      (agWeek !== 0 ? '<p style="text-align:center;margin:-4px 0 8px"><button type="button" class="pn-link" data-w="0">Volver a hoy</button></p>' : '') +
+      '<div class="pn-agwrap"><section class="pn-cal" aria-label="Calendario de ' + mName + '">' +
+        '<div class="cal-top"><button type="button" class="cal-nav" data-m="-1" aria-label="Mes anterior">−</button><div class="cal-ttl"><b>' + mName + '</b><small>' + y + '</small></div><button type="button" class="cal-nav add" data-m="1" aria-label="Mes siguiente">+</button></div>' +
+        '<div class="cal-sum"><span><em class="dot"></em>' + nv + (nv === 1 ? ' visita' : ' visitas') + '</span><span><em class="bar"></em>' + nj + (nj === 1 ? ' día' : ' días') + ' de trabajo</span>' + (agMonth !== 0 ? '<button type="button" class="pn-link" data-m="0">Volver a hoy</button>' : '') + '</div>' +
+        '<div class="cal-grid"><div class="cal-wk" aria-hidden="true">' + wk.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div><div class="cal-days">' + cells.join('') + '</div></div>' +
+      '</section><div class="pn-agday">' +
       '<h2 class="pn-h2">' + dayName(agDay) + '</h2>' + (its.length ? '<ul class="pn-list">' + its.map(agItem).join('') + '</ul>' : '<p class="pn-empty">Día libre. <a href="#" data-act="newvisit" data-day="' + agDay + '">Agendar algo</a></p>') +
       (up.length ? '<h2 class="pn-h2">Próximas visitas</h2><ul class="pn-rows">' + up.map(function (v) { return '<li><a href="#" data-act="visit" data-id="' + v.id + '"><span><b>' + esc(v.name) + '</b><small>' + dayName(v.date) + ' · ' + v.time + '</small></span><span>›</span></a></li>'; }).join('') + '</ul>' : '') +
+      '</div></div>' +
       '<div class="pn-card pn-rules" style="margin-top:22px"><h3>⚙️ Sus horarios para visitas</h3><ul><li><b>Lunes a viernes:</b> ' + esc(S.hours.week) + '</li><li><b>Sábado:</b> ' + esc(S.hours.sat) + '</li><li><b>Domingo:</b> ' + esc(S.hours.sun) + '</li></ul><p class="pn-note">Se cambian en Ajustes. En la versión real se sincroniza con Google Calendar o el calendario del celular.</p></div>';
-    $$('#t-agenda [data-day]').forEach(function (b) { b.addEventListener('click', function () { agDay = b.dataset.day; R.agenda(); }); });
-    $$('#t-agenda [data-w]').forEach(function (b) { b.addEventListener('click', function () { var w = +b.dataset.w; agWeek = w === 0 ? 0 : agWeek + w; agDay = agWeek === 0 ? today() : weekStart(agWeek); R.agenda(); }); });
+    $$('#t-agenda [data-day]').forEach(function (b) { if (b.tagName === 'BUTTON') b.addEventListener('click', function () { agDay = b.dataset.day; R.agenda(); var h = $('#t-agenda .pn-agday'); if (h && innerWidth < 900) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+    $$('#t-agenda [data-m]').forEach(function (b) { b.addEventListener('click', function () { var m = +b.dataset.m; agMonth = m === 0 ? 0 : agMonth + m; agDay = agMonth === 0 ? today() : monthStart(agMonth); R.agenda(); }); });
   };
   function visitForm(v, o) {
     o = o || {}; var isNew = !v;
@@ -1123,7 +1135,7 @@
         v.lead = l.id; delete l.isNew;
         log(c.id, 'Visita agendada: ' + fd(x.date) + ', ' + x.time + (x.reminder ? '. Confirmación enviada.' : ''));
       }
-      save(); closeModal(); agDay = x.date; agWeek = Math.floor(diff(weekStart(0), x.date) / 7); refresh(); toast(isNew ? 'Visita agendada ✓' + (x.reminder ? ' Le mandamos la confirmación al cliente.' : '') : 'Visita actualizada ✓');
+      save(); closeModal(); agDay = x.date; agMonth = monthOf(x.date); refresh(); toast(isNew ? 'Visita agendada ✓' + (x.reminder ? ' Le mandamos la confirmación al cliente.' : '') : 'Visita actualizada ✓');
     });
     var dn = $('.pn-modal-body [data-done]'); if (dn) dn.addEventListener('click', function () {
       v.done = true; save(); closeModal(); refresh();
@@ -1456,7 +1468,7 @@
       case 'reactivate': reactivate(); break;
       case 'backup': download('respaldo-panel-andes-ridge-' + today() + '.json', JSON.stringify(db), 'application/json'); toast('Respaldo descargado ✓'); break;
       case 'csv': csv(); toast('Lista de clientes descargada ✓'); break;
-      case 'reset': ask('¿Reiniciar el demo?', 'Se borra todo lo que creó y vuelven los clientes de ejemplo.', 'Sí, reiniciar', function () { AR.reset(); db = loadDB(); S = db.settings; agWeek = 0; agDay = null; tSeg = 'cot'; cFilt = 'todos'; cQuery = ''; badges(); go('hoy'); toast('Datos del demo reiniciados.'); }, true); break;
+      case 'reset': ask('¿Reiniciar el demo?', 'Se borra todo lo que creó y vuelven los clientes de ejemplo.', 'Sí, reiniciar', function () { AR.reset(); db = loadDB(); S = db.settings; agMonth = 0; agDay = null; tSeg = 'cot'; cFilt = 'todos'; cQuery = ''; badges(); go('hoy'); toast('Datos del demo reiniciados.'); }, true); break;
       case 'quick': quick(); break;
     }
   });
