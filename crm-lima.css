@@ -1,0 +1,187 @@
+/* Propuesta C "Lima": panel oscuro con acento lima, según las referencias de Peter (dic 2026).
+   Urbanist · #0A0A0A fondo · #202020 paneles · #FFFFFF texto · #C6FF00 acento. Vidrio sobre foto.
+   Se activa con panel.html?tema=lima. No cambia el panel por defecto. */
+@font-face{font-family:"Urbanist";src:url(assets/fonts/urbanist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+body.t-lima{
+  --bg:#0A0A0A;--panel:#202020;--glass:rgba(24,24,24,.66);--glass2:rgba(255,255,255,.06);--hair:rgba(255,255,255,.09);--hair2:rgba(255,255,255,.16);
+  --lime:#C6FF00;--lime-d:#9FCC00;--txt:#FFFFFF;--txt2:rgba(255,255,255,.62);--txt3:rgba(255,255,255,.42);--warn:#FF7A59;
+  --blue:var(--txt);--blue-50:var(--glass2);--terra:var(--lime);--terra-600:var(--warn);--terra-50:rgba(255,122,89,.14);--pine:var(--lime);--pine-50:rgba(198,255,0,.12);
+  --mist:var(--glass2);--paper:var(--bg);--charcoal:var(--txt);--muted:var(--txt2);--line:var(--hair);
+  --serif:"Urbanist",system-ui,sans-serif;--sans:"Urbanist",system-ui,sans-serif;--shadow:none;
+  color-scheme:dark;font-family:var(--sans);color:var(--txt);font-size:16.5px;letter-spacing:.005em;
+  background:var(--bg) url(assets/img/panel/fondo-lima.webp) center top/cover fixed}
+body.t-lima::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.86) 46%,#0A0A0A 100%)}
+.t-lima ::selection{background:var(--lime);color:#0A0A0A}
+.t-lima h1,.t-lima h2,.t-lima h3{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;color:var(--txt)}
+.t-lima a{color:inherit}
+
+/* barra superior y aviso de demo */
+.t-lima .pn-hd{background:rgba(10,10,10,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--hair)}
+.t-lima .pn-hd .brand img{filter:none}
+.t-lima .pn-hd .brand b{font-weight:700;font-size:1.3rem;letter-spacing:-.01em;color:var(--txt)}
+.t-lima .pn-hd .brand small{color:var(--lime);letter-spacing:.24em;font-weight:600}
+.t-lima .pn-site{border:1px solid var(--hair2);border-radius:99px;padding:6px 14px;font-weight:600}
+.t-lima .pn-demo{background:transparent;color:var(--txt3);font-weight:500;border-bottom:1px solid var(--hair)}
+.t-lima .pn-foot{color:var(--txt3)}
+
+/* tarjetas de vidrio */
+.t-lima .pn-card,.t-lima .pn-kpi,.t-lima .pn-todo,.t-lima .pn-citem,.t-lima .pn-job,.t-lima .pn-tile,.t-lima .pn-rows,.t-lima .pn-proj,.t-lima .pn-rev,.t-lima .pn-report,.t-lima .pn-fstats>div,.t-lima .pn-empty,.t-lima .pn-list>li:not(.pn-todo){
+  background:var(--glass);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--hair);border-radius:20px;color:var(--txt);box-shadow:none}
+.t-lima .pn-kpi:hover,.t-lima .pn-tile:hover,.t-lima .pn-job:hover,.t-lima .pn-citem:hover{border-color:var(--hair2);background:rgba(36,36,36,.72)}
+.t-lima .pn-rows a:hover{background:var(--glass2)}
+.t-lima .pn-rows li+li{border-color:var(--hair)}
+
+/* títulos y números */
+.t-lima .pn-hello h1{font-size:clamp(2.3rem,8vw,3.9rem);font-weight:700;line-height:1;color:var(--txt)}
+.t-lima .pn-hello h1::after{content:".";color:var(--lime)}
+.t-lima .pn-hello p{color:var(--txt2)}
+.t-lima .pn-h1,.t-lima .pn-h2{font-weight:700;color:var(--txt)}
+.t-lima .pn-h2{font-size:1.35rem}
+.t-lima .pn-h3,.t-lima .pn-lbl{color:var(--txt3);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:600}
+.t-lima .pn-sub,.t-lima .pn-note,.t-lima small,.t-lima .pn-meta{color:var(--txt2)}
+.t-lima .pn-kpi b{font-family:var(--sans);font-weight:500;font-size:2.6rem;letter-spacing:-.03em;color:var(--txt)}
+.t-lima .pn-kpi span{color:var(--txt2);font-size:.82rem}
+.t-lima .pn-kpi.warn b{color:var(--warn)}
+.t-lima .pn-fstats b{font-weight:500;color:var(--txt)}
+.t-lima .pn-fstats .warn b{color:var(--warn)}
+.t-lima b{font-weight:700}
+
+/* resumen IA: tarjeta lima, como el bloque destacado de las referencias */
+.t-lima .pn-ai{background:var(--lime);color:#0A0A0A;border-radius:20px;border:0}
+.t-lima .pn-ai-k{color:#0A0A0A;opacity:.7}
+.t-lima .pn-ai b{color:#0A0A0A}
+
+/* La plata del mes */
+.t-lima .pl{padding:22px 22px 16px}
+.t-lima .pl-h{font-size:1.15rem;font-weight:600;color:var(--txt)}
+.t-lima .pl-live{color:var(--txt3)}
+.t-lima .pl-live i{background:var(--lime);animation-name:plPulseL}
+@keyframes plPulseL{0%{box-shadow:0 0 0 0 rgba(198,255,0,.5)}70%{box-shadow:0 0 0 8px rgba(198,255,0,0)}100%{box-shadow:0 0 0 0 rgba(198,255,0,0)}}
+.t-lima .pl-num{font-family:var(--sans);font-weight:500;font-size:clamp(3.2rem,12vw,5rem);letter-spacing:-.04em;color:var(--txt)}
+.t-lima .pl-num.bump{color:var(--lime)}
+.t-lima .pl-big span{color:var(--txt2)}.t-lima .pl-big span b{color:var(--lime);font-weight:600}
+.t-lima .pl-track{height:30px;border-radius:8px;background:rgba(255,255,255,.07)}
+.t-lima .pl-track i{border-radius:8px}
+.t-lima .pl-tp{background:var(--lime)}
+.t-lima .pl-to{background:rgba(255,255,255,.32)}
+.t-lima .pl-legend{color:var(--txt2)}.t-lima .pl-legend b{color:var(--txt)}
+.t-lima .pl-legend i{width:4px;height:16px;border-radius:2px;vertical-align:-3px}
+.t-lima .pl-legend .dp{background:var(--lime)}.t-lima .pl-legend .do{background:rgba(255,255,255,.32)}
+.t-lima .pl-stack{background:rgba(255,255,255,.05);border-radius:8px}
+.t-lima .pl-stack i{border-radius:8px 8px 0 0}
+.t-lima .pl-p{background:rgba(255,255,255,.55)}
+.t-lima .pl-o{background:rgba(255,255,255,.16)}
+.t-lima .pl-col.now .pl-p{background:var(--lime)}
+.t-lima .pl-col.now .pl-o{background:rgba(198,255,0,.28)}
+.t-lima .pl-col{border-radius:14px}
+.t-lima .pl-col:hover{background:rgba(255,255,255,.04)}
+.t-lima .pl-col.now{background:rgba(198,255,0,.06)}
+.t-lima .pl-val{color:var(--txt);font-weight:600}
+.t-lima .pl-lbl{color:var(--txt3)}.t-lima .pl-lbl em{color:var(--lime)}
+.t-lima .pl-foot{color:var(--txt3)}
+
+/* botones */
+.t-lima .pbtn{border-radius:999px;background:var(--lime);border-color:var(--lime);color:#0A0A0A;font-weight:700}
+.t-lima .pbtn:hover{filter:brightness(1.06)}
+.t-lima .pbtn.ghost,.t-lima .pn-mini{background:transparent;color:var(--txt);border:1px solid var(--hair2)}
+.t-lima .pbtn.ghost:hover,.t-lima .pn-mini:hover{background:var(--glass2);border-color:rgba(255,255,255,.3)}
+.t-lima .pbtn.wa{background:var(--lime);border-color:var(--lime);color:#0A0A0A}
+.t-lima .pbtn.danger{background:var(--warn);border-color:var(--warn);color:#0A0A0A}
+.t-lima .pbtn.ghost.danger{background:transparent;color:var(--warn);border-color:rgba(255,122,89,.4)}
+.t-lima .pn-fab{background:var(--lime);color:#0A0A0A;box-shadow:0 10px 30px rgba(198,255,0,.28);font-weight:300}
+.t-lima .tag-ex{background:transparent;border:1px solid var(--hair2);color:var(--txt3)}
+
+/* etiquetas, avisos e íconos de lista */
+.t-lima .pn-ic{background:var(--glass2);border:1px solid var(--hair);color:var(--txt)}
+.t-lima .pn-badge{background:var(--lime);color:#0A0A0A}
+.t-lima .pn-av{background:var(--glass2);color:var(--lime);border:1px solid var(--hair)}
+.t-lima .pn-prog{background:rgba(255,255,255,.08)}.t-lima .pn-prog i{background:var(--lime)}
+.t-lima .pn-paid{color:var(--lime)}
+.t-lima .pl-late{color:var(--warn)}
+
+/* pestañas, filtros, segmentos: píldoras con la activa en lima */
+.t-lima .pn-seg,.t-lima .pn-filt{background:rgba(255,255,255,.05);border-color:var(--hair)}
+.t-lima .pn-seg button,.t-lima .pn-filt button,.t-lima .pn-filt a{color:var(--txt2);border-color:var(--hair)}
+.t-lima .pn-seg button[aria-selected=true],.t-lima .pn-filt [aria-pressed=true],.t-lima .pn-filt .on{background:var(--lime);color:#0A0A0A;border-color:var(--lime)}
+
+/* calendario de la agenda */
+.t-lima .pn-wnav,.t-lima .pn-days button{background:var(--glass);border:1px solid var(--hair);color:var(--txt);border-radius:16px}
+.t-lima .pn-days button[aria-pressed=true],.t-lima .pn-days button.on,.t-lima .pn-days button[aria-current]{background:var(--lime);color:#0A0A0A;border-color:var(--lime)}
+.t-lima .pn-days b{font-weight:600}
+.t-lima .pn-time{color:var(--lime);font-weight:600}
+
+/* formularios y ventanas */
+.t-lima .pn-modal{background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.t-lima .pn-modal-box{background:rgba(26,26,26,.94);backdrop-filter:blur(24px);border:1px solid var(--hair2);color:var(--txt)}
+.t-lima .pn-modal-x{background:var(--glass2);color:var(--txt);border:1px solid var(--hair)}
+.t-lima .fm-f input,.t-lima .fm-f select,.t-lima .fm-f textarea,.t-lima .pn-search input,.t-lima .qe-add select,.t-lima .pn-catrow input,.t-lima .pn-catrow select,.t-lima .pn-fml.edit select{background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--hair2);border-radius:12px}
+.t-lima .fm-f input:focus,.t-lima .fm-f select:focus,.t-lima .fm-f textarea:focus,.t-lima .pn-search input:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:transparent}
+.t-lima option{background:#202020;color:#fff}
+.t-lima .qe-row,.t-lima .qe-actions,.t-lima .pn-catrow,.t-lima .pn-fmlbox,.t-lima .pn-btot,.t-lima .pn-colors li,.t-lima .sms,.t-lima .pn-rthumb{background:rgba(255,255,255,.04);border-color:var(--hair);color:var(--txt)}
+.t-lima .sms-txt{background:#2a2a2a;color:var(--txt)}
+.t-lima .tg{background:rgba(255,255,255,.14)}.t-lima .tg.on{background:var(--lime)}
+.t-lima .wa-chat{background:rgba(255,255,255,.04)}
+.t-lima .wa-msg{background:#1f2a12;color:var(--txt)}
+.t-lima .pn-stars{color:var(--lime)}.t-lima .pn-stars i{color:rgba(255,255,255,.2)}
+/* la cotización y la factura siguen en papel blanco: es lo que ve el cliente */
+.t-lima .qdoc{color:#1F2328}
+.t-lima .qdoc *{color:inherit}
+
+/* foco visible */
+.t-lima :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+
+/* navegación: íconos de línea en vez de emojis */
+.t-lima .pn-tabs{background:rgba(14,14,14,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-color:var(--hair);box-shadow:none}
+.t-lima .pn-tabs button{color:var(--txt3);font-weight:600}
+.t-lima .pn-tabs button:hover{color:var(--txt)}
+.t-lima .pn-tabs button[aria-pressed=true]{background:transparent;color:var(--txt)}
+.t-lima .pn-tabs .ti{font-size:0;display:block;width:22px;height:22px;margin:0 auto 3px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.t-lima .pn-tabs button[aria-pressed=true] .ti{background:var(--lime)}
+.t-lima [data-tab=hoy]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 12 4l9 7.5'/%3E%3Cpath d='M5.5 10v9.5h13V10'/%3E%3Cpath d='M10 19.5v-5h4v5'/%3E%3C/svg%3E")}
+.t-lima [data-tab=clientes]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8.5' r='3.5'/%3E%3Cpath d='M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5'/%3E%3Cpath d='M16 5.2a3.4 3.4 0 0 1 0 6.6M18 14.8c2 .7 3.2 2.4 3.5 5.2'/%3E%3C/svg%3E")}
+.t-lima [data-tab=trabajos]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2.5'/%3E%3Cpath d='M9 4V3h6v1M8.5 10h7M8.5 13.5h7M8.5 17h4'/%3E%3C/svg%3E")}
+.t-lima [data-tab=agenda]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3Ccircle cx='12' cy='15' r='1.2' fill='black'/%3E%3C/svg%3E")}
+.t-lima [data-tab=cobros]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='18' height='13' rx='2.5'/%3E%3Cpath d='M3 10h18'/%3E%3Cpath d='M16 15h2'/%3E%3C/svg%3E")}
+.t-lima [data-tab=resenas]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'/%3E%3C/svg%3E")}
+.t-lima [data-tab=informe]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h16'/%3E%3Cpath d='M4 15.5 9 10l4 3.5L20 6'/%3E%3Ccircle cx='20' cy='6' r='1.3' fill='black'/%3E%3C/svg%3E")}
+.t-lima [data-tab=ajustes]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h4M12 17h8'/%3E%3Ccircle cx='16' cy='7' r='2.2'/%3E%3Ccircle cx='10' cy='17' r='2.2'/%3E%3C/svg%3E")}
+.t-lima [data-tab=mas]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='6' cy='12' r='1.4' fill='black'/%3E%3Ccircle cx='12' cy='12' r='1.4' fill='black'/%3E%3Ccircle cx='18' cy='12' r='1.4' fill='black'/%3E%3C/svg%3E")}
+
+@media (min-width:900px){
+  .t-lima .pn-tabs{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+  .t-lima .pn-tabs button{border-radius:14px;color:var(--txt2)}
+  .t-lima .pn-tabs .ti{display:inline-block;margin:0 10px 0 0;vertical-align:-5px}
+  .t-lima .pn-tabs button[aria-pressed=true]{background:var(--glass);border:1px solid var(--hair);color:var(--txt)}
+}
+@media (prefers-reduced-motion:reduce){.t-lima .pl-live i{animation:none}}
+
+/* ajustes tras la primera prueba */
+.t-lima .chip{background:transparent;color:var(--txt2);border:1px solid var(--hair2)}
+.t-lima .chip:hover{background:var(--glass2);color:var(--txt)}
+.t-lima .chip[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#0A0A0A}
+.t-lima .chip.pri{background:var(--lime);border-color:var(--lime);color:#0A0A0A}
+.t-lima .st{background:rgba(255,255,255,.08);color:var(--txt2);font-weight:600}
+.t-lima .st-new,.t-lima .st-won{background:rgba(198,255,0,.14);color:var(--lime)}
+.t-lima .st-visit,.t-lima .st-sent{background:rgba(255,255,255,.1);color:var(--txt)}
+.t-lima .st-done,.t-lima .st-lost{background:rgba(255,255,255,.06);color:var(--txt3)}
+.t-lima .chart path{fill:rgba(255,255,255,.28)}.t-lima .chart .cur path,.t-lima .chart .bar.hov path{fill:var(--lime)}
+.t-lima .chart .ax{stroke:var(--hair)}.t-lima .chart .tick{fill:var(--txt3)}.t-lima .chart .lbl{fill:var(--txt)}
+.t-lima .hb i{height:6px;background:rgba(255,255,255,.08)}.t-lima .hb i b{background:rgba(255,255,255,.7)}.t-lima .hb li:first-child i b,.t-lima .hb li.hov i b{background:var(--lime)}
+.t-lima .pn-steps span{background:rgba(255,255,255,.07);color:var(--txt2)}.t-lima .pn-steps span.ok{background:rgba(198,255,0,.14);color:var(--lime)}
+.t-lima .pn-flow li.ok{color:var(--lime)}
+/* barras más finas, como las referencias */
+.t-lima .pl-stack{width:min(100%,64px);margin:0 auto}
+.t-lima .pl-track{height:22px}
+.t-lima .pl-h .emo{display:none}
+/* el lima se guarda para lo principal: WhatsApp y los resúmenes secundarios van en vidrio */
+.t-lima .pbtn.wa:not(.big),.t-lima .pn-fbtns .pbtn.wa{background:transparent;color:var(--txt);border-color:var(--hair2)}
+.t-lima .pn-proj .pn-ai,.t-lima .pn-modal .pn-ai{background:rgba(198,255,0,.08);color:var(--txt);border:1px solid rgba(198,255,0,.25)}
+.t-lima .pn-proj .pn-ai b,.t-lima .pn-modal .pn-ai b{color:var(--txt)}.t-lima .pn-proj .pn-ai-k,.t-lima .pn-modal .pn-ai-k{color:var(--lime);opacity:1}
+.t-lima .st-due{background:rgba(255,122,89,.16);color:var(--warn)}
+/* resto de piezas que venían en blanco */
+.t-lima .pn-rhead>div:first-child,.t-lima .pn-lead details,.t-lima .src,.t-lima .pn-orig,.t-lima .pn-tr p,.t-lima .pn-dl code,.t-lima .pn-x:hover{background:var(--glass);border:1px solid var(--hair);color:var(--txt)}
+.t-lima .pn-rhead b,.t-lima .pn-big{color:var(--txt);font-weight:500}
+.t-lima .qe-actions{background:rgba(18,18,18,.96);backdrop-filter:blur(16px);border-top:1px solid var(--hair)}
+.t-lima .qdoc-note{background:#F6F3EC;color:#1F2328}
+.t-lima .pn-x{color:var(--txt2)}
+.t-lima .pn-empty{color:var(--txt2)}

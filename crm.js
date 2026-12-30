@@ -266,7 +266,7 @@
   function jInvoiced(j) { return sum(db.invoices.filter(function (i) { return i.job === j.id; }), iTotal); }
   function jPaid(j) { return sum(db.invoices.filter(function (i) { return i.job === j.id; }), iPaid); }
   function iStatus(i) { var p = iPaid(i), t = iTotal(i); return p >= t ? 'pagada' : i.due < today() ? 'vencida' : p > 0 ? 'parcial' : 'pendiente'; }
-  var IST = { pagada: ['Pagada', 'st-won'], vencida: ['Vencida', 'st-new'], parcial: ['Pago parcial', 'st-sent'], pendiente: ['Por cobrar', 'st-visit'] };
+  var IST = { pagada: ['Pagada', 'st-won'], vencida: ['Vencida', 'st-new st-due'], parcial: ['Pago parcial', 'st-sent'], pendiente: ['Por cobrar', 'st-visit'] };
   var QST = { borrador: ['Borrador', 'st-lost'], enviada: ['Enviada', 'st-sent'], aceptada: ['Aceptada', 'st-won'], rechazada: ['Rechazada', 'st-lost'] };
   function chip(a) { return '<span class="st ' + a[1] + '">' + a[0] + '</span>'; }
   function phoneBtns(c, small) {
@@ -443,7 +443,7 @@
         '<span class="pl-lbl">' + plRange(w) + (w.now ? '<em>esta semana</em>' : '') + '</span></button>';
     }).join('');
     return '<section class="pn-card pl" aria-labelledby="pl-h">' +
-      '<div class="pl-top"><div><h2 id="pl-h" class="pl-h">💰 La plata de ' + mes + '</h2><span class="pl-live"><i aria-hidden="true"></i>En vivo · actualizado ' + hora + '</span></div>' +
+      '<div class="pl-top"><div><h2 id="pl-h" class="pl-h"><span class="emo" aria-hidden="true">💰 </span>La plata de ' + mes + '</h2><span class="pl-live"><i aria-hidden="true"></i>En vivo · actualizado ' + hora + '</span></div>' +
         '<button type="button" class="pbtn ghost pl-sim" data-act="plsim">▶ Simular un pago</button></div>' +
       '<div class="pl-big"><b class="pl-num" data-n="' + d.paid + '">' + money(d.paid) + '</b><span>cobrado de su meta de <b>' + money(d.goal) + '</b></span></div>' +
       '<div class="pl-track" role="img" aria-label="Avance hacia la meta: ' + Math.round(pP * 100) + '% cobrado"><i class="pl-to" data-s="' + pO + '" data-x="1"></i><i class="pl-tp" data-s="' + pP + '" data-x="1"></i></div>' +
