@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="assets/logo/icon.svg">
 <link rel="preload" href="assets/fonts/urbanist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="welcome.css?v=1"></head>
+<link rel="stylesheet" href="welcome.css?v=2"></head>
 <body>
 <a class="skip" href="#planes">Ir a los precios</a>
 <header class="top"><div class="wrap">
@@ -21,67 +21,54 @@
 </div></header>
 
 <main>
-<section class="hero wrap">
-  <h1>Usted ya pinta bien. Que se note en su sitio web.</h1>
-  <p>Abra cada versión, recórrala como si fuera su cliente y elija la suya. El Esencial empieza con <b>$496.50</b>, en 3 pagos sin interés.</p>
+<section class="promo wrap">
+  <div><h1><span>Usted ya pinta bien.</span> Que se note en su sitio web.</h1>
+  <p>Abra cada demo como si fuera su cliente. El Esencial empieza con <b>$496.50</b>, en 3 pagos sin interés.</p></div>
+  <img src="assets/img/welcome/casa.webp" alt="" width="1000" height="667">
 </section>
 
 <section id="planes" class="wrap" aria-label="Precios">
+  <div class="bar2"><div><h2>Elija su sitio</h2><p>Para pintores de casas del área de Asheville</p></div>
+  <div class="segs">
+  <fieldset class="seg"><legend class="vh">Panel del pintor</legend>
+    <label><input type="radio" name="pan" value="0" checked><span>Solo sitio</span></label>
+    <label><input type="radio" name="pan" value="1"><span>Con panel <em>+$79.90</em></span></label>
+  </fieldset>
   <fieldset class="seg"><legend class="vh">Forma de pago</legend>
     <label><input type="radio" name="pay" value="3" checked><span>3 pagos <em>sin interés</em></span></label>
-    <label><input type="radio" name="pay" value="1"><span>Un solo pago</span></label>
-  </fieldset>
+    <label><input type="radio" name="pay" value="1"><span>Un pago</span></label>
+  </fieldset></div></div>
 
   <div class="plans">
     <article class="plan" data-plan="esencial">
+      <div class="head">
+        <header><h2>Esencial</h2></header>
+        <p class="for">Para verse profesional desde ya.</p>
+        <div class="price" aria-live="polite"><p class="big"></p><p class="then"></p><p class="mo"></p></div>
+        <a class="btn" data-wa="plan" target="_blank" rel="noopener" href="https://wa.me/19802759399">Quiero el Esencial</a>
+      </div>
       <a class="shot" href="index.html"><img src="assets/img/welcome/esencial.webp" width="960" height="540" alt="Portada del sitio Esencial"><span>Abrir demo</span></a>
-      <header><h2>Esencial</h2></header>
-      <p class="for">Para tener presencia profesional desde ya.</p>
-      <div class="price" aria-live="polite"><p class="big"></p><p class="then"></p><p class="mo"></p></div>
-      <label class="sw"><input type="checkbox" role="switch" data-panel><i aria-hidden="true"></i><span><b>Sumar el panel y el chat con IA</b><small>+$79.90 al mes, desde que esté listo</small></span></label>
-      <a class="btn" data-wa="plan" target="_blank" rel="noopener" href="https://wa.me/19802759399">Quiero el Esencial</a>
-      <ul>
-        <li>Inicio, servicios, galería, nosotros, reseñas y cotización</li>
-        <li>Inglés para sus clientes, español con un botón</li>
-        <li>WhatsApp, llamada y cotización siempre a la vista</li>
-        <li>Su ficha de Google Business ordenada</li>
-        <li>Hasta 5 páginas de los pueblos donde trabaja</li>
-        <li>2 rondas de cambios antes de publicar</li>
-      </ul>
+      <div class="feat"><h3>Su sitio</h3><ul><li>6 páginas: inicio, servicios, galería, nosotros, reseñas y cotización</li><li>Inglés para sus clientes, español con un botón</li></ul><h3>Para que lo contacten</h3><ul><li>WhatsApp, llamada y cotización siempre a la vista</li><li>Ficha de Google Business ordenada</li><li>Hasta 5 páginas de los pueblos donde trabaja</li></ul><h3>Servicio</h3><ul><li>2 rondas de cambios antes de publicar</li><li>Hasta 1 hora de cambios al mes</li></ul></div>
     </article>
-
     <article class="plan star" data-plan="deluxe">
+      <div class="head">
+        <header><h2>Deluxe</h2><span class="tag">El más completo</span></header>
+        <p class="for">Para trabajar en casas de alto valor.</p>
+        <div class="price" aria-live="polite"><p class="big"></p><p class="then"></p><p class="mo"></p></div>
+        <a class="btn" data-wa="plan" target="_blank" rel="noopener" href="https://wa.me/19802759399">Quiero el Deluxe</a>
+      </div>
       <a class="shot" href="deluxe.html"><img src="assets/img/welcome/deluxe.webp" width="960" height="540" alt="Portada del sitio Deluxe"><span>Abrir demo</span></a>
-      <header><h2>Deluxe</h2><span class="tag">El más completo</span></header>
-      <p class="for">Para quien quiere trabajar en casas de alto valor.</p>
-      <div class="price" aria-live="polite"><p class="big"></p><p class="then"></p><p class="mo"></p></div>
-      <label class="sw"><input type="checkbox" role="switch" data-panel><i aria-hidden="true"></i><span><b>Sumar el panel y el chat con IA</b><small>+$79.90 al mes, desde que esté listo</small></span></label>
-      <a class="btn" data-wa="plan" target="_blank" rel="noopener" href="https://wa.me/19802759399">Quiero el Deluxe</a>
-      <ul>
-        <li class="hot">Portada animada: la casa se pinta al bajar</li>
-        <li class="hot">El cliente prueba colores en una casa</li>
-        <li class="hot">Calculadora de precio en vivo</li>
-        <li class="hot">Dirección de arte hecha para su marca</li>
-        <li>Inglés y español, WhatsApp, llamada y Google Business</li>
-        <li>3 rondas de cambios antes de publicar</li>
-      </ul>
+      <div class="feat"><h3>Su sitio</h3><ul><li class=hot>Portada animada: la casa se pinta al bajar</li><li class=hot>El cliente prueba colores en una casa</li><li class=hot>Calculadora de precio en vivo</li><li class=hot>Dirección de arte hecha para su marca</li></ul><h3>Para que lo contacten</h3><ul><li>Inglés y español, WhatsApp, llamada y Google Business</li><li>Hasta 5 páginas de los pueblos donde trabaja</li></ul><h3>Servicio</h3><ul><li>3 rondas de cambios antes de publicar</li><li>Hasta 1 hora y media de cambios al mes</li></ul></div>
     </article>
-
     <article class="plan" data-plan="panel">
+      <div class="head">
+        <header><h2>Panel del pintor</h2><span class="tag line">En preparación</span></header>
+        <p class="for">Su negocio en español, en el celular.</p>
+        <div class="price"><p class="big">+$79<small>.90</small></p><p class="then">al mes, con cualquiera de los dos sitios</p><p class="mo">No lo paga hasta que funcione con sus datos</p></div>
+        <a class="btn" data-wa="panel" target="_blank" rel="noopener" href="https://wa.me/19802759399">Avíseme del panel</a>
+      </div>
       <a class="shot" href="panel.html"><img src="assets/img/welcome/panel.webp" width="960" height="540" alt="Panel del pintor con la plata del mes"><span>Abrir demo</span></a>
-      <header><h2>Panel del pintor</h2><span class="tag line">En preparación</span></header>
-      <p class="for">Su negocio en español, en el celular.</p>
-      <div class="price"><p class="big">+$79<small>.90</small></p><p class="then">al mes, sumado a cualquiera de los dos sitios</p><p class="mo">Sin costo de instalación</p></div>
-      <p class="fair">Hoy lo puede probar en demo. No paga el panel hasta que esté funcionando con sus datos.</p>
-      <a class="btn" data-wa="panel" target="_blank" rel="noopener" href="https://wa.me/19802759399">Avíseme del panel</a>
-      <ul>
-        <li>Clientes, cotizaciones y trabajos en un solo lugar</li>
-        <li>Agenda de visitas</li>
-        <li>Quién pagó y quién le debe</li>
-        <li>Chat con IA que da un precio estimado</li>
-        <li>Pedido de reseña al terminar cada trabajo</li>
-        <li>Hasta 200 mensajes de texto al mes</li>
-      </ul>
+      <div class="feat"><h3>Su negocio</h3><ul><li>Clientes, cotizaciones y trabajos en un solo lugar</li><li>Agenda de visitas</li><li>Quién pagó y quién le debe</li></ul><h3>Trabaja por usted</h3><ul><li>Chat con IA que da un precio estimado</li><li>Pedido de reseña al terminar cada trabajo</li></ul><h3>Servicio</h3><ul><li>Sin costo de instalación</li><li>Hasta 200 mensajes de texto al mes</li></ul></div>
     </article>
   </div>
   <p class="fine">Precios en dólares. La mensualidad empieza el día que se publica su sitio e incluye dominio, hosting, respaldo y cambios. Andes Ridge, sus fotos y sus reseñas son un ejemplo inventado.</p>
@@ -118,16 +105,15 @@
 </section>
 
 <section class="wrap cmp">
-  <h2>Compare lado a lado</h2>
   <div class="scroll" tabindex="0" role="region" aria-label="Tabla comparativa">
   <table>
-    <thead><tr><th scope="col"><span class="vh">Qué incluye</span></th><th scope="col">Esencial</th><th scope="col">Deluxe</th></tr></thead>
+    <thead><tr><th scope="col"><h2>Compare lado a lado</h2></th><th scope="col">Esencial<a class="btn" data-wa="esencial" href="https://wa.me/19802759399" target="_blank" rel="noopener">Lo quiero</a></th><th scope="col">Deluxe<a class="btn" data-wa="deluxe" href="https://wa.me/19802759399" target="_blank" rel="noopener">Lo quiero</a></th></tr></thead>
     <tbody>
       <tr><th scope="row">Sitio</th><td>$1,489.50</td><td>$3,486.50</td></tr>
       <tr><th scope="row">Mensualidad</th><td>$68.90</td><td>$98.90</td></tr>
       <tr><th scope="row">Primer año completo</th><td>$2,316.30</td><td>$4,673.30</td></tr>
       <tr><th scope="row">Primer año con panel</th><td>$3,275.10</td><td>$5,632.10</td></tr>
-      <tr><th scope="row">Formato</th><td>6 páginas</td><td>Una página larga de alto impacto</td></tr>
+      <tr><th scope="row">Formato</th><td>6 páginas</td><td>Una página larga</td></tr>
       <tr><th scope="row">Páginas de pueblos</th><td>Hasta 5</td><td>Hasta 5</td></tr>
       <tr><th scope="row">Inglés y español</th><td class="y">Sí</td><td class="y">Sí</td></tr>
       <tr><th scope="row">Portada animada</th><td class="n">No</td><td class="y">Sí</td></tr>
@@ -165,5 +151,5 @@
 </main>
 <footer class="wrap foot"><p>Diseño y desarrollo: <a href="https://pedrosalinas.cl" target="_blank" rel="noopener">Pedro Salinas</a>, Asheville, NC</p></footer>
 <div class="bar"><p><b>Desde $496.50</b><span>3 pagos sin interés</span></p><a class="btn sm" data-wa="hola" href="https://wa.me/19802759399" target="_blank" rel="noopener">Escribir a Pedro</a></div>
-<script src="welcome.js?v=1"></script>
+<script src="welcome.js?v=2"></script>
 </body></html>
