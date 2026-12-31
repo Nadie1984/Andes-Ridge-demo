@@ -100,9 +100,10 @@
   var app = document.getElementById('app'), $ = function (s) { return app.querySelector(s); };
   function show(q) { var a = S.a; return !(q.if && a[q.if[0]] !== q.if[1]) && !(q.ifnot && a[q.ifnot[0]] === q.ifnot[1]); }
   function count(slot) { return S.files.filter(function (f) { return f.slot === slot; }).length; }
-  function rollerH() { return el('svg', { class: 'roll', viewBox: '0 0 30 28', 'aria-hidden': 'true' }, [el('rect', { x: 1, y: 0, width: 13, height: 28, rx: 4 }), el('path', { d: 'M14 6h8v9h8', fill: 'none', stroke: '#000', 'stroke-width': 3 })]); }
-  function rollerV(cls) { return el('svg', { class: cls, viewBox: '0 0 400 54', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [el('rect', { x: 0, y: 0, width: 384, height: 32, rx: 9 }), el('path', { d: 'M384 16h12v31H200v7', fill: 'none', stroke: '#000', 'stroke-width': 6, 'vector-effect': 'non-scaling-stroke' })]); }
-  function icon() { return el('svg', { width: 22, height: 22, viewBox: '0 0 22 22', 'aria-hidden': 'true' }, el('path', { d: 'M11 15V3M6 8l5-5 5 5M3 14v5h16v-5', fill: 'none', stroke: '#000', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); }
+  function rollerH() { return el('svg', { class: 'roll', viewBox: '0 0 30 28', 'aria-hidden': 'true' }, [el('rect', { x: 1, y: 0, width: 13, height: 28, fill: 'currentColor' }), el('path', { d: 'M14 6h8v9h8', fill: 'none', stroke: 'currentColor', 'stroke-width': 3 })]); }
+  function rollerV(cls) { return el('svg', { class: cls, viewBox: '0 0 400 54', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, [el('rect', { x: 0, y: 0, width: 384, height: 32, fill: 'currentColor' }), el('path', { d: 'M384 16h12v31H200v7', fill: 'none', stroke: 'currentColor', 'stroke-width': 6, 'vector-effect': 'non-scaling-stroke' })]); }
+  function icon() { return el('svg', { width: 22, height: 22, viewBox: '0 0 22 22', 'aria-hidden': 'true' }, el('path', { d: 'M11 15V3M6 8l5-5 5 5M3 14v5h16v-5', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8 })); }
+  function logo() { return el('img', { class: 'logo', src: 'assets/img/datos/logo-salinas.webp', alt: 'Salinas Graphic Design', width: 467, height: 268 }); }
   function waLink(k, cls) { return el('a', { class: cls, target: '_blank', rel: 'noopener', href: WA + '?text=' + encodeURIComponent(t(k)) }, t('byWa')); }
 
   /* ---------- servidor ---------- */
@@ -333,7 +334,7 @@
 
   function hello() {
     function start(l) { return function () { S.lang = l; go(S.seen && !check(0).length ? S.seen : 0); }; }
-    return el('div', { class: 'hello' }, [el('div', { class: 'coat' }), rollerV('big'), el('header', {}, 'Pedro Salinas'), el('main', {}, [
+    return el('div', { class: 'hello' }, [el('div', { class: 'coat' }), rollerV('big'), el('header', {}, logo()), el('main', {}, [
       el('h1', {}, 'Armemos su sitio web'), el('p', { lang: 'en' }, 'Let\'s build your website'),
       el('div', { class: 'two' }, [
         el('div', {}, [el('p', {}, 'Unas preguntas cortas y sus fotos. Si no tiene algo, déjelo en blanco. Lo que escriba queda guardado en este aparato.'), el('button', { type: 'button', class: 'btn', onclick: start('es') }, 'Empezar en español')]),
@@ -345,17 +346,17 @@
   function render(top) {
     document.documentElement.lang = S.lang || 'es';
     document.title = (S.lang === 'en' ? 'Information for your website' : 'Datos para su sitio web') + ' | Pedro Salinas';
-    if (done) { app.replaceChildren(el('main', { class: 'done' }, [el('h1', { tabindex: -1 }, t('doneT')), el('p', {}, t('doneP')), el('div', {}, waLink('doneMsg', 'btn'))])); scrollTo(0, 0); $('h1').focus(); return; }
+    if (done) { app.replaceChildren(el('main', { class: 'done' }, [logo(), el('h1', { tabindex: -1 }, t('doneT')), el('p', {}, t('doneP')), el('div', {}, waLink('doneMsg', 'btn'))])); scrollTo(0, 0); $('h1').focus(); return; }
     if (S.step < 0 || !S.lang) { S.step = -1; app.replaceChildren(hello()); return; }
-    var i = S.step, st = STEPS[i], p = Math.round((i + 1) / STEPS.length * 1000) / 10;
+    var i = S.step, st = STEPS[i], p = Math.round(i / LAST * 1000) / 10;
     var wall = $('.wall'), from = wall ? wall.style.getPropertyValue('--p') : 0;
-    wall = el('div', { class: 'wall', style: '--p:' + from }, [el('div', { class: 'paint' }), rollerH(), el('nav', { class: 'steps', 'aria-label': t('steps') }, STEPS.map(function (x, n) {
+    wall = el('div', { class: 'wall', style: '--p:' + from }, [el('div', { class: 'track' }, [el('div', { class: 'paint' })].concat(STEPS.map(function (x, n) { return el('i', { class: n <= i ? 'on' : null, style: '--n:' + n / LAST * 100 }); }), rollerH())), el('nav', { class: 'steps', 'aria-label': t('steps') }, STEPS.map(function (x, n) {
       return el('button', { type: 'button', disabled: n > S.seen, 'aria-current': n === i ? 'step' : null, onclick: function () { if (n !== S.step) go(n); } }, L(x.t));
-    })), rollerV('rollv')]);
+    }))]);
     var body = el('main', { class: 'body' }, [el('p', { class: 'count' }, t('of', { a: i + 1, b: STEPS.length })), el('h1', { tabindex: -1 }, st.review ? t('revT') : L(st.t)), el('p', { class: 'lead' }, st.review ? t('revL') : L(st.l)), el('div', { id: 'note', 'aria-live': 'polite' })]);
     if (st.review) body.append.apply(body, review()); else st.q.forEach(function (q) { var f = field(q); if (!show(q)) f.hidden = true; body.append(f); });
     app.replaceChildren(el('div', { class: 'shell' }, [
-      el('div', { class: 'top' }, [el('div', { class: 'in' }, [el('b', {}, 'Pedro Salinas'), el('div', { class: 'lang', role: 'group', 'aria-label': t('lang') }, [el('button', { type: 'button', 'aria-pressed': String(S.lang === 'es'), 'aria-label': 'Español', onclick: setLang('es') }, 'ES'), el('button', { type: 'button', 'aria-pressed': String(S.lang === 'en'), 'aria-label': 'English', onclick: setLang('en') }, 'EN')])]), wall]),
+      el('div', { class: 'top' }, [el('div', { class: 'in' }, [logo(), el('div', { class: 'lang', role: 'group', 'aria-label': t('lang') }, [el('button', { type: 'button', 'aria-pressed': String(S.lang === 'es'), 'aria-label': 'Español', onclick: setLang('es') }, 'ES'), el('button', { type: 'button', 'aria-pressed': String(S.lang === 'en'), 'aria-label': 'English', onclick: setLang('en') }, 'EN')])]), wall]),
       body,
       el('div', { class: 'nav' }, [el('p', { class: 'up', id: 'up' }), el('div', { class: 'in' }, [el('button', { type: 'button', class: 'btn alt', onclick: function () { go(i - 1 < 0 ? -1 : i - 1); } }, t('back')), el('button', { type: 'button', class: 'btn go', id: 'go', onclick: st.review ? submit : function () { go(i + 1); } }, st.review ? t('send') : t('next'))])])]));
     requestAnimationFrame(function () { requestAnimationFrame(function () { wall.style.setProperty('--p', p); }); });
