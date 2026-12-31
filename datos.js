@@ -52,7 +52,7 @@
     { t: ['Su trabajo', 'Your work'], l: ['Toque todo lo que corresponda.', 'Tap everything that applies.'], q: [
       { id: 'serv', k: 'many', q: ['¿Qué servicios ofrece?', 'What services do you offer?'], o: SERV, eo: ['papel tapiz', 'wallpaper'] },
       { id: 'zonas', k: 'many', eo: ['Marshall, Canton', 'Marshall, Canton'], q: ['¿Dónde trabaja?', 'Where do you work?'], o: ['Asheville', 'Weaverville', 'Black Mountain', 'Hendersonville', 'Woodfin', 'Arden', 'Fletcher', 'Candler', 'Mars Hill', 'Waynesville'].map(function (z) { return [z, z, z]; }) },
-      { id: 'precios', k: 'money', q: ['Precio aproximado de cada servicio', 'Approximate price for each service'], h: ['Desde cuánto cobra. No lo publicamos sin preguntarle.', 'Your starting price. We won\'t publish it without asking you.'] },
+      { id: 'precios', k: 'money', q: ['Precio aproximado de cada servicio', 'Approximate price for each service'], h: ['Desde cuánto cobra por metro cuadrado (m²). No lo publicamos sin preguntarle.', 'Your starting price per square foot (ft²). We won\'t publish it without asking you.'] },
       { id: 'horario', e: ['Lunes a sábado, de 8 a 6', 'Monday to Saturday, 8 to 6'], k: 'text', q: ['Días y horario', 'Days and hours'] }] },
     { t: ['Su historia', 'Your story'], l: ['Escriba como habla. También puede dictar con el micrófono del teclado. Nosotros lo redactamos.', 'Write the way you talk. You can also dictate with your keyboard\'s microphone. We\'ll polish it.'], q: [
       { id: 'desde', e: ['2012', '2012'], k: 'text', im: 'numeric', q: ['¿Desde qué año pinta?', 'What year did you start painting?'] },
@@ -281,7 +281,11 @@
       if (a['serv-otro']) sv.push(['otro', a['serv-otro']]);
       if (!sv.length) return el('div', { class: 'q', 'data-q': q.id, hidden: true });
       return el('fieldset', { class: 'q', 'data-q': q.id }, [el('legend', { class: 'lab' }, L(q.q)), hint, el('div', { class: 'money' }, sv.map(function (s) {
-        return el('label', {}, [s[1], el('div', {}, el('input', { class: 'in1', inputmode: 'decimal', maxlength: 12, placeholder: t('eg') + '450', value: (a.precios || {})[s[0]] || '', oninput: function () { var p = a.precios || {}; p[s[0]] = this.value; set('precios', p); } }))]);
+        var p = a.precios || {}, m = a.preciosU || {}, unit = el('span', { class: 'u' });
+        // la unidad sigue al idioma, salvo que ya haya un precio escrito: ese conserva la suya
+        function u() { return p[s[0]] && m[s[0]] || (S.lang === 'en' ? 'ft²' : 'm²'); }
+        unit.textContent = '/ ' + u();
+        return el('label', {}, [s[1], el('div', {}, [el('input', { class: 'in1', inputmode: 'decimal', maxlength: 12, placeholder: t('eg') + (u() === 'm²' ? '32' : '3'), value: p[s[0]] || '', oninput: function () { m[s[0]] = u(); p[s[0]] = this.value; unit.textContent = '/ ' + u(); set('preciosU', m); set('precios', p); } }), unit])]);
       }))]);
     }
     if (q.k === 'wheel') return el('div', { class: 'q', 'data-q': q.id, role: 'group', 'aria-labelledby': id }, [el('h2', { class: 'lab', id: id }, head), hint, wheel(q.id)]);
@@ -379,6 +383,10 @@
   }
 
   /* ---------- envío: las filas van en español para Pedro ---------- */
+  function price(v, u) { // siempre con su unidad y la equivalencia: 1 m² = 10.764 ft²
+    v = v.replace(/^\s*\$\s*/, ''); var n = /^\d+([.,]\d{1,2})?$/.test(v.trim()) ? parseFloat(v.replace(',', '.')) : 0, m = u === 'm²';
+    return '$' + v + ' por ' + (u || 'unidad sin indicar') + (n && u ? ' (equivale a $' + (m ? n / 10.764 : n * 10.764).toFixed(2) + ' por ' + (m ? 'ft²' : 'm²') + ')' : '');
+  }
   function rows() {
     var a = S.a, out = [['Contacto', 'Idioma en que respondió', S.lang === 'en' ? 'Inglés' : 'Español']];
     STEPS.slice(0, LAST).forEach(function (st) {
@@ -389,7 +397,7 @@
         else if (q.k === 'wheel') r = (v || []).map(hex).join(', ');
         else if (q.k === 'one') r = v ? lab(v) : '';
         else if (q.k === 'many') r = (v || []).map(lab).concat(a[q.id + '-otro'] || []).join(', ');
-        else if (q.k === 'money') r = SERV.concat([['otro', a['serv-otro'] || '']]).filter(function (s) { return (v || {})[s[0]] && (s[0] === 'otro' ? s[1] : (a.serv || []).indexOf(s[0]) >= 0); }).map(function (s) { return s[1] + ': $' + v[s[0]].replace(/^\$/, ''); }).join('\n');
+        else if (q.k === 'money') r = SERV.concat([['otro', a['serv-otro'] || '']]).filter(function (s) { return (v || {})[s[0]] && (s[0] === 'otro' ? s[1] : (a.serv || []).indexOf(s[0]) >= 0); }).map(function (s) { return s[1] + ': ' + price(v[s[0]], (a.preciosU || {})[s[0]]); }).join('\n');
         if (r.trim()) out.push([st.t[0], q.q[0], r]);
       });
     });
