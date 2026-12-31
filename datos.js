@@ -9,7 +9,7 @@
   /* ---------- textos: [español, inglés] ---------- */
   var T = {
     next: ['Siguiente', 'Next'], back: ['Atrás', 'Back'], send: ['Enviar mis datos', 'Send my information'],
-    of: ['Paso {a} de {b}', 'Step {a} of {b}'], other: ['Otro', 'Other'], eg: ['Ej.: ', 'E.g. '],
+    of: ['Paso {a} de {b}', 'Step {a} of {b}'], other: ['Otro', 'Other'], unit: ['Medida', 'Unit'], perF: ['Por pie² (ft²)', 'Per ft²'], perM: ['Por metro² (m²)', 'Per m²'], eg: ['Ej.: ', 'E.g. '],
     photos: ['Elegir fotos', 'Choose photos'], videos: ['Elegir videos', 'Choose videos'], file: ['Elegir archivo', 'Choose file'],
     before: ['Antes', 'Before'], after: ['Después', 'After'], house: ['Trabajo {n}', 'Job {n}'], addHouse: ['Agregar otro trabajo', 'Add another job'],
     wait: ['En espera', 'Waiting'], ok: ['Listo', 'Done'], failed: ['No subió', 'Failed'], remove: ['Quitar {n}', 'Remove {n}'],
@@ -52,7 +52,7 @@
     { t: ['Su trabajo', 'Your work'], l: ['Toque todo lo que corresponda.', 'Tap everything that applies.'], q: [
       { id: 'serv', k: 'many', q: ['¿Qué servicios ofrece?', 'What services do you offer?'], o: SERV, eo: ['papel tapiz', 'wallpaper'] },
       { id: 'zonas', k: 'many', eo: ['Marshall, Canton', 'Marshall, Canton'], q: ['¿Dónde trabaja?', 'Where do you work?'], o: ['Asheville', 'Weaverville', 'Black Mountain', 'Hendersonville', 'Woodfin', 'Arden', 'Fletcher', 'Candler', 'Mars Hill', 'Waynesville'].map(function (z) { return [z, z, z]; }) },
-      { id: 'precios', k: 'money', q: ['Precio aproximado de cada servicio', 'Approximate price for each service'], h: ['Desde cuánto cobra por metro cuadrado (m²). No lo publicamos sin preguntarle.', 'Your starting price per square foot (ft²). We won\'t publish it without asking you.'] },
+      { id: 'precios', k: 'money', q: ['Precio aproximado de cada servicio', 'Approximate price for each service'], h: ['Elija la medida que usa y escriba desde cuánto cobra. No lo publicamos sin preguntarle.', 'Choose the unit you use and enter your starting price. We won\'t publish it without asking you.'] },
       { id: 'horario', e: ['Lunes a sábado, de 8 a 6', 'Monday to Saturday, 8 to 6'], k: 'text', q: ['Días y horario', 'Days and hours'] }] },
     { t: ['Su historia', 'Your story'], l: ['Escriba como habla. También puede dictar con el micrófono del teclado. Nosotros lo redactamos.', 'Write the way you talk. You can also dictate with your keyboard\'s microphone. We\'ll polish it.'], q: [
       { id: 'desde', e: ['2012', '2012'], k: 'text', im: 'numeric', q: ['¿Desde qué año pinta?', 'What year did you start painting?'] },
@@ -280,13 +280,20 @@
       var sv = SERV.filter(function (s) { return (a.serv || []).indexOf(s[0]) >= 0; }).map(function (s) { return [s[0], S.lang === 'en' ? s[2] : s[1]]; });
       if (a['serv-otro']) sv.push(['otro', a['serv-otro']]);
       if (!sv.length) return el('div', { class: 'q', 'data-q': q.id, hidden: true });
-      return el('fieldset', { class: 'q', 'data-q': q.id }, [el('legend', { class: 'lab' }, L(q.q)), hint, el('div', { class: 'money' }, sv.map(function (s) {
-        var p = a.precios || {}, m = a.preciosU || {}, unit = el('span', { class: 'u' });
-        // la unidad sigue al idioma, salvo que ya haya un precio escrito: ese conserva la suya
-        function u() { return p[s[0]] && m[s[0]] || (S.lang === 'en' ? 'ft²' : 'm²'); }
-        unit.textContent = '/ ' + u();
-        return el('label', {}, [s[1], el('div', {}, [el('input', { class: 'in1', inputmode: 'decimal', maxlength: 12, placeholder: t('eg') + (u() === 'm²' ? '32' : '3'), value: p[s[0]] || '', oninput: function () { m[s[0]] = u(); p[s[0]] = this.value; unit.textContent = '/ ' + u(); set('preciosU', m); set('precios', p); } }), unit])]);
-      }))]);
+      var p = a.precios || {}, u = a.unidad || (S.lang === 'en' ? 'ft²' : 'm²'), list = el('div', { class: 'money' });
+      function paint() { // una sola medida para todos los precios; sugiere según el idioma hasta que el pintor elige o escribe
+        [].forEach.call(list.querySelectorAll('.u'), function (x) { x.textContent = '/ ' + u; });
+        [].forEach.call(list.querySelectorAll('input'), function (x) { x.placeholder = t('eg') + (u === 'm²' ? '32' : '3'); });
+      }
+      sv.forEach(function (s) {
+        list.append(el('label', {}, [s[1], el('div', {}, [el('input', { class: 'in1', inputmode: 'decimal', maxlength: 12, value: p[s[0]] || '', oninput: function () { p[s[0]] = this.value; a.unidad = u; set('precios', p); } }), el('span', { class: 'u' })])]));
+      });
+      var pickU = el('div', { class: 'opts unit', role: 'radiogroup', 'aria-label': t('unit') }, ['ft²', 'm²'].map(function (x) {
+        var c = el('input', { type: 'radio', name: 'unidad', onchange: function () { u = x; set('unidad', x); paint(); } }); c.checked = x === u;
+        return el('label', { class: 'opt' }, [c, el('span', {}, t(x === 'm²' ? 'perM' : 'perF'))]);
+      }));
+      paint();
+      return el('fieldset', { class: 'q', 'data-q': q.id }, [el('legend', { class: 'lab' }, L(q.q)), hint, pickU, list]);
     }
     if (q.k === 'wheel') return el('div', { class: 'q', 'data-q': q.id, role: 'group', 'aria-labelledby': id }, [el('h2', { class: 'lab', id: id }, head), hint, wheel(q.id)]);
     var many = q.k === 'many';
@@ -397,7 +404,7 @@
         else if (q.k === 'wheel') r = (v || []).map(hex).join(', ');
         else if (q.k === 'one') r = v ? lab(v) : '';
         else if (q.k === 'many') r = (v || []).map(lab).concat(a[q.id + '-otro'] || []).join(', ');
-        else if (q.k === 'money') r = SERV.concat([['otro', a['serv-otro'] || '']]).filter(function (s) { return (v || {})[s[0]] && (s[0] === 'otro' ? s[1] : (a.serv || []).indexOf(s[0]) >= 0); }).map(function (s) { return s[1] + ': ' + price(v[s[0]], (a.preciosU || {})[s[0]]); }).join('\n');
+        else if (q.k === 'money') r = SERV.concat([['otro', a['serv-otro'] || '']]).filter(function (s) { return (v || {})[s[0]] && (s[0] === 'otro' ? s[1] : (a.serv || []).indexOf(s[0]) >= 0); }).map(function (s) { return s[1] + ': ' + price(v[s[0]], a.unidad); }).join('\n');
         if (r.trim()) out.push([st.t[0], q.q[0], r]);
       });
     });

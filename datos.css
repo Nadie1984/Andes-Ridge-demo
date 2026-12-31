@@ -96,6 +96,7 @@ textarea.in1{min-height:128px;resize:vertical;line-height:1.45}
 .pk .x{position:absolute;top:-6px;right:-6px;width:36px;height:36px;border:0;padding:0;background:none;display:grid;place-items:center}
 .pk .x::before,.f button::before{content:"×";width:25px;height:25px;border-radius:50%;background:var(--bg);border:1px solid var(--txt);color:var(--txt);font-size:1.1rem;line-height:21px;text-align:center}
 
+.unit span{text-transform:none;letter-spacing:0;font-size:.95rem}
 .money{display:grid;gap:10px;margin-top:14px}
 .money label{display:grid;grid-template-columns:1fr 168px;gap:14px;align-items:center}
 .money div{position:relative}.money div::before{content:"$";position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--gold)}.money input{margin:0;padding:14px 58px 14px 32px}.money .u{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--soft);pointer-events:none}
