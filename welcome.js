@@ -28,7 +28,8 @@
 
   // El día del pintor: el reloj avanza de 6 am a 10 pm y se detiene en cada momento
   var box = $('.clock'), items = all('.clock li'), dots = all('.ev'), raf = 0;
-  var stops = items.map(function (l) { return +l.dataset.h; }), START = 6, END = 22, MOVE = 850, HOLD = 950;
+  var stops = items.map(function (l) { return +l.dataset.h; }), START = 6, END = 22, MOVE = 850;
+  var phone = matchMedia('(max-width:639px)');  // en celular: una tarjeta a la vez, con más tiempo para leer
   function hhmm(h) {
     var m = Math.round(h * 12) * 5, H = Math.floor(m / 60);
     return (H % 12 || 12) + ':' + ('0' + m % 60).slice(-2) + (H < 12 ? ' am' : ' pm');
@@ -40,7 +41,7 @@
       if (on) { min += +l.dataset.m; last = i; }
       l.classList.toggle('on', on); dots[i].classList.toggle('on', on);
     });
-    items.forEach(function (l, i) { l.classList.toggle('now', i === last && h < END); });
+    items.forEach(function (l, i) { l.classList.toggle('now', i === last && (h < END || phone.matches)); });
     $('.run').style.strokeDashoffset = 100 - (h - START) / (END - START) * 100;
     $('#hand').setAttribute('transform', 'rotate(' + (h - 12) * 15 + ' 160 160)');
     $('#hour').textContent = last >= 0 && Math.abs(h - stops[last]) < 0.01 ? $('time', items[last]).textContent : hhmm(h);
@@ -50,7 +51,7 @@
   }
   function play() {
     cancelAnimationFrame(raf);
-    var way = [START].concat(stops, END), t0 = 0;
+    var way = [START].concat(stops, END), t0 = 0, HOLD = phone.matches ? 1900 : 950;
     raf = requestAnimationFrame(function tick(t) {
       t0 = t0 || t;
       var e = t - t0, i = Math.floor(e / (MOVE + HOLD));
