@@ -24,3 +24,9 @@ La franja de arriba ("Versión: Esencial | Deluxe") cambia entre las dos version
 Presenta los precios a los pintores. Usa solo `welcome.css`, `welcome.js` y `assets/img/welcome/`.
 Los precios están en `welcome.html`, en `welcome.js` y en la imagen `compartir-2.jpg`: al cambiar uno, cambiar los tres.
 Muestra el precio fundador para los primeros 3 clientes; después vuelve el precio normal.
+
+## Datos del cliente (`datos.html`)
+
+Formulario ES/EN para clientes reales: preguntas, fotos y videos. Usa `datos.css`, `datos.js` y `assets/img/datos/`.
+Los envíos van a `pedrosalinas.cl/recibir-datos/recibir.php`, que vive solo en el hosting de Pedro y guarda todo
+fuera de la web pública. Nunca subir datos ni fotos de clientes a este repositorio.
