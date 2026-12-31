@@ -9,7 +9,7 @@
   /* ---------- textos: [español, inglés] ---------- */
   var T = {
     next: ['Siguiente', 'Next'], back: ['Atrás', 'Back'], send: ['Enviar mis datos', 'Send my information'],
-    of: ['Paso {a} de {b}', 'Step {a} of {b}'], other: ['Otro', 'Other'],
+    of: ['Paso {a} de {b}', 'Step {a} of {b}'], other: ['Otro', 'Other'], eg: ['Ej.: ', 'E.g. '],
     photos: ['Elegir fotos', 'Choose photos'], videos: ['Elegir videos', 'Choose videos'], file: ['Elegir archivo', 'Choose file'],
     before: ['Antes', 'Before'], after: ['Después', 'After'], house: ['Trabajo {n}', 'Job {n}'], addHouse: ['Agregar otro trabajo', 'Add another job'],
     wait: ['En espera', 'Waiting'], ok: ['Listo', 'Done'], failed: ['No subió', 'Failed'], remove: ['Quitar {n}', 'Remove {n}'],
@@ -28,6 +28,7 @@
     edit: ['Cambiar', 'Edit'], blank: ['Todavía en blanco', 'Still blank'], nAns: ['{n} respuestas', '{n} answers'], nFiles: ['{n} archivos', '{n} files'],
     addCol: ['Agregar otro color', 'Add another color'], colN: ['Color {n}', 'Color {n}'], hue: ['Tono e intensidad', 'Hue and intensity'], light: ['Luminosidad', 'Lightness'], hex: ['Código del color', 'Color code'],
     more: ['¿Algo más que debamos saber?', 'Anything else we should know?'],
+    moreEx: ['Quiero que el sitio esté listo antes de la primavera.', 'I\'d like the website ready before spring.'],
     agree: ['Las fotos, videos y reseñas son de mi trabajo, y Pedro Salinas puede usarlos para hacer mi sitio web.', 'The photos, videos and reviews are from my own work, and Pedro Salinas can use them to build my website.'],
     needAgree: ['Marque esta casilla para poder enviar.', 'Check this box so you can send.'],
     priv: ['Sus datos llegan solo a Pedro y se usan para armar su sitio.', 'Your information goes only to Pedro and is used to build your website.'],
@@ -42,29 +43,29 @@
 
   var STEPS = [
     { t: ['Su empresa', 'Your business'], l: ['Solo el nombre de la empresa, su nombre y el teléfono son obligatorios.', 'Only the business name, your name and the phone number are required.'], q: [
-      { id: 'empresa', k: 'text', req: 1, ac: 'organization', q: ['Nombre de la empresa', 'Business name'], h: ['Tal como quiere que aparezca en el sitio.', 'The way you want it to appear on the website.'] },
-      { id: 'nombre', k: 'text', req: 1, ac: 'name', q: ['Su nombre', 'Your name'] },
-      { id: 'tel', k: 'text', type: 'tel', req: 1, ac: 'tel', q: ['Teléfono para clientes', 'Phone number for customers'] },
+      { id: 'empresa', e: ['Pinturas López', 'Lopez Painting'], k: 'text', req: 1, ac: 'organization', q: ['Nombre de la empresa', 'Business name'], h: ['Tal como quiere que aparezca en el sitio.', 'The way you want it to appear on the website.'] },
+      { id: 'nombre', e: ['José López', 'Jose Lopez'], k: 'text', req: 1, ac: 'name', q: ['Su nombre', 'Your name'] },
+      { id: 'tel', e: ['(828) 555-0123', '(828) 555-0123'], k: 'text', type: 'tel', req: 1, ac: 'tel', q: ['Teléfono para clientes', 'Phone number for customers'] },
       { id: 'wa', k: 'one', q: ['¿Usa WhatsApp en ese número?', 'Do you use WhatsApp on that number?'], o: [['si', 'Sí', 'Yes'], ['otro', 'En otro número', 'On another number'], ['no', 'No uso', 'I don\'t use it']] },
-      { id: 'wanum', k: 'text', type: 'tel', q: ['Número de WhatsApp', 'WhatsApp number'], if: ['wa', 'otro'] },
-      { id: 'correo', k: 'text', type: 'email', ac: 'email', q: ['Correo', 'Email'], h: ['Ahí le llegan los pedidos de cotización.', 'Quote requests will go here.'] }] },
+      { id: 'wanum', e: ['(828) 555-0145', '(828) 555-0145'], k: 'text', type: 'tel', q: ['Número de WhatsApp', 'WhatsApp number'], if: ['wa', 'otro'] },
+      { id: 'correo', e: ['pinturaslopez@gmail.com', 'lopezpainting@gmail.com'], k: 'text', type: 'email', ac: 'email', q: ['Correo', 'Email'], h: ['Ahí le llegan los pedidos de cotización.', 'Quote requests will go here.'] }] },
     { t: ['Su trabajo', 'Your work'], l: ['Toque todo lo que corresponda.', 'Tap everything that applies.'], q: [
-      { id: 'serv', k: 'many', q: ['¿Qué servicios ofrece?', 'What services do you offer?'], o: SERV },
-      { id: 'zonas', k: 'many', q: ['¿Dónde trabaja?', 'Where do you work?'], o: ['Asheville', 'Weaverville', 'Black Mountain', 'Hendersonville', 'Woodfin', 'Arden', 'Fletcher', 'Candler', 'Mars Hill', 'Waynesville'].map(function (z) { return [z, z, z]; }) },
+      { id: 'serv', k: 'many', q: ['¿Qué servicios ofrece?', 'What services do you offer?'], o: SERV, eo: ['papel tapiz', 'wallpaper'] },
+      { id: 'zonas', k: 'many', eo: ['Marshall, Canton', 'Marshall, Canton'], q: ['¿Dónde trabaja?', 'Where do you work?'], o: ['Asheville', 'Weaverville', 'Black Mountain', 'Hendersonville', 'Woodfin', 'Arden', 'Fletcher', 'Candler', 'Mars Hill', 'Waynesville'].map(function (z) { return [z, z, z]; }) },
       { id: 'precios', k: 'money', q: ['Precio aproximado de cada servicio', 'Approximate price for each service'], h: ['Desde cuánto cobra. No lo publicamos sin preguntarle.', 'Your starting price. We won\'t publish it without asking you.'] },
-      { id: 'horario', k: 'text', q: ['Días y horario', 'Days and hours'], h: ['Ejemplo: lunes a sábado, de 8 a 6.', 'Example: Monday to Saturday, 8 to 6.'] }] },
+      { id: 'horario', e: ['Lunes a sábado, de 8 a 6', 'Monday to Saturday, 8 to 6'], k: 'text', q: ['Días y horario', 'Days and hours'] }] },
     { t: ['Su historia', 'Your story'], l: ['Escriba como habla. También puede dictar con el micrófono del teclado. Nosotros lo redactamos.', 'Write the way you talk. You can also dictate with your keyboard\'s microphone. We\'ll polish it.'], q: [
-      { id: 'desde', k: 'text', im: 'numeric', q: ['¿Desde qué año pinta?', 'What year did you start painting?'] },
-      { id: 'historia', k: 'area', q: ['¿Cómo empezó?', 'How did you get started?'] },
-      { id: 'mejor', k: 'area', q: ['¿Qué es lo que más le agradecen sus clientes?', 'What do customers thank you for the most?'], h: ['Puntualidad, limpieza, terminaciones finas, buen trato.', 'Being on time, clean work, fine finishes, good communication.'] },
-      { id: 'equipo', k: 'text', q: ['¿Quiénes trabajan con usted?', 'Who works with you?'] },
+      { id: 'desde', e: ['2012', '2012'], k: 'text', im: 'numeric', q: ['¿Desde qué año pinta?', 'What year did you start painting?'] },
+      { id: 'historia', e: ['Empecé ayudando a mi tío los fines de semana. En 2012 compré mi primera escalera y formé mi propia empresa.', 'I started helping my uncle on weekends. In 2012 I bought my first ladder and started my own company.'], k: 'area', q: ['¿Cómo empezó?', 'How did you get started?'] },
+      { id: 'mejor', e: ['Que llego a la hora, cubro bien los muebles y dejo todo limpio al terminar.', 'That I show up on time, cover the furniture well and leave everything clean when I finish.'], k: 'area', q: ['¿Qué es lo que más le agradecen sus clientes?', 'What do customers thank you for the most?'], h: ['Puntualidad, limpieza, terminaciones finas, buen trato.', 'Being on time, clean work, fine finishes, good communication.'] },
+      { id: 'equipo', e: ['Mi hermano y 2 ayudantes', 'My brother and 2 helpers'], k: 'text', q: ['¿Quiénes trabajan con usted?', 'Who works with you?'] },
       { id: 'seguro', k: 'one', q: ['¿Tiene seguro de responsabilidad civil?', 'Do you have liability insurance?'], h: ['Solo lo mencionamos si lo tiene.', 'We only mention it if you have it.'], o: YN },
-      { id: 'lic', k: 'text', q: ['Licencias o certificados', 'Licenses or certificates'], h: ['Si no tiene, déjelo en blanco.', 'Leave it blank if you don\'t have any.'] }] },
+      { id: 'lic', e: ['Certificado EPA Lead-Safe', 'EPA Lead-Safe certified'], k: 'text', q: ['Licencias o certificados', 'Licenses or certificates'], h: ['Si no tiene, déjelo en blanco.', 'Leave it blank if you don\'t have any.'] }] },
     { t: ['Logo y estilo', 'Logo and style'], l: ['Para que el sitio se vea como su empresa.', 'So the website looks like your business.'], q: [
       { id: 'logo', k: 'one', q: ['¿Tiene logo?', 'Do you have a logo?'], o: [['si', 'Sí', 'Yes'], ['mejorar', 'Sí, pero quiero mejorarlo', 'Yes, but I want to improve it'], ['no', 'No tengo', 'No']] },
       { id: 'flogo', k: 'files', slot: 'logo', acc: 'image/*,.pdf,.ai,.eps,.svg,.zip', btn: 'file', q: ['Suba su logo', 'Upload your logo'], h: ['Si solo lo tiene en una tarjeta o en la camioneta, sáquele una foto.', 'If it\'s only on a card or your truck, take a photo of it.'], ifnot: ['logo', 'no'] },
       { id: 'color', k: 'wheel', q: ['Colores de su empresa', 'Your business colors'], h: ['Elija hasta 3. Toque el círculo para escoger el color y mueva el anillo de afuera para aclararlo u oscurecerlo.', 'Choose up to 3. Tap the circle to pick a color and move the outer ring to make it lighter or darker.'] },
-      { id: 'gusta', k: 'area', q: ['¿Algún sitio web que le guste?', 'Any website you like?'], h: ['Pegue el enlace y cuéntenos qué le gusta.', 'Paste the link and tell us what you like about it.'] }] },
+      { id: 'gusta', e: ['www.ejemplo.com. Me gusta porque se ven grandes las fotos.', 'www.example.com. I like it because the photos are big.'], k: 'area', q: ['¿Algún sitio web que le guste?', 'Any website you like?'], h: ['Pegue el enlace y cuéntenos qué le gusta.', 'Paste the link and tell us what you like about it.'] }] },
     { t: ['Fotos y videos', 'Photos and videos'], l: ['Esto es lo que más vende. Mande las que tenga, aunque sean del celular.', 'This is what sells the most. Send what you have, even phone photos.'], q: [
       { id: 'casas', k: 'pairs', q: ['Antes y después', 'Before and after'], h: ['Ideal: el mismo lugar, desde el mismo ángulo.', 'Best: the same spot from the same angle.'] },
       { id: 'fotos', k: 'files', slot: 'trabajos', acc: 'image/*', btn: 'photos', q: ['Trabajos terminados', 'Finished jobs'], h: ['Mejor con luz de día y el lugar ordenado.', 'Daylight and a tidy space work best.'] },
@@ -72,10 +73,10 @@
       { id: 'vids', k: 'files', slot: 'videos', acc: 'video/*', btn: 'videos', q: ['Videos', 'Videos'], h: ['Cortos, de menos de un minuto. Súbalos con Wi-Fi para no gastar sus datos.', 'Short ones, under a minute. Use Wi-Fi to save your data.'] }] },
     { t: ['Reseñas e internet', 'Reviews and online'], l: ['Nunca nos mande contraseñas por aquí.', 'Never send us passwords here.'], q: [
       { id: 'google', k: 'one', q: ['¿Aparece su empresa en Google Maps?', 'Is your business on Google Maps?'], o: YN },
-      { id: 'redes', k: 'area', q: ['Sus páginas en internet', 'Your pages online'], h: ['Google, Facebook, Instagram o el sitio que tenga hoy. Pegue los enlaces o escriba los nombres.', 'Google, Facebook, Instagram or your current website. Paste the links or type the names.'] },
-      { id: 'resenas', k: 'area', q: ['Reseñas de clientes', 'Customer reviews'], h: ['Pegue algunas reales, con el nombre del cliente.', 'Paste a few real ones, with the customer\'s name.'] },
+      { id: 'redes', e: ['Facebook: Pinturas López\nInstagram: @pinturaslopez', 'Facebook: Lopez Painting\nInstagram: @lopezpainting'], k: 'area', q: ['Sus páginas en internet', 'Your pages online'], h: ['Google, Facebook, Instagram o el sitio que tenga hoy. Pegue los enlaces o escriba los nombres.', 'Google, Facebook, Instagram or your current website. Paste the links or type the names.'] },
+      { id: 'resenas', e: ['“Pintaron la sala en dos días y quedó impecable.” Ana M., Weaverville', '“They painted our living room in two days and it looks perfect.” Ana M., Weaverville'], k: 'area', q: ['Reseñas de clientes', 'Customer reviews'], h: ['Pegue algunas reales, con el nombre del cliente.', 'Paste a few real ones, with the customer\'s name.'] },
       { id: 'fres', k: 'files', slot: 'resenas', acc: 'image/*', btn: 'photos', q: ['O suba capturas de pantalla', 'Or upload screenshots'], h: ['De Google, Facebook, WhatsApp o mensajes.', 'From Google, Facebook, WhatsApp or text messages.'] },
-      { id: 'dominio', k: 'text', q: ['¿Qué dirección quiere para su sitio?', 'What web address would you like?'], h: ['Ejemplo: pinturaslopez.com. Revisamos si está libre.', 'Example: lopezpainting.com. We\'ll check if it\'s available.'] }] },
+      { id: 'dominio', e: ['pinturaslopez.com', 'lopezpainting.com'], k: 'text', q: ['¿Qué dirección quiere para su sitio?', 'What web address would you like?'], h: ['Revisamos si está libre.', 'We\'ll check if it\'s available.'] }] },
     { t: ['Enviar', 'Send'], review: 1 }
   ];
   var LAST = STEPS.length - 1;
@@ -217,7 +218,7 @@
     cur = lim(cur, 0, Math.max(0, list.length - 1));
     var dots = el('div', { class: 'dots' }), knob = el('div', { class: 'knob', tabindex: 0, role: 'slider', 'aria-label': t('light'), 'aria-valuemin': 0, 'aria-valuemax': 100 });
     var disk = el('div', { class: 'disk', tabindex: 0, role: 'slider', 'aria-label': t('hue'), 'aria-valuemin': 0, 'aria-valuemax': 360 }, dots), ring = el('div', { class: 'ring' });
-    var sw = el('span', { class: 'sw' }), code = el('input', { 'aria-label': t('hex'), maxlength: 7, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'D0CF80' }), picks = el('div', { class: 'picks' });
+    var sw = el('span', { class: 'sw' }), code = el('input', { 'aria-label': t('hex'), maxlength: 7, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: t('eg') + 'D0CF80' }), picks = el('div', { class: 'picks' });
     function use(c) { list[cur] = c; set(id, list); draw(); }
     function now() { return (list[cur] || [0, 0, 50]).slice(); }
     function draw(typing) {
@@ -265,7 +266,7 @@
   function field(q) {
     var id = 'q-' + q.id, a = S.a, head = L(q.q), hint = q.h && el('span', { class: 'hint', id: id + '-h' }, L(q.h));
     if (q.k === 'text' || q.k === 'area') {
-      var inp = el(q.k === 'area' ? 'textarea' : 'input', { id: id, class: 'in1', type: q.k === 'text' ? q.type || 'text' : null, inputmode: q.im, autocomplete: q.ac || 'off', maxlength: q.k === 'area' ? 5000 : 200, required: !!q.req, 'aria-describedby': hint ? id + '-h' : null, value: a[q.id] || '', oninput: function () { set(q.id, this.value); clearErr(this.closest('.q')); } });
+      var inp = el(q.k === 'area' ? 'textarea' : 'input', { id: id, class: 'in1', type: q.k === 'text' ? q.type || 'text' : null, inputmode: q.im, autocomplete: q.ac || 'off', maxlength: q.k === 'area' ? 5000 : 200, required: !!q.req, 'aria-describedby': hint ? id + '-h' : null, placeholder: q.e ? t('eg') + L(q.e) : null, value: a[q.id] || '', oninput: function () { set(q.id, this.value); clearErr(this.closest('.q')); } });
       return el('div', { class: 'q', 'data-q': q.id }, [el('label', { class: 'lab', for: id }, head), hint, inp]);
     }
     if (q.k === 'files') return el('div', { class: 'q', 'data-q': q.id }, [el('h2', { class: 'lab' }, head), hint, picker(q.slot, q.acc, t(q.btn))]);
@@ -280,7 +281,7 @@
       if (a['serv-otro']) sv.push(['otro', a['serv-otro']]);
       if (!sv.length) return el('div', { class: 'q', 'data-q': q.id, hidden: true });
       return el('fieldset', { class: 'q', 'data-q': q.id }, [el('legend', { class: 'lab' }, L(q.q)), hint, el('div', { class: 'money' }, sv.map(function (s) {
-        return el('label', {}, [s[1], el('div', {}, el('input', { class: 'in1', inputmode: 'decimal', maxlength: 12, value: (a.precios || {})[s[0]] || '', oninput: function () { var p = a.precios || {}; p[s[0]] = this.value; set('precios', p); } }))]);
+        return el('label', {}, [s[1], el('div', {}, el('input', { class: 'in1', inputmode: 'decimal', maxlength: 12, placeholder: t('eg') + '450', value: (a.precios || {})[s[0]] || '', oninput: function () { var p = a.precios || {}; p[s[0]] = this.value; set('precios', p); } }))]);
       }))]);
     }
     if (q.k === 'wheel') return el('div', { class: 'q', 'data-q': q.id, role: 'group', 'aria-labelledby': id }, [el('h2', { class: 'lab', id: id }, head), hint, wheel(q.id)]);
@@ -293,7 +294,7 @@
       } }); c.checked = on;
       return el('label', { class: 'opt' }, [c, el('span', {}, S.lang === 'en' ? o[2] : o[1])]);
     }))]);
-    if (many) box.append(el('input', { class: 'in1', 'aria-label': L(q.q) + ' ' + t('other'), placeholder: t('other'), maxlength: 200, value: a[q.id + '-otro'] || '', oninput: function () { set(q.id + '-otro', this.value); }, onchange: function () { depend(q.id); } }));
+    if (many) box.append(el('input', { class: 'in1', 'aria-label': L(q.q) + ' ' + t('other'), placeholder: t('other') + '. ' + t('eg') + L(q.eo), maxlength: 200, value: a[q.id + '-otro'] || '', oninput: function () { set(q.id + '-otro', this.value); }, onchange: function () { depend(q.id); } }));
     return box;
   }
   function depend(id) { // muestra u oculta solo las preguntas que dependen de esta, sin mover el foco
@@ -329,7 +330,7 @@
       return el('li', {}, [el('b', {}, L(st.t)), el('button', { type: 'button', class: 'link', 'aria-label': t('edit') + ': ' + L(st.t), onclick: function () { go(i); } }, t('edit')), el('p', {}, s)]);
     }));
     var ck = el('input', { type: 'checkbox', onchange: function () { S.agree = this.checked; save(); $('#agreeErr').hidden = true; } }); ck.checked = S.agree;
-    return [ul, field({ id: 'extra', k: 'area', q: T.more }), el('label', { class: 'agree' }, [ck, el('span', {}, t('agree'))]), el('p', { class: 'err', id: 'agreeErr', role: 'alert', hidden: true }, t('needAgree')), el('p', { class: 'hint', style: 'margin-top:18px' }, t('priv'))];
+    return [ul, field({ id: 'extra', k: 'area', q: T.more, e: T.moreEx }), el('label', { class: 'agree' }, [ck, el('span', {}, t('agree'))]), el('p', { class: 'err', id: 'agreeErr', role: 'alert', hidden: true }, t('needAgree')), el('p', { class: 'hint', style: 'margin-top:18px' }, t('priv'))];
   }
 
   function hello() {
