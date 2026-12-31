@@ -26,6 +26,7 @@
     full: ['Llegó al máximo de archivos. Si falta algo, mándelo por WhatsApp.', 'You reached the file limit. If anything is missing, send it on WhatsApp.'],
     revT: ['Revise y envíe', 'Review and send'], revL: ['Si algo quedó en blanco, no importa. Lo vemos juntos.', 'It\'s fine if something is blank. We\'ll go over it together.'],
     edit: ['Cambiar', 'Edit'], blank: ['Todavía en blanco', 'Still blank'], nAns: ['{n} respuestas', '{n} answers'], nFiles: ['{n} archivos', '{n} files'],
+    addCol: ['Agregar otro color', 'Add another color'], colN: ['Color {n}', 'Color {n}'], hue: ['Tono e intensidad', 'Hue and intensity'], light: ['Luminosidad', 'Lightness'], hex: ['Código del color', 'Color code'],
     more: ['¿Algo más que debamos saber?', 'Anything else we should know?'],
     agree: ['Las fotos, videos y reseñas son de mi trabajo, y Pedro Salinas puede usarlos para hacer mi sitio web.', 'The photos, videos and reviews are from my own work, and Pedro Salinas can use them to build my website.'],
     needAgree: ['Marque esta casilla para poder enviar.', 'Check this box so you can send.'],
@@ -62,7 +63,7 @@
     { t: ['Logo y estilo', 'Logo and style'], l: ['Para que el sitio se vea como su empresa.', 'So the website looks like your business.'], q: [
       { id: 'logo', k: 'one', q: ['¿Tiene logo?', 'Do you have a logo?'], o: [['si', 'Sí', 'Yes'], ['mejorar', 'Sí, pero quiero mejorarlo', 'Yes, but I want to improve it'], ['no', 'No tengo', 'No']] },
       { id: 'flogo', k: 'files', slot: 'logo', acc: 'image/*,.pdf,.ai,.eps,.svg,.zip', btn: 'file', q: ['Suba su logo', 'Upload your logo'], h: ['Si solo lo tiene en una tarjeta o en la camioneta, sáquele una foto.', 'If it\'s only on a card or your truck, take a photo of it.'], ifnot: ['logo', 'no'] },
-      { id: 'color', k: 'many', q: ['¿Qué colores le gustan para su sitio?', 'What colors do you like for your website?'], o: [['blanco', 'Blanco', 'White', '#fff'], ['negro', 'Negro', 'Black', '#111'], ['azul', 'Azul', 'Blue', '#1F4E9E'], ['celeste', 'Celeste', 'Light blue', '#8CC5E8'], ['verde', 'Verde', 'Green', '#2F6B45'], ['rojo', 'Rojo', 'Red', '#C22F2A'], ['naranjo', 'Naranja', 'Orange', '#EE7B22'], ['amarillo', 'Amarillo', 'Yellow', '#F6C927'], ['cafe', 'Café', 'Brown', '#7A5236'], ['gris', 'Gris', 'Gray', '#8B8F94']] },
+      { id: 'color', k: 'wheel', q: ['Colores de su empresa', 'Your business colors'], h: ['Elija hasta 3. Toque el círculo para escoger el color y mueva el anillo de afuera para aclararlo u oscurecerlo.', 'Choose up to 3. Tap the circle to pick a color and move the outer ring to make it lighter or darker.'] },
       { id: 'gusta', k: 'area', q: ['¿Algún sitio web que le guste?', 'Any website you like?'], h: ['Pegue el enlace y cuéntenos qué le gusta.', 'Paste the link and tell us what you like about it.'] }] },
     { t: ['Fotos y videos', 'Photos and videos'], l: ['Esto es lo que más vende. Mande las que tenga, aunque sean del celular.', 'This is what sells the most. Send what you have, even phone photos.'], q: [
       { id: 'casas', k: 'pairs', q: ['Antes y después', 'Before and after'], h: ['Ideal: el mismo lugar, desde el mismo ángulo.', 'Best: the same spot from the same angle.'] },
@@ -197,6 +198,67 @@
     return d;
   }
 
+  /* ---------- círculo cromático: cada color es [tono 0-360, saturación 0-100, luminosidad 0-100] ---------- */
+  var cur = 0;
+  if (!Array.isArray(S.a.color) || !S.a.color.every(Array.isArray)) delete S.a.color;
+  function hex(c) {
+    var l = c[2] / 100, a = c[1] / 100 * Math.min(l, 1 - l);
+    return '#' + [0, 8, 4].map(function (n) { var k = (n + c[0] / 30) % 12; return ('0' + Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16)).slice(-2); }).join('').toUpperCase();
+  }
+  function hsl(h) {
+    if (h.length === 3) h = h.replace(/./g, '$&$&');
+    var r = [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }), M = Math.max.apply(0, r), m = Math.min.apply(0, r), d = M - m, l = (M + m) / 2;
+    var t0 = !d ? 0 : M === r[0] ? ((r[1] - r[2]) / d + 6) % 6 : M === r[1] ? (r[2] - r[0]) / d + 2 : (r[0] - r[1]) / d + 4;
+    return [t0 * 60, d ? d / (1 - Math.abs(2 * l - 1)) * 100 : 0, l * 100];
+  }
+  function wheel(id) {
+    var list = S.a[id] || [], lim = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+    cur = lim(cur, 0, Math.max(0, list.length - 1));
+    var dots = el('div', { class: 'dots' }), knob = el('div', { class: 'knob', tabindex: 0, role: 'slider', 'aria-label': t('light'), 'aria-valuemin': 0, 'aria-valuemax': 100 });
+    var disk = el('div', { class: 'disk', tabindex: 0, role: 'slider', 'aria-label': t('hue'), 'aria-valuemin': 0, 'aria-valuemax': 360 }, dots), ring = el('div', { class: 'ring' });
+    var sw = el('span', { class: 'sw' }), code = el('input', { 'aria-label': t('hex'), maxlength: 7, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'D0CF80' }), picks = el('div', { class: 'picks' });
+    function use(c) { list[cur] = c; set(id, list); draw(); }
+    function now() { return (list[cur] || [0, 0, 50]).slice(); }
+    function draw(typing) {
+      var c = list[cur], n = c || [0, 0, 50], h = c ? hex(c) : '', a = Math.acos(1 - n[2] / 50);
+      ring.style.background = 'linear-gradient(#000,hsl(' + n[0] + ' ' + n[1] + '% 50%),#fff)';
+      knob.style.left = 50 + 47.75 * Math.sin(a) + '%'; knob.style.top = 50 - 47.75 * Math.cos(a) + '%'; knob.hidden = !c;
+      dots.replaceChildren.apply(dots, list.map(function (x, i) {
+        var r = x[1] / 2, g = x[0] * Math.PI / 180;
+        return el('i', { class: i === cur ? 'on' : null, style: 'left:' + (50 + r * Math.sin(g)) + '%;top:' + (50 - r * Math.cos(g)) + '%' });
+      }));
+      disk.setAttribute('aria-valuenow', Math.round(n[0])); disk.setAttribute('aria-valuetext', h || t('blank'));
+      knob.setAttribute('aria-valuenow', Math.round(n[2])); knob.setAttribute('aria-valuetext', Math.round(n[2]) + '%, ' + h);
+      sw.style.background = h || 'transparent'; if (!typing) code.value = h.slice(1);
+      picks.replaceChildren.apply(picks, list.map(function (x, i) {
+        return el('div', { class: 'pk' + (i === cur ? ' on' : '') }, [
+          el('button', { type: 'button', class: 'c', style: 'background:' + hex(x), 'aria-pressed': String(i === cur), 'aria-label': t('colN', { n: String(i + 1) }) + ': ' + hex(x), onclick: function () { cur = i; draw(); picks.children[i].firstChild.focus(); } }),
+          el('button', { type: 'button', class: 'x', 'aria-label': t('remove', { n: hex(x) }), onclick: function () { list.splice(i, 1); if (cur > i || cur >= list.length) cur = Math.max(0, cur - 1); set(id, list); draw(); (picks.querySelector('button') || disk).focus(); } })]);
+      }).concat(list.length && list.length < 3 ? el('button', { type: 'button', class: 'link', onclick: function () { var n = now(); cur = list.length; use([(n[0] + 120) % 360, n[1], n[2]]); picks.children[cur].firstChild.focus(); } }, t('addCol')) : []));
+    }
+    function drag(node, fn) {
+      var on = false, act = function (e) { var r = disk.parentNode.getBoundingClientRect(); fn(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2, r.width / 2); };
+      node.addEventListener('pointerdown', function (e) { if (e.button) return; on = true; node.setPointerCapture(e.pointerId); act(e); });
+      node.addEventListener('pointermove', function (e) { if (on) act(e); });
+      ['pointerup', 'pointercancel'].forEach(function (n) { node.addEventListener(n, function () { on = false; }); });
+    }
+    function lightAt(x, y) { var c = now(); c[2] = Math.round((1 + y / Math.hypot(x, y)) * 50); use(c); }
+    drag(disk, function (x, y, R) { var c = now(); c[0] = (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360; c[1] = Math.min(100, Math.hypot(x, y) / (R * .82) * 100); use(c); });
+    drag(ring, lightAt); drag(knob, lightAt);
+    disk.addEventListener('keydown', function (e) {
+      var k = { ArrowRight: [5, 0], ArrowLeft: [-5, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key]; if (!k) return;
+      e.preventDefault(); var c = now(); c[0] = (c[0] + k[0] + 360) % 360; c[1] = lim(c[1] + k[1], 0, 100); use(c);
+    });
+    knob.addEventListener('keydown', function (e) {
+      var k = { ArrowRight: 2, ArrowUp: 2, ArrowLeft: -2, ArrowDown: -2 }[e.key]; if (!k) return;
+      e.preventDefault(); var c = now(); c[2] = lim(c[2] + k, 0, 100); use(c);
+    });
+    code.addEventListener('input', function () { var v = code.value.replace(/[^0-9a-f]/gi, ''); if (v.length === 6) { list[cur] = hsl(v); set(id, list); draw(true); } });
+    code.addEventListener('blur', function () { var v = code.value.replace(/[^0-9a-f]/gi, ''); if (v.length === 3) { list[cur] = hsl(v); set(id, list); setTimeout(draw, 250); } else code.value = list[cur] ? hex(list[cur]).slice(1) : ''; }); // sin redibujar: se perdería el toque en "Agregar"
+    draw();
+    return el('div', { class: 'wheel' }, [el('div', { class: 'cw' }, [ring, el('div', { class: 'gap' }), disk, knob]), el('label', { class: 'code' }, [sw, '#', code]), picks]);
+  }
+
   /* ---------- pantallas ---------- */
   function set(id, v) { S.a[id] = v; save(); }
   function field(q) {
@@ -220,6 +282,7 @@
         return el('label', {}, [s[1], el('div', {}, el('input', { class: 'in1', inputmode: 'decimal', maxlength: 12, value: (a.precios || {})[s[0]] || '', oninput: function () { var p = a.precios || {}; p[s[0]] = this.value; set('precios', p); } }))]);
       }))]);
     }
+    if (q.k === 'wheel') return el('div', { class: 'q', 'data-q': q.id, role: 'group', 'aria-labelledby': id }, [el('h2', { class: 'lab', id: id }, head), hint, wheel(q.id)]);
     var many = q.k === 'many';
     var box = el('fieldset', { class: 'q', 'data-q': q.id }, [el('legend', { class: 'lab' }, head), hint, el('div', { class: 'opts' }, q.o.map(function (o) {
       var on = many ? (a[q.id] || []).indexOf(o[0]) >= 0 : a[q.id] === o[0];
@@ -227,7 +290,7 @@
         if (many) { var l = (a[q.id] || []).filter(function (x) { return x !== o[0]; }); if (this.checked) l.push(o[0]); set(q.id, l); } else set(q.id, o[0]);
         depend(q.id);
       } }); c.checked = on;
-      return el('label', { class: 'opt' }, [c, el('span', {}, [o[3] && el('u', { style: 'background:' + o[3] }), S.lang === 'en' ? o[2] : o[1]])]);
+      return el('label', { class: 'opt' }, [c, el('span', {}, S.lang === 'en' ? o[2] : o[1])]);
     }))]);
     if (many) box.append(el('input', { class: 'in1', 'aria-label': L(q.q) + ' ' + t('other'), placeholder: t('other'), maxlength: 200, value: a[q.id + '-otro'] || '', oninput: function () { set(q.id + '-otro', this.value); }, onchange: function () { depend(q.id); } }));
     return box;
@@ -321,6 +384,7 @@
         if (!show(q)) return; var v = a[q.id], r = '';
         function lab(k) { var o = q.o.find(function (x) { return x[0] === k; }); return o ? o[1] : k; }
         if (q.k === 'text' || q.k === 'area') r = v || '';
+        else if (q.k === 'wheel') r = (v || []).map(hex).join(', ');
         else if (q.k === 'one') r = v ? lab(v) : '';
         else if (q.k === 'many') r = (v || []).map(lab).concat(a[q.id + '-otro'] || []).join(', ');
         else if (q.k === 'money') r = SERV.concat([['otro', a['serv-otro'] || '']]).filter(function (s) { return (v || {})[s[0]] && (s[0] === 'otro' ? s[1] : (a.serv || []).indexOf(s[0]) >= 0); }).map(function (s) { return s[1] + ': $' + v[s[0]].replace(/^\$/, ''); }).join('\n');
