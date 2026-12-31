@@ -11,12 +11,12 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="assets/logo/icon.svg">
 <link rel="preload" href="assets/fonts/urbanist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="welcome.css?v=3"></head>
+<link rel="stylesheet" href="welcome.css?v=4"></head>
 <body>
 <a class="skip" href="#planes">Ir a los precios</a>
 <header class="top"><div class="wrap">
   <a class="who" href="https://pedrosalinas.cl" target="_blank" rel="noopener"><b>Pedro Salinas</b><span>Sitios web para pintores</span></a>
-  <nav aria-label="Secciones"><a href="#planes">Precios</a><a href="#cuenta">Haga la cuenta</a><a href="#preguntas">Preguntas</a></nav>
+  <nav aria-label="Secciones"><a href="#planes">Precios</a><a href="#dia">Su día</a><a href="#preguntas">Preguntas</a></nav>
   <a class="btn sm" data-wa="hola" href="https://wa.me/19802759399" target="_blank" rel="noopener">WhatsApp</a>
 </div></header>
 
@@ -83,17 +83,33 @@
   <div><h3>En persona y en español</h3><p>Pedro vive en Asheville. Se sientan juntos y lo ven con calma.</p></div>
 </section>
 
-<section id="cuenta" class="calc wrap">
+<section id="dia" class="day wrap">
   <div class="ask">
-    <h2>¿Cuántas casas necesita para pagarlo?</h2>
-    <label for="gan">Lo que le queda a usted por una casa, después de pintura y ayudantes</label>
-    <output id="ganV" for="gan">$1,500</output>
-    <input id="gan" type="range" min="500" max="4000" step="100" value="1500">
-    <p class="fine">Es una cuenta, no una promesa de clientes. Compara lo que le queda por casa con el costo del sitio durante todo el primer año, mensualidades incluidas.</p>
+    <h2>Usted pinta.<br>Su sitio atiende.</h2>
+    <p>Así sería un día con el sitio y el panel trabajando juntos.</p>
+    <p class="saved"><b class="savedN">1 h 40 min</b> de mensajes y papeleo que se ahorra</p>
+    <button type="button" class="btn" id="again">Ver el día otra vez</button>
+    <p class="fine">Es un día de ejemplo, y los minutos son una estimación. El panel está en preparación.</p>
   </div>
-  <div class="ans" aria-live="polite">
-    <div data-c="1816.30"><h3>Esencial</h3><p><b></b> en el año</p><div class="row" aria-hidden="true"></div><small>Primer año con precio fundador: $1,816.30</small></div>
-    <div data-c="3676.30"><h3>Deluxe</h3><p><b></b> en el año</p><div class="row" aria-hidden="true"></div><small>Primer año con precio fundador: $3,676.30</small></div>
+  <div class="clock">
+    <svg viewBox="0 0 320 320" aria-hidden="true">
+      <circle class="ring" cx="160" cy="160" r="130"/>
+      <path class="run" pathLength="100" d="M30.0 160.0A130 130 0 1 1 225.0 272.6"/>
+      <g class="tk"><path d="M160.0 268.0L160.0 256.0"/><path d="M132.0 264.3L133.6 258.5"/><path d="M106.0 253.5L109.0 248.3"/><path d="M83.6 236.4L87.9 232.1"/><path d="M66.5 214.0L71.7 211.0"/><path d="M55.7 188.0L61.5 186.4"/><path d="M52.0 160.0L64.0 160.0"/><path d="M55.7 132.0L61.5 133.6"/><path d="M66.5 106.0L71.7 109.0"/><path d="M83.6 83.6L87.9 87.9"/><path d="M106.0 66.5L109.0 71.7"/><path d="M132.0 55.7L133.6 61.5"/><path d="M160.0 52.0L160.0 64.0"/><path d="M188.0 55.7L186.4 61.5"/><path d="M214.0 66.5L211.0 71.7"/><path d="M236.4 83.6L232.1 87.9"/><path d="M253.5 106.0L248.3 109.0"/><path d="M264.3 132.0L258.5 133.6"/><path d="M268.0 160.0L256.0 160.0"/><path d="M264.3 188.0L258.5 186.4"/><path d="M253.5 214.0L248.3 211.0"/><path d="M236.4 236.4L232.1 232.1"/><path d="M214.0 253.5L211.0 248.3"/><path d="M188.0 264.3L186.4 258.5"/></g><circle class="ev" cx="72.2" cy="64.2" r="9"/><circle class="ev" cx="148.7" cy="30.5" r="9"/><circle class="ev" cx="253.9" cy="70.1" r="9"/><circle class="ev" cx="288.9" cy="143.0" r="9"/><circle class="ev" cx="243.6" cy="259.6" r="9"/>
+      <g id="hand"><circle cx="160" cy="30" r="13"/></g>
+      <g class="sun"><circle cx="160" cy="118" r="11"/><path d="M160 97v-6M160 145v-6M139 118h-6M187 118h-6M145 103l-4-4M179 137l-4-4M175 103l4-4M141 137l4-4"/></g>
+      <path class="moon" d="M169 134a17 17 0 1 1-9-32 14 14 0 0 0 9 32z"/>
+      <text id="hour" x="160" y="186">10:00 pm</text>
+      <text id="mood" x="160" y="212">Usted descansa</text>
+    </svg>
+    <p class="saved2"><b class="savedN">1 h 40 min</b> de papeleo que se ahorra</p>
+    <ol>
+      <li data-h="9.1667" data-m="20"><time>9:10 am</time><div><b>El chat responde y da un precio estimado</b><span>Usted está en la escalera.</span></div><em>20 min</em></li>
+      <li data-h="11.6667" data-m="15"><time>11:40 am</time><div><b>Un cliente agenda su visita solo</b><span>Le aparece en el calendario.</span></div><em>15 min</em></li>
+      <li data-h="15.0833" data-m="35"><time>3:05 pm</time><div><b>La cotización sale en inglés</b><span>Usted la arma en español, desde el celular.</span></div><em>35 min</em></li>
+      <li data-h="17.5000" data-m="10"><time>5:30 pm</time><div><b>Se pide la reseña del trabajo terminado</b><span>Sin que tenga que acordarse.</span></div><em>10 min</em></li>
+      <li data-h="21.3333" data-m="20"><time>9:20 pm</time><div><b>Otro dueño de casa pide precio</b><span>El chat atiende y usted descansa.</span></div><em>20 min</em></li>
+    </ol>
   </div>
 </section>
 
@@ -155,5 +171,5 @@
 </main>
 <footer class="wrap foot"><p>Diseño y desarrollo: <a href="https://pedrosalinas.cl" target="_blank" rel="noopener">Pedro Salinas</a>, Asheville, NC</p></footer>
 <div class="bar"><p><b>Empiece con $395.50</b><span>Precio fundador</span></p><a class="btn sm" data-wa="hola" href="https://wa.me/19802759399" target="_blank" rel="noopener">Escribir a Pedro</a></div>
-<script src="welcome.js?v=3"></script>
+<script src="welcome.js?v=4"></script>
 </body></html>
